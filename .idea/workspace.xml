@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="4d6a885b-5393-4658-b0a2-9b7387cdc072" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/SCOPE.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/codekar/backend/controller/healthController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "Sammmyyyyyyy"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/Sammmyyyyyyy/CodeKar.git",
+    "accountId": "6b4a4940-3daf-410e-847a-e30db29e8530"
+  }
+}]]></component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="mavenHomeTypeForPersistence" value="WRAPPER" />
+      </MavenGeneralSettings>
+    </option>
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="5.292636809028381E-28" />
+      <entry key="MS500" value="3.5085906544369508E-6" />
+      <entry key="S2" value="0.050800373776880785" />
+      <entry key="S5" value="0.426249112299239" />
+      <entry key="S10" value="0.9097808953859281" />
+      <entry key="S30" value="1.5329782806579313" />
+      <entry key="S60" value="1.7571161973144216" />
+      <entry key="M2" value="2.1335409733302333" />
+      <entry key="M5" value="6.0267031917006255" />
+      <entry key="M10" value="16.56911769141582" />
+      <entry key="M15" value="25.401696488790698" />
+      <entry key="M30" value="40.35621065350864" />
+      <entry key="H1" value="51.443048884746545" />
+      <entry key="H2" value="58.22446794001655" />
+      <entry key="H4" value="61.979023734675074" />
+      <entry key="D1" value="65.31052275422154" />
+      <entry key="W1" value="65.90101925544543" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="1.0000000000125806" />
+      <entry key="MS500" value="1.0066060334951368" />
+      <entry key="S2" value="1.2850921064485652" />
+      <entry key="S5" value="1.6053326192386654" />
+      <entry key="S10" value="1.778031245669906" />
+      <entry key="S30" value="1.9197417022827543" />
+      <entry key="S60" value="1.9599473807198886" />
+      <entry key="M2" value="2.022080438537487" />
+      <entry key="M5" value="2.421261239374493" />
+      <entry key="M10" value="2.9227291355549956" />
+      <entry key="M15" value="3.1949601860429686" />
+      <entry key="M30" value="3.546340178664347" />
+      <entry key="H1" value="3.7586960345557405" />
+      <entry key="H2" value="3.875493933964636" />
+      <entry key="H4" value="3.936752322007372" />
+      <entry key="D1" value="3.9893178515225607" />
+      <entry key="W1" value="3.9984704928585084" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.001025113948850652" />
+      <entry key="MS500" value="0.25261971150057505" />
+      <entry key="S2" value="0.8697559848161541" />
+      <entry key="S5" value="1.7005363491754968" />
+      <entry key="S10" value="2.47240016186658" />
+      <entry key="S30" value="3.36483617890203" />
+      <entry key="S60" value="3.6706033925802863" />
+      <entry key="M2" value="4.130342905306982" />
+      <entry key="M5" value="8.432692565938497" />
+      <entry key="M10" value="19.48094579469708" />
+      <entry key="M15" value="28.58818611737375" />
+      <entry key="M30" value="43.897524895969845" />
+      <entry key="H1" value="55.19898874914489" />
+      <entry key="H2" value="62.09851617208025" />
+      <entry key="H4" value="65.91503536612302" />
+      <entry key="D1" value="69.29971459594685" />
+      <entry key="W1" value="69.89947168305618" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 2,
+  "fromUser": false
+}]]></component>
+  <component name="ProjectId" id="3Mvn80UolkKzcySVxGTYGHS8Irv" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.CodeKar.executor": "Run",
+    "Application.Unnamed.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "Spring Boot.BackendApplication.executor": "Run",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "main",
+    "junie.onboarding.icon.badge.shown": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "D:/PROJECTS/CodeKar",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0",
+    "to.speed.mode.migration.done": "true"
+  }
+}]]></component>
+  <component name="RunManager">
+    <configuration name="CodeKar" type="Application" factoryName="Application">
+      <option name="ALTERNATIVE_JRE_PATH" value="25" />
+      <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
+      <option name="MAIN_CLASS_NAME" value="com.codekar.backend.BackendApplication" />
+      <module name="backend" />
+      <option name="VM_PARAMETERS" value="-Duser.timezone=Asia/Kolkata" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10968.63" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10968.63" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="4d6a885b-5393-4658-b0a2-9b7387cdc072" name="Changes" comment="" />
+      <created>1796239747599</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1796239747599</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>
