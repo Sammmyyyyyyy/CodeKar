@@ -5,19 +5,25 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="4d6a885b-5393-4658-b0a2-9b7387cdc072" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/SCOPE.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/codekar/backend/controller/healthController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/pom.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
+  <component name="DatabaseLocalColorSettings">
+    <colors>
+      <entry key="c7681d72-9259-4b98-84ee-48cd94df1ce5" value="" />
+      <entry key="df5c037c-8860-4edc-834b-39fd98a40809" value="" />
+    </colors>
+  </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
+        <option value="Interface" />
         <option value="Class" />
       </list>
     </option>
@@ -25,18 +31,18 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPEN",
-    "assignee": "Sammmyyyyyyy"
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;Sammmyyyyyyy&quot;
   }
-}]]></component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/Sammmyyyyyyy/CodeKar.git",
-    "accountId": "6b4a4940-3daf-410e-847a-e30db29e8530"
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/Sammmyyyyyyy/CodeKar.git&quot;,
+    &quot;accountId&quot;: &quot;6b4a4940-3daf-410e-847a-e30db29e8530&quot;
   }
-}]]></component>
+}</component>
   <component name="MavenImportPreferences">
     <option name="generalSettings">
       <MavenGeneralSettings>
@@ -46,100 +52,100 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="5.292636809028381E-28" />
-      <entry key="MS500" value="3.5085906544369508E-6" />
-      <entry key="S2" value="0.050800373776880785" />
-      <entry key="S5" value="0.426249112299239" />
-      <entry key="S10" value="0.9097808953859281" />
-      <entry key="S30" value="1.5329782806579313" />
-      <entry key="S60" value="1.7571161973144216" />
-      <entry key="M2" value="2.1335409733302333" />
-      <entry key="M5" value="6.0267031917006255" />
-      <entry key="M10" value="16.56911769141582" />
-      <entry key="M15" value="25.401696488790698" />
-      <entry key="M30" value="40.35621065350864" />
-      <entry key="H1" value="51.443048884746545" />
-      <entry key="H2" value="58.22446794001655" />
-      <entry key="H4" value="61.979023734675074" />
-      <entry key="D1" value="65.31052275422154" />
-      <entry key="W1" value="65.90101925544543" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0000049780080706" />
+      <entry key="S5" value="1.0075652317849122" />
+      <entry key="S10" value="1.0869785925674675" />
+      <entry key="S30" value="1.4748375703289474" />
+      <entry key="S60" value="2.545239048285036" />
+      <entry key="M2" value="7.296429647795162" />
+      <entry key="M5" value="21.07576130600319" />
+      <entry key="M10" value="32.60960034288105" />
+      <entry key="M15" value="38.12059120162239" />
+      <entry key="M30" value="44.82892668791514" />
+      <entry key="H1" value="49.512326148211706" />
+      <entry key="H2" value="57.53400742591227" />
+      <entry key="H4" value="77.01347238313866" />
+      <entry key="D1" value="266.19190821455527" />
+      <entry key="W1" value="401.4123309799466" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0000000000125806" />
-      <entry key="MS500" value="1.0066060334951368" />
-      <entry key="S2" value="1.2850921064485652" />
-      <entry key="S5" value="1.6053326192386654" />
-      <entry key="S10" value="1.778031245669906" />
-      <entry key="S30" value="1.9197417022827543" />
-      <entry key="S60" value="1.9599473807198886" />
-      <entry key="M2" value="2.022080438537487" />
-      <entry key="M5" value="2.421261239374493" />
-      <entry key="M10" value="2.9227291355549956" />
-      <entry key="M15" value="3.1949601860429686" />
-      <entry key="M30" value="3.546340178664347" />
-      <entry key="H1" value="3.7586960345557405" />
-      <entry key="H2" value="3.875493933964636" />
-      <entry key="H4" value="3.936752322007372" />
-      <entry key="D1" value="3.9893178515225607" />
-      <entry key="W1" value="3.9984704928585084" />
+      <entry key="MS100" value="4.603749989187345E-100" />
+      <entry key="MS500" value="1.3612691273795697E-20" />
+      <entry key="S2" value="1.3480504044747209E-5" />
+      <entry key="S5" value="0.01884960137287789" />
+      <entry key="S10" value="0.25155227832603044" />
+      <entry key="S30" value="1.5860653339626156" />
+      <entry key="S60" value="3.251014718045471" />
+      <entry key="M2" value="7.641751979656145" />
+      <entry key="M5" value="18.72218055006731" />
+      <entry key="M10" value="27.599158408537583" />
+      <entry key="M15" value="31.786984873818554" />
+      <entry key="M30" value="36.86116418594656" />
+      <entry key="H1" value="40.7368775417656" />
+      <entry key="H2" value="49.25349652986317" />
+      <entry key="H4" value="66.83026147539046" />
+      <entry key="D1" value="153.18804299382433" />
+      <entry key="W1" value="203.8764738914756" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.001025113948850652" />
-      <entry key="MS500" value="0.25261971150057505" />
-      <entry key="S2" value="0.8697559848161541" />
-      <entry key="S5" value="1.7005363491754968" />
-      <entry key="S10" value="2.47240016186658" />
-      <entry key="S30" value="3.36483617890203" />
-      <entry key="S60" value="3.6706033925802863" />
-      <entry key="M2" value="4.130342905306982" />
-      <entry key="M5" value="8.432692565938497" />
-      <entry key="M10" value="19.48094579469708" />
-      <entry key="M15" value="28.58818611737375" />
-      <entry key="M30" value="43.897524895969845" />
-      <entry key="H1" value="55.19898874914489" />
-      <entry key="H2" value="62.09851617208025" />
-      <entry key="H4" value="65.91503536612302" />
-      <entry key="D1" value="69.29971459594685" />
-      <entry key="W1" value="69.89947168305618" />
+      <entry key="MS100" value="2.562784872126629E-4" />
+      <entry key="MS500" value="0.19131209622783343" />
+      <entry key="S2" value="0.6613702176877448" />
+      <entry key="S5" value="0.8704291405506869" />
+      <entry key="S10" value="1.233927517872367" />
+      <entry key="S30" value="2.979554152172838" />
+      <entry key="S60" value="5.71878452594861" />
+      <entry key="M2" value="14.834482833124746" />
+      <entry key="M5" value="39.67881803244055" />
+      <entry key="M10" value="60.1150159106379" />
+      <entry key="M15" value="69.83391777473258" />
+      <entry key="M30" value="81.64636806162585" />
+      <entry key="H1" value="90.22493248794697" />
+      <entry key="H2" value="106.7733944047732" />
+      <entry key="H4" value="143.8347148745009" />
+      <entry key="D1" value="419.37650079127485" />
+      <entry key="W1" value="605.2881361114646" />
     </decayedShown>
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 2,
-  "fromUser": false
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 2,
+  &quot;fromUser&quot;: false
+}</component>
   <component name="ProjectId" id="3Mvn80UolkKzcySVxGTYGHS8Irv" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.CodeKar.executor": "Run",
-    "Application.Unnamed.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "Spring Boot.BackendApplication.executor": "Run",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "main",
-    "junie.onboarding.icon.badge.shown": "true",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "D:/PROJECTS/CodeKar",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Project",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.0",
-    "to.speed.mode.migration.done": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.CodeKar.executor&quot;: &quot;Run&quot;,
+    &quot;Application.Unnamed.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;Spring Boot.BackendApplication.executor&quot;: &quot;Run&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/PROJECTS/CodeKar&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager">
     <configuration name="CodeKar" type="Application" factoryName="Application">
       <option name="ALTERNATIVE_JRE_PATH" value="25" />
