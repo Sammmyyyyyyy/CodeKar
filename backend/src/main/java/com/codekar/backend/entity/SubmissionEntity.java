@@ -1,0 +1,48 @@
+package com.codekar.backend.entity;
+
+import com.codekar.backend.enums.Verdict;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
+
+import java.time.LocalDateTime;
+
+@Entity
+public class SubmissionEntity {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY , optional = false)
+    @JoinColumn(name = "user_id" , nullable = false)
+    private UserEntity userEntity;
+
+    @ManyToOne(fetch = FetchType.LAZY , optional = false)
+    @JoinColumn(name = "problem_id" , nullable = false)
+    private ProblemEntity problemEntity;
+
+    @Column(name = "language" , nullable = false)
+    private String language;
+
+    @Column(columnDefinition = "TEXT" , nullable = false)
+    private String Code;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "Verdict")
+    private Verdict verdict;
+
+    @Column(name = "runtime_ms" , nullable = false)
+    private Integer runtimeMs;
+
+    @Column(name = "memory_kb" , nullable = false)
+    private Integer memoryKb;
+
+    @Column(name = "created_at" , nullable = false)
+    private LocalDateTime createdAt;
+
+    @PrePersist
+    void onCreate(){
+        createdAt = LocalDateTime.now();
+    }
+
+}
