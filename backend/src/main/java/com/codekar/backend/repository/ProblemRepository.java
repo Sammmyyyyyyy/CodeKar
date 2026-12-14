@@ -12,5 +12,9 @@ public interface ProblemRepository extends JpaRepository<ProblemEntity , Long> {
 
     boolean existsBySlug(String slug);
 
+    boolean existsByTitle(String title);
+
     List<ProblemEntity> findByDifficulty(Difficulty difficulty);
+
+    void delete(Optional<ProblemEntity> problemEntity);
 }

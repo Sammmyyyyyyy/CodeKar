@@ -1,16 +1,17 @@
 package com.codekar.backend.dto;
 
 import com.codekar.backend.entity.ProblemEntity;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 public class CreateTestCaseDTO {
     //problem nhi loge because create Test Case aise end point pe rahega jidhar URL me slug rahega toh slug se problem entity nikal lenge easily !!
 
-    @NotNull(message = "input is required")
+    @NotBlank(message = "input is required")
     private String input;
 
-    @NotNull(message = "output is required")
+    @NotBlank(message = "output is required")
     private String exptected_output;
 
     @NotNull(message = "Is sample flag is required")

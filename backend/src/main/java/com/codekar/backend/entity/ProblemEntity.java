@@ -2,10 +2,16 @@ package com.codekar.backend.entity;
 
 import com.codekar.backend.enums.Difficulty;
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.Setter;
 import org.springframework.web.servlet.tags.form.TextareaTag;
 
 import java.time.LocalDateTime;
 
+@Getter
+@Entity
+@Setter
 public class ProblemEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -14,7 +20,7 @@ public class ProblemEntity {
     @Column(name = "Problem Tittle" , length = 200)
     private String title;
 
-    @Column(name = "timeLimitMs" , nullable = false , length = 220)
+    @Column(name = "slug" , nullable = false , length = 220)
     private String slug;
 
     @Column(name = "statement" , nullable = false)
