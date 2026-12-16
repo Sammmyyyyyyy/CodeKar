@@ -4,7 +4,9 @@ import com.codekar.backend.entity.ProblemEntity;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import lombok.Getter;
 
+@Getter
 public class CreateTestCaseDTO {
     //problem nhi loge because create Test Case aise end point pe rahega jidhar URL me slug rahega toh slug se problem entity nikal lenge easily !!
 
@@ -20,4 +22,8 @@ public class CreateTestCaseDTO {
     @NotNull(message = "Order number is required")
     @Size(min = 1 , message = "Order number should start from 1")
     private Integer orderNo;
+
+    public boolean getIsSample(){
+        return isSample;
+    }
 }

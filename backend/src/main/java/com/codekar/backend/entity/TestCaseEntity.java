@@ -1,10 +1,16 @@
 package com.codekar.backend.entity;
 
 import jakarta.persistence.*;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.Setter;
 import org.hibernate.annotations.ColumnDefault;
 import org.hibernate.tool.schema.internal.ColumnDefinitions;
 
 @Entity
+@Builder
+@Getter
+@Setter
 public class TestCaseEntity {
 
     @Id
@@ -23,8 +29,9 @@ public class TestCaseEntity {
     private String expectedOutput;
 
     @Column(name = "is_sample" , nullable = false)
-    private boolean isSample = false;
+    private Boolean isSample = false;
 
     @Column(name = "order_no" , nullable = false)
     private Integer orderNo;
+
 }

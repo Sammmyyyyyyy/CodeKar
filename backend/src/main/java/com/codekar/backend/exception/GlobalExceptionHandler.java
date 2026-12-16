@@ -1,6 +1,4 @@
 package com.codekar.backend.exception;
-
-import org.springframework.cglib.core.Local;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.FieldError;

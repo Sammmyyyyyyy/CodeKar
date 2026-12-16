@@ -1,12 +1,17 @@
 package com.codekar.backend.entity;
 
+import com.codekar.backend.enums.Language;
 import com.codekar.backend.enums.Verdict;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
+import lombok.Builder;
+import lombok.Data;
 
 import java.time.LocalDateTime;
 
 @Entity
+@Data
+@Builder
 public class SubmissionEntity {
 
     @Id
@@ -22,7 +27,7 @@ public class SubmissionEntity {
     private ProblemEntity problemEntity;
 
     @Column(name = "language" , nullable = false)
-    private String language;
+    private Language language;
 
     @Column(columnDefinition = "TEXT" , nullable = false)
     private String Code;
