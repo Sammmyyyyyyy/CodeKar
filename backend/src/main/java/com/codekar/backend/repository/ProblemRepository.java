@@ -16,5 +16,4 @@ public interface ProblemRepository extends JpaRepository<ProblemEntity , Long> {
 
     List<ProblemEntity> findByDifficulty(Difficulty difficulty);
 
-    void delete(Optional<ProblemEntity> problemEntity);
 }

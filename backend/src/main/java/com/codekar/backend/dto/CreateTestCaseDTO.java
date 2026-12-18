@@ -1,6 +1,7 @@
 package com.codekar.backend.dto;
 
 import com.codekar.backend.entity.ProblemEntity;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -14,13 +15,13 @@ public class CreateTestCaseDTO {
     private String input;
 
     @NotBlank(message = "output is required")
-    private String exptected_output;
+    private String expected_output;
 
     @NotNull(message = "Is sample flag is required")
     private boolean isSample;
 
     @NotNull(message = "Order number is required")
-    @Size(min = 1 , message = "Order number should start from 1")
+    @Min(value = 1, message = "Order number should start from 1")
     private Integer orderNo;
 
     public boolean getIsSample(){

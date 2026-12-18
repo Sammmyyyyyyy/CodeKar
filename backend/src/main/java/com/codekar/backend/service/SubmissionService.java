@@ -34,7 +34,7 @@ public class SubmissionService {
         //as JWT is not implemented so always fetching user with id 1 for mySubmissions
         UserEntity user = userRepository.findById(1L).orElseThrow(() -> new ResourceNotFoundException("User with id 1 not found"));
 
-        List<SubmissionEntity> list = submissionRepository.findByUserId(user.getId());
+        List<SubmissionEntity> list = submissionRepository.findByUserEntity(user);
 
         List<SubmissionListItemDTO> mySubmissionsListDTO = new ArrayList<>();
 

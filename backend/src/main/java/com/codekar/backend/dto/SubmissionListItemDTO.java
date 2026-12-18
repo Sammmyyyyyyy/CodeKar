@@ -2,9 +2,13 @@ package com.codekar.backend.dto;
 
 import com.codekar.backend.enums.Language;
 import com.codekar.backend.enums.Verdict;
+import lombok.AllArgsConstructor;
 import lombok.Builder;
+import lombok.NoArgsConstructor;
 
 @Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class SubmissionListItemDTO {
     private Long id;
     private Language language;

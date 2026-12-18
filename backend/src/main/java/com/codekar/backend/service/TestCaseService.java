@@ -34,15 +34,12 @@ public class TestCaseService {
         ProblemEntity problem = problemRepository.findBySlug(slug)
                 .orElseThrow(() -> new ResourceNotFoundException("Problem with this slug doesn't exist"));
 
-        int nextOrderNo = testCaseRepository.findMaxOrderNoByProblemId(problem.getId()) + 1;
-
-
         TestCaseEntity testCaseEntity = TestCaseEntity.builder()
                 .problemEntity(problem)
                 .input(createTestCaseDTO.getInput())
-                .expectedOutput(createTestCaseDTO.getExptected_output())
+                .expectedOutput(createTestCaseDTO.getExpected_output())
                 .isSample(createTestCaseDTO.getIsSample())
-                .orderNo(nextOrderNo)
+                .orderNo(createTestCaseDTO.getOrderNo())
                 .build();
 
         testCaseRepository.save(testCaseEntity);
@@ -56,7 +53,7 @@ public class TestCaseService {
         ProblemEntity problem = problemRepository.findBySlug(slug)
                 .orElseThrow(() -> new ResourceNotFoundException("Problem with this slug does not exists"));
 
-        testCase.setExpectedOutput(createTestCaseDTO.getExptected_output());
+        testCase.setExpectedOutput(createTestCaseDTO.getExpected_output());
         testCase.setInput(createTestCaseDTO.getInput());
         testCase.setIsSample(createTestCaseDTO.getIsSample());
         testCase.setProblemEntity(problem);
@@ -87,7 +84,7 @@ public class TestCaseService {
 
     public List<AdminTestCaseResponseDTO> getAllTestCase(String slug) {
         ProblemEntity problem = problemRepository.findBySlug(slug).orElseThrow(() -> new ResourceNotFoundException("Problem with this slug does not exists"));
-        List<TestCaseEntity> allTestCases =testCaseRepository.findByProblemIdOrderByOrderNoAsc(problem.getId());
+        List<TestCaseEntity> allTestCases =testCaseRepository.findByProblemEntity_IdOrderByOrderNoAsc(problem.getId());
         List<AdminTestCaseResponseDTO> allTestCasesDTO = new ArrayList<>();
         for(TestCaseEntity testCase : allTestCases){
             allTestCasesDTO.add(AdminTestCaseResponseDTO.builder()

@@ -4,6 +4,7 @@ import com.codekar.backend.dto.CreateProblemRequestDTO;
 import com.codekar.backend.dto.ProblemListResponseDTO;
 import com.codekar.backend.dto.ProblemResponseDTO;
 import com.codekar.backend.entity.ProblemEntity;
+import com.codekar.backend.exception.ResourceNotFoundException;
 import com.codekar.backend.repository.ProblemRepository;
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
@@ -80,10 +81,7 @@ public class ProblemService {
     @Transactional
     public void deleteProblem(String slug) {
         //check if problem with the slug exists
-        Optional<ProblemEntity> problemEntity = problemRepository.findBySlug(slug);
-        if(problemEntity.isEmpty()){
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND , "Problem with the slug " + slug + " not found");
-        }
+        ProblemEntity problemEntity = problemRepository.findBySlug(slug).orElseThrow(() -> new ResourceNotFoundException("Problem with slug " + slug +" does not exists"));
         problemRepository.delete(problemEntity);
     }
 }

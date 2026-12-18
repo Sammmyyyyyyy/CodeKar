@@ -1,9 +1,7 @@
 package com.codekar.backend.entity;
 
 import jakarta.persistence.*;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 import org.hibernate.annotations.ColumnDefault;
 import org.hibernate.tool.schema.internal.ColumnDefinitions;
 
@@ -11,6 +9,8 @@ import org.hibernate.tool.schema.internal.ColumnDefinitions;
 @Builder
 @Getter
 @Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class TestCaseEntity {
 
     @Id

@@ -23,7 +23,7 @@ public class ProblemEntity {
     @Column(name = "slug" , nullable = false , length = 220)
     private String slug;
 
-    @Column(name = "statement" , nullable = false)
+    @Column(name = "statement" , nullable = false , columnDefinition = "TEXT")
     private String statement;
 
     //columnDefinition yeh karta hai ki normally koi bhi string ko JPA/Hibernate Database me varchar bana ke save karta hai jiski length 255 characters ki hoti hai but PS ko bhot bada ho skta hai toh error na aaye store karte time isliye columnDefinition ko "TEXT" krna padta ha!

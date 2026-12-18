@@ -10,6 +10,6 @@ import java.util.List;
 
 @Repository
 public interface TestCaseRepository extends JpaRepository<TestCaseEntity , Long> {
-    int findMaxOrderNoByProblemId(Long problemId);
-    List<TestCaseEntity> findByProblemIdOrderByOrderNoAsc(Long problemId);
+    int findMaxOrderNoByProblemEntity_Id(Long problemId);
+    List<TestCaseEntity> findByProblemEntity_IdOrderByOrderNoAsc(Long problemId);
 }
