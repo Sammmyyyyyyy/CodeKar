@@ -1,11 +1,11 @@
-package com.codekar.backend.dto;
+package com.codekar.backend.dto.auth;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
 @Getter
 @AllArgsConstructor
-public class LoginResponseDTO {
-    private String token;
+public class RegisterResponseDTO {
     private String username;
+    private String email;
 }

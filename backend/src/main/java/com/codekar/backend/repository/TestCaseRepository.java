@@ -1,7 +1,5 @@
 package com.codekar.backend.repository;
 
-import com.codekar.backend.dto.AdminTestCaseResponseDTO;
-import com.codekar.backend.entity.ProblemEntity;
 import com.codekar.backend.entity.TestCaseEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;

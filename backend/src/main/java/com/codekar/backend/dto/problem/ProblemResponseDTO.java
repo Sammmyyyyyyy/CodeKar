@@ -1,4 +1,4 @@
-package com.codekar.backend.dto;
+package com.codekar.backend.dto.problem;
 
 import com.codekar.backend.enums.Difficulty;
 import lombok.AllArgsConstructor;

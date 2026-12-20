@@ -1,7 +1,7 @@
 package com.codekar.backend.controller;
 
-import com.codekar.backend.dto.AdminTestCaseResponseDTO;
-import com.codekar.backend.dto.CreateTestCaseDTO;
+import com.codekar.backend.dto.testcase.AdminTestCaseResponseDTO;
+import com.codekar.backend.dto.testcase.CreateTestCaseDTO;
 import com.codekar.backend.service.TestCaseService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;

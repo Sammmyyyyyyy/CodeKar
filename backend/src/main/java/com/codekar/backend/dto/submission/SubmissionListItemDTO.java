@@ -1,10 +1,12 @@
-package com.codekar.backend.dto;
+package com.codekar.backend.dto.submission;
 
 import com.codekar.backend.enums.Language;
 import com.codekar.backend.enums.Verdict;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.NoArgsConstructor;
+
+import java.time.LocalDateTime;
 
 @Builder
 @NoArgsConstructor
@@ -15,5 +17,5 @@ public class SubmissionListItemDTO {
     private Verdict verdict;
     private Integer timeMs;
     private Integer memoryMs;
-    private Integer createdAt;
+    private LocalDateTime createdAt;
 }

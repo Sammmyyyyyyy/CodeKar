@@ -1,4 +1,4 @@
-package com.codekar.backend.dto;
+package com.codekar.backend.dto.auth;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

@@ -1,8 +1,8 @@
 package com.codekar.backend.controller;
 
-import com.codekar.backend.dto.CreateProblemRequestDTO;
-import com.codekar.backend.dto.ProblemListResponseDTO;
-import com.codekar.backend.dto.ProblemResponseDTO;
+import com.codekar.backend.dto.problem.CreateProblemRequestDTO;
+import com.codekar.backend.dto.problem.ProblemListResponseDTO;
+import com.codekar.backend.dto.problem.ProblemResponseDTO;
 import com.codekar.backend.service.ProblemService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;

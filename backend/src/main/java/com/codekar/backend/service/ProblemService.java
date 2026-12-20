@@ -1,15 +1,14 @@
 package com.codekar.backend.service;
 
-import com.codekar.backend.dto.CreateProblemRequestDTO;
-import com.codekar.backend.dto.ProblemListResponseDTO;
-import com.codekar.backend.dto.ProblemResponseDTO;
+import com.codekar.backend.dto.problem.CreateProblemRequestDTO;
+import com.codekar.backend.dto.problem.ProblemListResponseDTO;
+import com.codekar.backend.dto.problem.ProblemResponseDTO;
 import com.codekar.backend.entity.ProblemEntity;
 import com.codekar.backend.exception.ResourceNotFoundException;
 import com.codekar.backend.repository.ProblemRepository;
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 

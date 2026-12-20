@@ -1,4 +1,4 @@
-package com.codekar.backend.dto;
+package com.codekar.backend.dto.testcase;
 
 import lombok.Data;
 

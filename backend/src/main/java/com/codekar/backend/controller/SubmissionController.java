@@ -1,8 +1,8 @@
 package com.codekar.backend.controller;
 
-import com.codekar.backend.dto.CreateSubmissionDTO;
-import com.codekar.backend.dto.SubmissionListItemDTO;
-import com.codekar.backend.dto.SubmissionResponseDTO;
+import com.codekar.backend.dto.submission.CreateSubmissionDTO;
+import com.codekar.backend.dto.submission.SubmissionListItemDTO;
+import com.codekar.backend.dto.submission.SubmissionResponseDTO;
 import com.codekar.backend.repository.ProblemRepository;
 import com.codekar.backend.repository.SubmissionRepository;
 import com.codekar.backend.service.SubmissionService;

@@ -1,9 +1,7 @@
-package com.codekar.backend.dto;
+package com.codekar.backend.dto.user;
 
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Getter;
-import org.springframework.boot.context.properties.bind.DefaultValue;
 
 @AllArgsConstructor
 @Getter

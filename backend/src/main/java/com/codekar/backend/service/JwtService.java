@@ -1,5 +1,6 @@
 package com.codekar.backend.service;
 
+import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.security.Keys;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
@@ -30,6 +31,7 @@ public class JwtService {
         return Jwts.builder()
                 .subject(userDetails.getUsername())
                 .issuedAt(now)
+                .claim("role" , "USER") //added so that on every we don't have to do DB call to get role
                 .expiration(expiration)
                 .signWith(getSigningKey())
                 .compact();
@@ -39,7 +41,7 @@ public class JwtService {
         return Jwts.parser()
                 .verifyWith(getSigningKey())
                 .build()
-                .parseSignedClaims(token)
+                .parseSignedClaims(token)  //verifies the token and if galat hua ya expired hua toh it will throw error
                 .getPayload();
     }
 
@@ -47,12 +49,19 @@ public class JwtService {
         return getAllClaims(token).getSubject();
     }
 
-    public boolean isTokenValid(String token , UserDetails userDetails){
-        final String username = extractUsername(token);
-        return username.equals(userDetails.getUsername()) && !isTokenExpired(token);
+    public boolean isTokenValid(String token){
+        try{
+            return !isTokenExpired(token);
+        }
+        catch (JwtException | IllegalArgumentException e){
+            return false;
+        }
     }
 
     public boolean isTokenExpired(String token){
         return getAllClaims(token).getExpiration().before(new Date());
+    }
+    public String extractUserRole(String token){
+        return getAllClaims(token).get("role",String.class);
     }
 }

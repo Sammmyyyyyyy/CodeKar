@@ -1,4 +1,4 @@
-package com.codekar.backend.dto;
+package com.codekar.backend.dto.submission;
 
 import com.codekar.backend.enums.Language;
 import com.codekar.backend.enums.Verdict;

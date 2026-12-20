@@ -1,9 +1,9 @@
 package com.codekar.backend.service;
 
-import com.codekar.backend.dto.LoginRequestDTO;
-import com.codekar.backend.dto.LoginResponseDTO;
-import com.codekar.backend.dto.RegisterRequestDTO;
-import com.codekar.backend.dto.UserResponseDTO;
+import com.codekar.backend.dto.auth.LoginRequestDTO;
+import com.codekar.backend.dto.auth.LoginResponseDTO;
+import com.codekar.backend.dto.auth.RegisterRequestDTO;
+import com.codekar.backend.dto.auth.RegisterResponseDTO;
 import com.codekar.backend.entity.UserEntity;
 import com.codekar.backend.repository.UserRepository;
 import jakarta.validation.Valid;
@@ -17,8 +17,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.net.Authenticator;
-
 @Service
 @AllArgsConstructor
 public class AuthService {
@@ -28,7 +26,7 @@ public class AuthService {
     private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
 
-    public UserResponseDTO register(@Valid RegisterRequestDTO registerRequestDTO) {
+    public RegisterResponseDTO register(@Valid RegisterRequestDTO registerRequestDTO) {
 
         //checking for already existing email
 
@@ -55,7 +53,7 @@ public class AuthService {
 
         userRepository.save(user);
 
-        return new UserResponseDTO(user.getId() , user.getUsername() , user.getEmail() , user.getRating());
+        return new RegisterResponseDTO(user.getUsername() , user.getEmail());
     }
 
     public LoginResponseDTO login(@Valid LoginRequestDTO loginRequestDTO) {
