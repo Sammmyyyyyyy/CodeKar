@@ -12,6 +12,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel='stylesheet' href='css/features.css'>
+    <script src='js/insights.js' defer></script>
 </head>
 <body>
 
@@ -28,7 +31,7 @@
         <!-- Navigation Links -->
         <ul class="nav-links">
             <li><a href="#practice">Practice</a></li>
-            <li><a href="#battles">Battles</a></li>
+            <li><a href="battles.html">Battles</a></li>
             <li><a href="#leaderboard">Leaderboard</a></li>
         </ul>
 
@@ -81,7 +84,7 @@
                     Start Coding &rarr;
                 </a>
 
-                <a href="#battles" class="btn-secondary">
+                <a href="battles.html" class="btn-secondary">
                     Explore Battles
                 </a>
 
@@ -90,7 +93,64 @@
         </div>
 
     </section>
-
+    <section class="features" aria-labelledby="features-title">
+        <h2 id="features-title">Everything you need to level up.</h2>
+        <div class="feature-grid">
+            <article class="feature wide" id="practice">
+                <h3>Practice Arena</h3>
+                <p>Pick a problem by topic and difficulty, then track what you’ve solved.</p>
+                <div class="problem-list" aria-label="Sample problems">
+                    <div><b>✓</b> Two Sum <small>Arrays</small><em>Easy</em></div>
+                    <div><b>◐</b> Coin Change <small>Dynamic programming</small><em>Medium</em></div>
+                    <div><b>○</b> Word Ladder <small>Graphs</small><em>Hard</em></div>
+                </div>
+            </article>
+            <article class="feature duel">
+                <h3><a href="battles.html">1v1 Battles <span aria-hidden="true">↗</span></a></h3>
+                <p>Race a friend to solve the same problem before time runs out.</p>
+                <div class="match" aria-label="Example matchup">
+                    <div><b>SH</b>Shaurya</div><strong>VS</strong><div><b>SA</b>Sammy</div>
+                </div>
+            </article>
+            <article class="feature learn">
+                <h3>Learn Together</h3>
+                <p>Ask your opponent for a hint mid-battle.</p>
+                <div class="conversation">
+                    <div>Two Sum works, but how do I skip the nested loop?</div>
+                    <div>Store each number you’ve seen in a map. Look up target − current.</div>
+                </div>
+            </article>
+            <article class="feature wide stats">
+                <h3>Performance Analytics</h3>
+                <p>Follow your weekly progress and spot changes in your solving pace.</p>
+                <figure>
+                    <figcaption><strong>42</strong> solved this week <small>Sample week</small></figcaption>
+                    <div class="weekly" role="img" aria-label="Problems solved Monday through Sunday: 3, 6, 4, 7, 5, 9, 8">
+                        <span style="--n:3">Mon</span><span style="--n:6">Tue</span>
+                        <span style="--n:4">Wed</span><span style="--n:7">Thu</span>
+                        <span style="--n:5">Fri</span><span style="--n:9">Sat</span>
+                        <span style="--n:8">Sun</span>
+                    </div>
+                </figure>
+            </article>
+        </div>
+    </section>
+    <section class="insights" aria-labelledby="insights-title">
+        <div>
+            <p class="eyebrow">ANALYTICS PREVIEW</p>
+            <h2 id="insights-title">What should you practice next?</h2>
+            <p>Compare your solve rate across topics. Pick a topic to see a suggested problem.</p>
+            <div class="suggestion" aria-live="polite">
+                <strong id="suggested">Graphs · Number of Islands</strong>
+                <p id="tip">Try a flood fill. Mark each cell as visited before exploring its neighbors.</p>
+            </div>
+        </div>
+        <div class="rates">
+            <h3>Solved / attempted</h3>
+            <p>Sample data · Last 30 days</p>
+            <div id="topics" role="group" aria-label="Choose a topic"></div>
+        </div>
+    </section>
 </main>
 </body>
 </html>

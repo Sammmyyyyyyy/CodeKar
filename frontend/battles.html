@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>1v1 Battles | CodeKar</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="js/battles.js" defer></script>
+</head>
+<body>
+
+  <!-- Navbar -->
+<header class="header">
+
+    <nav class="navbar">
+
+        <!-- Logo -->
+        <a href="index.html" class="logo">
+            <span>&lt;/&gt;</span> CodeKar
+        </a>
+
+        <!-- Navigation Links -->
+        <ul class="nav-links">
+            <li><a href="#practice">Practice</a></li>
+            <li><a href="battles.html" aria-current="page">Battles</a></li>
+            <li><a href="#leaderboard">Leaderboard</a></li>
+        </ul>
+
+        <!-- Authentication -->
+       <div class="nav-actions">
+
+    <button class="theme-toggle" id="theme-toggle"
+            aria-label="Switch to light mode">
+        <span aria-hidden="true">☀</span>
+    </button>
+
+    <a href="#login" class="login-btn">Login</a>
+
+    <a href="#signup" class="signup-btn">Get Started</a>
+
+</div>
+    </nav>
+
+</header>
+<main>
+    <div class="arena-intro">
+        <h1>1v1 Coding Battle</h1>
+        <p>Try a simulated round of Two Sum. Submit to advance the score or ask for a hint.</p>
+    </div>
+<!-- Battle Preview -->
+<section class="battle-section" id="battles">
+
+    <div class="battle-container">
+
+        <!-- Battle Header -->
+        <div class="battle-header">
+
+            <div class="battle-status">
+                <span class="live-dot"></span>
+                DEMO BATTLE
+            </div>
+
+        <div class="battle-timer" id="battle-timer">
+    15:00
+</div>
+
+            <div class="battle-problem">
+                Two Sum
+                <span class="difficulty">Easy</span>
+            </div>
+
+        </div>
+
+        <!-- Battle Arena -->
+        <div class="battle-arena">
+
+            <!-- Player 1 -->
+            <article class="player">
+
+                <div class="player-header">
+                    <div class="player-info">
+    <div class="avatar avatar-purple">SH</div>
+    <h3>Shaurya</h3>
+</div>
+                    <span>JavaScript</span>
+                </div>
+
+                <div class="code-editor">
+                    <pre><code><span class="keyword">function</span> <span class="function-name">twoSum</span>(nums, target) {
+    <span class="keyword">const</span> map = <span class="keyword">new</span> <span class="function-name">Map</span>();
+
+    <span class="keyword">for</span> (<span class="keyword">let</span> i = 0; i &lt; nums.length; i++) {
+        <span class="keyword">const</span> diff = target - nums[i];
+
+        <span class="comment">// Find the complement</span>
+    }
+}</code></pre>
+                </div>
+
+                <div class="player-footer">
+    <span id="player1-score">8/10 Passed</span>
+    <button type="button" id="submit-btn">
+        Submit
+    </button>
+</div>
+
+            </article>
+
+            <!-- Player 2 -->
+            <article class="player">
+
+                <div class="player-header">
+                    <div class="player-info">
+    <div class="avatar avatar-blue">SA</div>
+    <h3>Sammy</h3>
+</div>
+                    <span>Java</span>
+                </div>
+
+                <div class="code-editor">
+                    <pre><code><span class="keyword">class</span> <span class="function-name">Solution</span> {
+    <span class="keyword">public int</span>[] <span class="function-name">twoSum</span>(
+        <span class="keyword">int</span>[] nums, <span class="keyword">int</span> target) {
+
+        <span class="comment">// Find the complement</span>
+
+    }
+}</code></pre>
+                </div>
+
+              <div class="player-footer">
+    <span id="player2-score">5/10 Passed</span>
+    <button type="button" id="help-btn">
+        Ask for Help
+    </button>
+</div>
+
+            </article>
+
+        </div>
+        <!-- Battle Feedback -->
+<div class="battle-feedback">
+
+    <p id="battle-message" role="status">
+        Battle in progress...
+    </p>
+
+    <button type="button" id="reset-btn">
+        Restart Battle
+    </button>
+
+</div>
+
+    </div>
+
+</section>
+</main>
+</body>
+</html>

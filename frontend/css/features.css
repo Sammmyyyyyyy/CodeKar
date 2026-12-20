@@ -1,0 +1,164 @@
+.features {
+    --violet: #c4b5fd;
+    --green: #6ee7b7;
+    --amber: #fcd34d;
+    --rose: #fda4af;
+    max-width: 1140px;
+    margin: auto;
+    padding: 56px 24px 100px;
+}
+[data-theme="light"] .features {
+    --violet: #6437be;
+    --green: #047857;
+    --amber: #92400e;
+    --rose: #be123c;
+}
+.features h2, .feature h3 {
+    font-family: "Space Grotesk", sans-serif;
+    letter-spacing: -.04em;
+    line-height: 1.15;
+}
+.features h2 {
+    text-align: center;
+    font-size: clamp(32px, 4vw, 48px);
+    margin-bottom: 36px;
+    text-wrap: balance;
+}
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
+}
+.feature {
+    grid-column: span 2;
+    padding: clamp(20px, 3vw, 34px);
+    background: radial-gradient(ellipse at 95% 105%, #8b5cf61c, transparent 65%), var(--card-color);
+    border: 1px solid var(--border-color);
+    border-radius: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color .25s;
+    scroll-margin-top: 24px;
+}
+.feature.wide { grid-column: span 3; }
+.feature:hover, .feature:target { border-color: var(--primary-color); }
+.feature h3 { font-size: 25px; }
+.feature p { font-size: 15px; color: var(--text-muted); margin-bottom: 16px; }
+.feature > :last-child { margin-top: auto; }
+.problem-list, .stats figure {
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    font-size: 14px;
+}
+.problem-list div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+    font-weight: 600;
+}
+.problem-list div + div { border-top: 1px solid var(--border-color); }
+.problem-list small, .stats small { color: var(--text-muted); font-weight: 400; }
+.problem-list em { margin-left: auto; font: 600 12px Inter, sans-serif; }
+.problem-list div:first-child :is(b,em) { color: var(--green); }
+.problem-list div:nth-child(2) :is(b,em) { color: var(--amber); }
+.problem-list div:last-child em { color: var(--rose); }
+.duel { position: relative; background: radial-gradient(ellipse at 50% 85%, #8b5cf62b, transparent 65%), var(--card-color); }
+.duel a::after { position: absolute; inset: 0; content: ""; }
+.duel a span { float: right; color: var(--violet); }
+.duel a:hover, .match strong { color: var(--violet); }
+.match { display: flex; align-items: center; justify-content: space-evenly; min-height: 155px; }
+.match strong { font: italic 700 22px "Space Grotesk", sans-serif; }
+.match div { text-align: center; font-size: 13px; }
+.match b {
+    display: grid;
+    place-items: center;
+    width: 68px;
+    aspect-ratio: 1;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    color: white;
+    font-size: 20px;
+    background: linear-gradient(135deg,#9866fa,#5420bd);
+    box-shadow: 0 0 0 5px #8b5cf622;
+}
+.match div:last-child b { background: linear-gradient(135deg,#3897f5,#193db4); box-shadow: 0 0 0 5px #398aff22; }
+.conversation div { max-width: 88%; padding: 13px 16px; font-size: 14px; border-radius: 16px 16px 16px 3px; background: var(--bg-color); }
+.conversation div + div { margin: 12px 0 0 auto; border-radius: 16px 16px 3px; background: #6936ce; color: white; }
+.stats figure { padding: 14px 18px; }
+.stats figcaption { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.stats strong { font-size: 24px; }
+.stats small { margin-left: auto; }
+.weekly { display: flex; align-items: end; justify-content: space-around; margin-top: 10px; }
+.weekly span { width: 10%; text-align: center; font-size: 11px; color: var(--text-muted); }
+.weekly span::before {
+    content: "";
+    display: block;
+    height: calc(var(--n) * 8px);
+    margin-bottom: 6px;
+    border-radius: 5px 5px 0 0;
+    background: linear-gradient(#a78bfa,#7138df);
+}
+@media (max-width: 950px) {
+    .problem-list small { display: none; }
+}
+@media (max-width: 800px) {
+    .feature-grid { grid-template-columns: minmax(0, 1fr); }
+    .feature, .feature.wide { grid-column: auto; }
+    .features { padding: 30px 16px 64px; }
+}
+@media (max-width: 420px) {
+    .stats small { display: none; }
+    .problem-list div { padding: 12px 8px; gap: 6px; font-size: 13px; }
+    .weekly span { width: 13%; }
+}
+
+/* Topic analytics preview */
+.insights {
+    max-width: 1092px;
+    margin: 0 auto 96px;
+    padding: 52px 24px 0;
+    border-top: 1px solid var(--border-color);
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: clamp(32px, 6vw, 84px);
+    align-items: center;
+}
+.insights p { color: var(--text-muted); font-size: 15px; }
+.insights .eyebrow { color: #b49afa; font: 600 12px monospace; letter-spacing: .14em; }
+[data-theme="light"] .insights .eyebrow { color: #6735bd; }
+.insights h2 { font: 700 clamp(32px,4vw,48px)/1.1 "Space Grotesk",sans-serif; letter-spacing: -.045em; margin: 16px 0; }
+.suggestion { margin-top: 28px; border-left: 3px solid var(--primary-color); padding: 12px 18px; background: #9061fa10; }
+.suggestion p { margin-top: 6px; }
+.rates { padding: 24px; background: var(--card-color); border: 1px solid var(--border-color); border-radius: 20px; }
+.rates p { font-size: 13px; margin-bottom: 16px; }
+.rates button {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: inherit;
+    font: 500 14px Inter,sans-serif;
+    text-align: left;
+    cursor: pointer;
+}
+.rates button:hover { background: var(--bg-color); }
+.rates button[aria-pressed="true"] { border-color: var(--primary-color); background: #9061fa14; }
+.rates button span { font-variant-numeric: tabular-nums; }
+.rates button::after {
+    content: "";
+    grid-column: 1 / -1;
+    height: 7px;
+    border-radius: 6px;
+    background: linear-gradient(90deg, var(--primary-color) var(--rate), var(--border-color) var(--rate));
+}
+@media (max-width: 800px) {
+    .insights { grid-template-columns: 1fr; padding: 36px 16px 0; margin-bottom: 56px; }
+    .rates { padding: 16px; }
+}
