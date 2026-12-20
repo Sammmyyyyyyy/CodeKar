@@ -17,7 +17,7 @@ public class ProblemEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "Problem Tittle" , length = 200)
+    @Column(name = "`Problem Tittle`" , length = 200)
     private String title;
 
     @Column(name = "slug" , nullable = false , length = 220)

@@ -25,6 +25,7 @@ public class UserEntity {
     private String email;
 
     @Column(name="pass_hash" , nullable = false)
+    @com.fasterxml.jackson.annotation.JsonIgnore
     private String password;
 
     @Column(name="createdAt" , nullable = false)

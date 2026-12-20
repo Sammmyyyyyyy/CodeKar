@@ -30,6 +30,8 @@ public class AuthService {
 
         //checking for already existing email
 
+        if (registerRequestDTO.getPassword().getBytes(java.nio.charset.StandardCharsets.UTF_8).length > 72)
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
         if(userRepository.existsByEmail(registerRequestDTO.getEmail())){
             throw new ResponseStatusException(HttpStatus.CONFLICT , "Email already exists");
         }

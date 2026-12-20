@@ -1,0 +1,11 @@
+{
+  "name": "codekar-practice",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "monaco-editor": "0.52.2"
+  }
+}

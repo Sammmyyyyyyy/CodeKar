@@ -9,6 +9,8 @@ import lombok.Getter;
 public class RegisterRequestDTO {
 
     @NotBlank(message = "username is required")
+    @Size(max=32)
+    @jakarta.validation.constraints.Pattern(regexp="[A-Za-z0-9_]+")
     private String username;
 
     @NotBlank
@@ -17,5 +19,6 @@ public class RegisterRequestDTO {
 
     @NotBlank
     @Email(message = "Correct email format required")
+    @Size(max=200)
     private String email;
 }
