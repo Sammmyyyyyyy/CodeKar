@@ -1,25 +1,33 @@
 package com.codekar.backend.service;
 
+import com.codekar.backend.dto.LoginRequestDTO;
 import com.codekar.backend.dto.RegisterRequestDTO;
 import com.codekar.backend.dto.UserResponseDTO;
 import com.codekar.backend.entity.UserEntity;
 import com.codekar.backend.repository.UserRepository;
 import jakarta.validation.Valid;
+import lombok.AllArgsConstructor;
+import org.apache.catalina.User;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.net.Authenticator;
+
 @Service
+@AllArgsConstructor
 public class AuthService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
-
-    public AuthService(UserRepository userRepository , PasswordEncoder passwordEncoder){
-        this.userRepository = userRepository;
-        this.passwordEncoder = passwordEncoder;
-    }
+    private final AuthenticationManager authenticationManager;
+    private final JwtService jwtService;
 
     public UserResponseDTO register(@Valid RegisterRequestDTO registerRequestDTO) {
 
@@ -49,5 +57,19 @@ public class AuthService {
         userRepository.save(user);
 
         return new UserResponseDTO(user.getId() , user.getUsername() , user.getEmail() , user.getRating());
+    }
+
+    public UserResponseDTO login(@Valid LoginRequestDTO loginRequestDTO) {
+
+        //yeh authenticationmanager same vohi karega jo tu soch rha hai ki data base se check !
+        Authentication authentication = authenticationManager
+            .authenticate(
+                    new UsernamePasswordAuthenticationToken(
+                            loginRequestDTO.getUsername() ,
+                            loginRequestDTO.getPassword()));
+
+        UserDetails userDetails = (UserDetails) authentication.getPrincipal();
+        String token = jwtService.generateToken(userDetails);
+
     }
 }

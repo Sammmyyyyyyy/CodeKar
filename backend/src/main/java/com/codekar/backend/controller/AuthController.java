@@ -1,5 +1,6 @@
 package com.codekar.backend.controller;
 
+import com.codekar.backend.dto.LoginRequestDTO;
 import com.codekar.backend.dto.RegisterRequestDTO;
 import com.codekar.backend.dto.UserResponseDTO;
 import com.codekar.backend.service.AuthService;
@@ -26,6 +27,12 @@ public class AuthController {
     public ResponseEntity<UserResponseDTO> register(@Valid @RequestBody RegisterRequestDTO registerRequestDTO){
         UserResponseDTO userResponseDTO = authService.register(registerRequestDTO);
         return new ResponseEntity<>(userResponseDTO , HttpStatus.CREATED);
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<UserResponseDTO> login(@Valid @RequestBody LoginRequestDTO loginRequestDTO){
+        UserResponseDTO userResponseDTO = authService.login(loginRequestDTO);
+        return new ResponseEntity<>(userResponseDTO , HttpStatus.OK);
     }
 
 }
