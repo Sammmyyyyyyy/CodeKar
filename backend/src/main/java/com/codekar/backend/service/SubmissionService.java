@@ -1,8 +1,8 @@
 package com.codekar.backend.service;
 
-import com.codekar.backend.dto.CreateSubmissionDTO;
-import com.codekar.backend.dto.SubmissionListItemDTO;
-import com.codekar.backend.dto.SubmissionResponseDTO;
+import com.codekar.backend.dto.submission.CreateSubmissionDTO;
+import com.codekar.backend.dto.submission.SubmissionListItemDTO;
+import com.codekar.backend.dto.submission.SubmissionResponseDTO;
 import com.codekar.backend.entity.ProblemEntity;
 import com.codekar.backend.entity.SubmissionEntity;
 import com.codekar.backend.entity.UserEntity;
@@ -12,10 +12,7 @@ import com.codekar.backend.repository.ProblemRepository;
 import com.codekar.backend.repository.SubmissionRepository;
 import com.codekar.backend.repository.UserRepository;
 import lombok.AllArgsConstructor;
-import org.springframework.http.HttpStatusCode;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -45,8 +42,8 @@ public class SubmissionService {
                             .language(submissionEntity.getLanguage())
                             .verdict(submissionEntity.getVerdict())
                             .timeMs(submissionEntity.getRuntimeMs())
-                            .memoryMs(submissionEntity.getRuntimeMs())
-                            .createdAt(submissionEntity.getMemoryKb())
+                            .memoryMs(submissionEntity.getMemoryKb())
+                            .createdAt(submissionEntity.getCreatedAt())
                             .build());
         }
 
@@ -64,7 +61,7 @@ public class SubmissionService {
                 .userEntity(user)
                 .problemEntity(problem)
                 .language(createSubmissionDTO.getLanguage())
-                .Code(createSubmissionDTO.getCode())
+                .code(createSubmissionDTO.getCode())
                 .verdict(Verdict.PENDING)
                 .runtimeMs(1500)
                 .memoryKb(500)
@@ -92,7 +89,7 @@ public class SubmissionService {
         }
         return SubmissionResponseDTO.builder()
                 .id(submissionEntity.getId())
-                .problemSlug(submissionEntity.getCode())
+                .problemSlug(submissionEntity.getProblemEntity().getSlug())
                 .language(submissionEntity.getLanguage())
                 .code(submissionEntity.getCode())
                 .verdict(submissionEntity.getVerdict())

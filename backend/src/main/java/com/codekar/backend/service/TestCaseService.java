@@ -1,7 +1,7 @@
 package com.codekar.backend.service;
 
-import com.codekar.backend.dto.AdminTestCaseResponseDTO;
-import com.codekar.backend.dto.CreateTestCaseDTO;
+import com.codekar.backend.dto.testcase.AdminTestCaseResponseDTO;
+import com.codekar.backend.dto.testcase.CreateTestCaseDTO;
 import com.codekar.backend.entity.ProblemEntity;
 import com.codekar.backend.entity.TestCaseEntity;
 import com.codekar.backend.exception.ResourceNotFoundException;
@@ -9,16 +9,11 @@ import com.codekar.backend.repository.ProblemRepository;
 import com.codekar.backend.repository.TestCaseRepository;
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
-import lombok.Setter;
-import org.hibernate.sql.results.graph.entity.AbstractDiscriminatedEntityResultGraphNode;
-import org.hibernate.validator.internal.constraintvalidators.bv.number.bound.decimal.AbstractDecimalMinValidator;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class TestCaseService {

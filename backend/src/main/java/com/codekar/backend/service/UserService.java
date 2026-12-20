@@ -1,12 +1,9 @@
 package com.codekar.backend.service;
 
-import com.codekar.backend.dto.UserResponseDTO;
 import com.codekar.backend.entity.UserEntity;
 import com.codekar.backend.repository.UserRepository;
-import org.springframework.boot.webmvc.autoconfigure.WebMvcProperties;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Service

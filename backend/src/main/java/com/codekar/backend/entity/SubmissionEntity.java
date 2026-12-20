@@ -30,20 +30,21 @@ public class SubmissionEntity {
     @JoinColumn(name = "problem_id" , nullable = false)
     private ProblemEntity problemEntity;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "language" , nullable = false)
     private Language language;
 
     @Column(columnDefinition = "TEXT" , nullable = false)
-    private String Code;
+    private String code;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "Verdict")
     private Verdict verdict;
 
-    @Column(name = "runtime_ms" , nullable = false)
+    @Column(name = "runtime_ms")
     private Integer runtimeMs;
 
-    @Column(name = "memory_kb" , nullable = false)
+    @Column(name = "memory_kb")
     private Integer memoryKb;
 
     @Column(name = "created_at" , nullable = false)

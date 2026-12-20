@@ -1,12 +1,11 @@
-package com.codekar.backend.dto;
+package com.codekar.backend.dto.auth;
 
-import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 
 @Getter
-public class RegisterRequestDTO {
+public class LoginRequestDTO {
 
     @NotBlank(message = "username is required")
     private String username;
@@ -14,8 +13,4 @@ public class RegisterRequestDTO {
     @NotBlank
     @Size(min = 8 , max = 24 , message = "Password must be of size 8 to 24")
     private String password;
-
-    @NotBlank
-    @Email(message = "Correct email format required")
-    private String email;
 }
