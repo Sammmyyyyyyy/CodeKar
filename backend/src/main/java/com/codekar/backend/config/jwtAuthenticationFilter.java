@@ -28,7 +28,7 @@ public class jwtAuthenticationFilter extends OncePerRequestFilter {
 
         //check if authHeader is not empty and it does startswith Bearer ( bcz jwt token ko "bearer token" is format me bhejta hai springboot
 
-        if(authHeader == null || !authHeader.startsWith("Bearer")){
+        if(authHeader == null || !authHeader.startsWith("Bearer ")){
             filterChain.doFilter(request,response);
             return;
         }
