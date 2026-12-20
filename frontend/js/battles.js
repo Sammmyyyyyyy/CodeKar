@@ -12,7 +12,10 @@ const resetBtn = document.getElementById("reset-btn");
 const battleMessage = document.getElementById("battle-message");
 // Battle State
 
-let timeLeft = 900;
+const minutesRequested = Number(new URLSearchParams(location.search).get("minutes"));
+const duration = [5,15,30].includes(minutesRequested) ? minutesRequested*60 : 900;
+let timeLeft = duration;
+let deadline;
 
 let player1Passed = 8;
 let player2Passed = 5;
@@ -28,22 +31,23 @@ function updateTimer() {
         ":" +
         String(seconds).padStart(2, "0");
 }
+// Recompute from the deadline when background tabs resume.
+function tick() {
+    if (!battleActive) return;
+    timeLeft = Math.max(0, Math.ceil((deadline-Date.now())/1000));
+    updateTimer();
+    if (!timeLeft) endBattle("Time's up! Battle finished.");
+}
 function startTimer() {
     clearInterval(countdown);
-
-    countdown = setInterval(function () {
-        timeLeft--;
-
-        updateTimer();
-
-        if (timeLeft <= 0) {
-            endBattle("Time's up! Battle finished.");
-        }
-
-    }, 1000);
+    deadline = Date.now()+duration*1000;
+    countdown = setInterval(tick,1000);
 }
+document.addEventListener("visibilitychange",tick);
+window.addEventListener("pageshow",tick);
 submitBtn.addEventListener("click", function () {
 
+    tick();
     if (!battleActive) return;
 
     player1Passed++;
@@ -52,7 +56,7 @@ submitBtn.addEventListener("click", function () {
         `${player1Passed}/10 Passed`;
 
     battleMessage.textContent =
-        "Submission evaluated successfully!";
+        "Demo submission · One more test passed.";
 
     if (player1Passed >= 10) {
         endBattle("🏆 Shaurya wins the battle!");
@@ -72,6 +76,7 @@ let hintIndex = 0;
 
 helpBtn.addEventListener("click", function () {
 
+    tick();
     if (!battleActive) return;
 
     battleMessage.textContent =
@@ -86,6 +91,7 @@ helpBtn.addEventListener("click", function () {
 function endBattle(message) {
 
     battleActive = false;
+    document.querySelector(".battle-status").textContent="ROUND OVER";
 
     clearInterval(countdown);
 
@@ -96,13 +102,16 @@ function endBattle(message) {
 }
 function resetBattle() {
 
-    timeLeft = 900;
+    timeLeft = duration;
 
     player1Passed = 8;
     player2Passed = 5;
 
     hintIndex = 0;
     battleActive = true;
+    const dot=document.createElement("span");
+    dot.className="live-dot";
+    document.querySelector(".battle-status").replaceChildren(dot,"DEMO BATTLE");
 
     player1Score.textContent = "8/10 Passed";
     player2Score.textContent = "5/10 Passed";

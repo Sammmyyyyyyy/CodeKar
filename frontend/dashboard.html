@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | CodeKar</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/site.css">
+    <script src="js/script.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="js/workspace.js" defer></script>
+</head>
+<body id="top">
+<header class="header">
+    <nav class="navbar" aria-label="Main">
+        <a href="index.html" class="logo"><span>&lt;/&gt;</span> CodeKar</a>
+        <ul class="nav-links">
+            <li><a href="practice.html">Practice</a></li>
+            <li><a href="lobby.html">Battles</a></li>
+            <li><a href="leaderboard.html">Leaderboard</a></li>
+            <li><a href="dashboard.html" aria-current="page">Dashboard</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch theme"><span aria-hidden="true">☀</span></button>
+            <a href="profile.html" class="signup-btn">Profile</a>
+        </div>
+    </nav>
+</header>
+<main class="workspace">
+    <h1>Dashboard</h1>
+    <p class="summary">Your self-reported progress on this browser.</p>
+
+    <section id="activity" aria-label="Recent activity" class="panel"></section>
+    <div class="metrics" id="metrics"></div>
+    <div class="split">
+        <section class="panel"><h2>Progress by topic</h2><div id="breakdown"></div></section>
+        <section class="panel"><h2>Continue practicing</h2><div id="continue"></div><a href="practice.html" class="back">Browse problems →</a></section>
+    </div>
+</main>
+</body>
+</html>

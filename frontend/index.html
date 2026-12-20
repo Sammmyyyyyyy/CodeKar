@@ -5,51 +5,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>CodeKar | Practice. Compete. Grow Together.</title>
-
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/site.css">
     <script src="js/script.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel='stylesheet' href='css/features.css'>
-    <script src='js/insights.js' defer></script>
+
+    <link rel="stylesheet" href="css/features.css">
+    <link rel="stylesheet" href="css/motion.css">
+    <script src="js/insights.js" defer></script>
+    <script src="js/motion.js" defer></script>
 </head>
-<body>
-
-  <!-- Navbar -->
+<body id="top">
 <header class="header">
-
-    <nav class="navbar">
-
-        <!-- Logo -->
-        <a href="index.html" class="logo">
-            <span>&lt;/&gt;</span> CodeKar
-        </a>
-
-        <!-- Navigation Links -->
+    <nav class="navbar" aria-label="Main">
+        <a href="index.html" aria-current="page" class="logo"><span>&lt;/&gt;</span> CodeKar</a>
         <ul class="nav-links">
-            <li><a href="#practice">Practice</a></li>
-            <li><a href="battles.html">Battles</a></li>
-            <li><a href="#leaderboard">Leaderboard</a></li>
+            <li><a href="practice.html">Practice</a></li>
+            <li><a href="lobby.html">Battles</a></li>
+            <li><a href="leaderboard.html">Leaderboard</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
         </ul>
-
-        <!-- Authentication -->
-       <div class="nav-actions">
-
-    <button class="theme-toggle" id="theme-toggle"
-            aria-label="Switch to light mode">
-        <span aria-hidden="true">☀</span>
-    </button>
-
-    <a href="#login" class="login-btn">Login</a>
-
-    <a href="#signup" class="signup-btn">Get Started</a>
-
-</div>
+        <div class="nav-actions">
+            <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch theme"><span aria-hidden="true">☀</span></button>
+            <a href="profile.html" class="signup-btn">Profile</a>
+        </div>
     </nav>
-
 </header>
 <main>
 
@@ -60,8 +44,8 @@
 
             <!-- Badge -->
             <div class="hero-badge">
-                <span>⚡</span>
-                Real-time Coding Battles
+                <span aria-hidden="true"></span>
+                1v1 battle demo
             </div>
 
             <!-- Heading -->
@@ -73,15 +57,14 @@
 
             <!-- Description -->
             <p class="hero-description">
-                Master DSA, challenge developers in real-time,
-                and learn from every coding battle.
+                Practice algorithms, try a timed duel, and learn a new approach with every hint.
             </p>
 
             <!-- Action Buttons -->
             <div class="hero-actions">
 
-                <a href="#practice" class="btn-primary">
-                    Start Coding &rarr;
+                <a href="practice.html" class="btn-primary">
+                    Start coding &rarr;
                 </a>
 
                 <a href="battles.html" class="btn-secondary">
@@ -92,12 +75,76 @@
 
         </div>
 
+        <!-- Decorative exploded view of the CodeKar chip -->
+        <div class="chip" aria-hidden="true">
+            <svg viewBox="0 0 560 500" fill="none">
+                <defs>
+                    <linearGradient id="rim">
+                        <stop stop-color="#746bff"/><stop offset=".26" stop-color="#bd9bff"/>
+                        <stop offset=".5" stop-color="#fff"/><stop offset=".8" stop-color="#76caff"/><stop offset="1" stop-color="#5751fd"/>
+                    </linearGradient>
+                    <linearGradient id="edge">
+                        <stop stop-color="#5836bf"/><stop offset=".05" stop-color="#271456"/>
+                        <stop offset=".46" stop-color="#5232b1"/><stop offset=".5" stop-color="#ad99ff"/>
+                        <stop offset=".55" stop-color="#352288"/><stop offset=".95" stop-color="#132471"/><stop offset="1" stop-color="#697dff"/>
+                    </linearGradient>
+                    <linearGradient id="glass" x2=".75" y2="1">
+                        <stop stop-color="#c6b7ff"/><stop offset=".33" stop-color="#7950fd"/>
+                        <stop offset=".7" stop-color="#4b3cec"/><stop offset="1" stop-color="#56bbff"/>
+                    </linearGradient>
+                    <radialGradient id="core">
+                        <stop stop-color="white"/><stop offset=".32" stop-color="#75eaff"/>
+                        <stop offset=".7" stop-color="#685cff"/><stop offset="1" stop-color="#2f166d"/>
+                    </radialGradient>
+                    <pattern id="mesh" width="40" height="22" patternUnits="userSpaceOnUse">
+                        <path d="M0 11 20 0 40 11 20 22Z" stroke="#dbe3ff" stroke-opacity=".24"/>
+                    </pattern>
+                    <path id="plate" d="M105 0 Q105 -5 116 -11 L262 -91 Q280 -101 298 -91 L444 -11 Q466 0 444 11 L298 91 Q280 101 262 91 L116 11 Q105 5 105 0Z"/>
+                    <path id="wall" d="M105 0V20Q105 25 116 31L262 111Q280 121 298 111L444 31Q455 25 455 20V0L280 90Z" fill="url(#edge)" stroke="url(#rim)"/>
+                    <g id="board">
+                        <use href="#wall"/>
+                        <use href="#plate" fill="#171339" stroke="url(#rim)" stroke-width="2"/>
+                        <use href="#plate" fill="url(#mesh)"/>
+                        <use href="#plate" transform="translate(56 0) scale(.8)" stroke="#aeaaff" stroke-dasharray="2 6" stroke-width="4"/>
+                    </g>
+                    <g id="trace" stroke="currentColor" stroke-linecap="round">
+                        <path d="M166 301 84 256V214L30 184M150 316 57 265M190 375 89 430H35M220 392 111 452M113 337 54 369V395"/>
+                        <g fill="currentColor"><circle cx="30" cy="184" r="3"/><circle cx="57" cy="265" r="2"/><circle cx="35" cy="430" r="3"/><circle cx="111" cy="452" r="2"/><circle cx="54" cy="395" r="3"/></g>
+                    </g>
+                </defs>
+                <g opacity=".65"><use href="#trace"/><use href="#trace" transform="translate(560) scale(-1 1)"/></g>
+                <g class="chip-base">
+                    <use href="#plate" transform="translate(-56 348) scale(1.2)" stroke="currentColor" stroke-dasharray="4 6"/>
+                    <use href="#board" y="332"/>
+                    <use href="#plate" transform="translate(98 332) scale(.65)" fill="url(#core)"/>
+                </g>
+                <g stroke="url(#rim)" stroke-dasharray="4 6" opacity=".75">
+                    <path d="M112 150V330M448 150V330M280 242V428M280 52V237"/>
+                </g>
+                <g class="chip-mid">
+                    <use href="#wall" y="244"/>
+                    <use href="#plate" y="244" fill="url(#core)" stroke="url(#rim)" stroke-width="2"/>
+                    <use href="#plate" y="244" fill="url(#mesh)"/>
+                    <path d="M118 23 264 103Q280 112 296 103L443 23" transform="translate(0 244)" stroke="#8afaff" stroke-width="4" class="lit"/>
+                </g>
+                <g class="chip-top">
+                    <use href="#wall" y="140"/>
+                    <use href="#plate" y="140" fill="url(#glass)" stroke="url(#rim)" stroke-width="2"/>
+                    <use href="#plate" transform="translate(18.2 140) scale(.935)" stroke="white" opacity=".42"/>
+                    <use href="#plate" transform="translate(34 140) scale(.88)" fill="url(#mesh)" opacity=".35"/>
+                    <g transform="matrix(1 .55 -1 .55 280 140)" stroke="white" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" class="lit">
+                        <path d="M-31 -21 -54 0 -31 21M31 -21 54 0 31 21M10 -34 -10 34"/>
+                    </g>
+                    <path d="M135 166 164 182M171 186 182 192M189 196 193 198" stroke="#ffdfff" stroke-width="3" stroke-linecap="round"/>
+                </g>
+            </svg>
+        </div>
     </section>
     <section class="features" aria-labelledby="features-title">
         <h2 id="features-title">Everything you need to level up.</h2>
         <div class="feature-grid">
             <article class="feature wide" id="practice">
-                <h3>Practice Arena</h3>
+                <h3><a href="practice.html">Practice Arena ↗</a></h3>
                 <p>Pick a problem by topic and difficulty, then track what you’ve solved.</p>
                 <div class="problem-list" aria-label="Sample problems">
                     <div><b>✓</b> Two Sum <small>Arrays</small><em>Easy</em></div>
@@ -121,7 +168,7 @@
                 </div>
             </article>
             <article class="feature wide stats">
-                <h3>Performance Analytics</h3>
+                <h3><a href="dashboard.html">Performance Analytics ↗</a></h3>
                 <p>Follow your weekly progress and spot changes in your solving pace.</p>
                 <figure>
                     <figcaption><strong>42</strong> solved this week <small>Sample week</small></figcaption>
@@ -135,7 +182,7 @@
             </article>
         </div>
     </section>
-    <section class="insights" aria-labelledby="insights-title">
+    <section id="analytics" class="insights" aria-labelledby="insights-title">
         <div>
             <p class="eyebrow">ANALYTICS PREVIEW</p>
             <h2 id="insights-title">What should you practice next?</h2>
@@ -151,6 +198,57 @@
             <div id="topics" role="group" aria-label="Choose a topic"></div>
         </div>
     </section>
+    <section class="guide" id="how" aria-labelledby="how-title">
+        <h2 id="how-title">How CodeKar works</h2>
+        <ol>
+            <li>
+                <svg viewBox="0 0 160 96" aria-hidden="true">
+                    <rect x="37" y="14" width="86" height="56" rx="9" transform="rotate(-10 80 42)"/>
+                    <rect x="37" y="22" width="86" height="56" rx="9"/>
+                    <path d="M49 37h24 M49 48h43 M49 59h34"/>
+                    <circle cx="111" cy="64" r="15"/><path d="m104 64 5 5 9-11"/>
+                </svg>
+                <h3>Pick a problem</h3>
+                <p>Start with a topic you want to improve. Try Two Sum to practice using a hash map.</p>
+            </li>
+            <li>
+                <svg viewBox="0 0 160 96" aria-hidden="true">
+                    <rect x="14" y="22" width="58" height="52" rx="9"/>
+                    <rect x="88" y="22" width="58" height="52" rx="9"/>
+                    <path d="M15 35h56 M89 35h56 M38 45l-9 9 9 9 M122 45l9 9-9 9"/>
+                    <path class="flash" d="M86 10 62 52h15l-4 32 25-43H82z"/>
+                </svg>
+                <h3>Race the clock</h3>
+                <p>Take on the same challenge as your opponent. Watch the timer and compare passed tests.</p>
+            </li>
+            <li>
+                <svg viewBox="0 0 160 96" aria-hidden="true">
+                    <path d="M38 13h64q8 0 8 8v28q0 8-8 8H56L36 70V57q-8 0-8-8V23q0-10 10-10Z"/>
+                    <path d="M43 29h49 M43 40h21"/>
+                    <path d="M80 39h43q8 0 8 8v19q0 8-8 8v11l-16-11H80q-8 0-8-8V47q0-8 8-8Z"/>
+                    <path d="m93 56 6 6 12-13"/>
+                </svg>
+                <h3>Trade a hint</h3>
+                <p>Stuck on a slow solution? Ask for a hint, then try the new approach yourself.</p>
+            </li>
+        </ol>
+    </section>
+
+    <section class="invitation" aria-labelledby="demo-title">
+        <h2 id="demo-title">Can you solve Two Sum?</h2>
+        <p>Try a simulated 15-minute battle. No account needed.</p>
+        <a class="btn-primary" href="battles.html">Try the battle demo <span aria-hidden="true">↗</span></a>
+    </section>
 </main>
+<footer class="site-footer">
+    <a class="logo" href="#top"><span>&lt;/&gt;</span> CodeKar</a>
+    <nav aria-label="Footer">
+        <a href="practice.html">Practice</a>
+        <a href="#analytics">Analytics</a>
+        <a href="#how">How it works</a>
+        <a href="battles.html">Battles</a>
+    </nav>
+    <a href="#top">Back to top ↑</a>
+</footer>
 </body>
 </html>

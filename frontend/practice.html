@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Practice Arena | CodeKar</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/site.css">
+    <script src="js/script.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="js/workspace.js" defer></script>
+</head>
+<body id="top">
+<header class="header">
+    <nav class="navbar" aria-label="Main">
+        <a href="index.html" class="logo"><span>&lt;/&gt;</span> CodeKar</a>
+        <ul class="nav-links">
+            <li><a href="practice.html" aria-current="page">Practice</a></li>
+            <li><a href="lobby.html">Battles</a></li>
+            <li><a href="leaderboard.html">Leaderboard</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch theme"><span aria-hidden="true">☀</span></button>
+            <a href="profile.html" class="signup-btn">Profile</a>
+        </div>
+    </nav>
+</header>
+<main class="workspace">
+    <h1>Practice Arena</h1>
+    <p class="summary">Choose a problem and save your solution in this browser.</p>
+
+    <div class="toolbar">
+        <input id="search" type="search" placeholder="Search problems" aria-label="Search problems">
+        <select id="topic" aria-label="Topic"><option value="">All topics</option></select>
+        <select id="difficulty" aria-label="Difficulty"><option value="">All levels</option><option>Easy</option><option>Medium</option><option>Hard</option></select>
+        <select id="status" aria-label="Status"><option value="">All progress</option><option>New</option><option>Draft</option><option>Solved</option></select>
+    </div>
+    <div class="panel" id="library" aria-live="polite"></div>
+</main>
+</body>
+</html>

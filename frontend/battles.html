@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>1v1 Battles | CodeKar</title>
-
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/site.css">
     <script src="js/script.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,45 +15,26 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <script src="js/battles.js" defer></script>
 </head>
-<body>
-
-  <!-- Navbar -->
+<body id="top">
 <header class="header">
-
-    <nav class="navbar">
-
-        <!-- Logo -->
-        <a href="index.html" class="logo">
-            <span>&lt;/&gt;</span> CodeKar
-        </a>
-
-        <!-- Navigation Links -->
+    <nav class="navbar" aria-label="Main">
+        <a href="index.html" class="logo"><span>&lt;/&gt;</span> CodeKar</a>
         <ul class="nav-links">
-            <li><a href="#practice">Practice</a></li>
-            <li><a href="battles.html" aria-current="page">Battles</a></li>
-            <li><a href="#leaderboard">Leaderboard</a></li>
+            <li><a href="practice.html">Practice</a></li>
+            <li><a href="lobby.html" aria-current="page">Battles</a></li>
+            <li><a href="leaderboard.html">Leaderboard</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
         </ul>
-
-        <!-- Authentication -->
-       <div class="nav-actions">
-
-    <button class="theme-toggle" id="theme-toggle"
-            aria-label="Switch to light mode">
-        <span aria-hidden="true">☀</span>
-    </button>
-
-    <a href="#login" class="login-btn">Login</a>
-
-    <a href="#signup" class="signup-btn">Get Started</a>
-
-</div>
+        <div class="nav-actions">
+            <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch theme"><span aria-hidden="true">☀</span></button>
+            <a href="profile.html" class="signup-btn">Profile</a>
+        </div>
     </nav>
-
 </header>
 <main>
     <div class="arena-intro">
-        <h1>1v1 Coding Battle</h1>
-        <p>Try a simulated round of Two Sum. Submit to advance the score or ask for a hint.</p>
+        <h1>1v1 Coding Battle</h1><a class="back" href="lobby.html">← Change round</a>
+        <p>Try a simulated round of Two Sum. Use Submit to advance the score or ask for a hint.</p>
     </div>
 <!-- Battle Preview -->
 <section class="battle-section" id="battles">

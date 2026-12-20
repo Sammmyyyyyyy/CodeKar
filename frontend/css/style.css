@@ -598,3 +598,119 @@ body,
     .nav-links { order: 3; width: 100%; justify-content: center; gap: 20px; }
     .nav-actions { gap: 10px; flex-wrap: wrap; }
 }
+
+/* Landing page walkthrough */
+.guide, .invitation, .site-footer {
+    width: min(1092px, 100% - 48px);
+    margin-inline: auto;
+}
+.guide {
+    padding-block: 72px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+}
+.guide h2, .invitation h2 {
+    font: 700 clamp(32px, 4vw, 48px)/1.12 "Space Grotesk", sans-serif;
+    letter-spacing: -.045em;
+    text-wrap: balance;
+}
+.guide ol {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-top: 44px;
+    counter-reset: step;
+}
+.guide li { position: relative; counter-increment: step; }
+.guide svg {
+    width: 160px;
+    stroke: #a78bfa;
+    fill: var(--card-color);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    background: radial-gradient(ellipse, #9061fa26, transparent 70%);
+}
+.guide .flash, .guide circle { fill: var(--primary-hover); stroke: #c4b5fd; }
+.guide li + li::before {
+    content: "";
+    position: absolute;
+    top: 48px;
+    right: calc(100% - 26px);
+    width: 92px;
+    border-top: 1px dashed var(--text-muted);
+}
+.guide h3 { margin: 14px 0 10px; font: 700 22px "Space Grotesk",sans-serif; }
+.guide h3::before {
+    content: "0" counter(step) " / ";
+    color: #b49afa;
+    font: 600 14px monospace;
+}
+.guide p, .invitation p { color: var(--text-muted); line-height: 1.65; }
+.guide p { max-width: 32ch; margin: auto; }
+.invitation {
+    text-align: center;
+    padding: 64px 20px;
+    border: 1px solid #9061fa55;
+    border-radius: 26px;
+    background: radial-gradient(ellipse at 50% 130%, #8040ed55, transparent 65%),
+        linear-gradient(90deg, transparent, var(--card-color) 30% 70%, transparent),
+        repeating-linear-gradient(45deg, transparent 0 17px, #9061fa12 17px 18px), var(--card-color);
+}
+.invitation p { margin: 16px 0 26px; }
+.invitation a { gap: 12px; }
+.site-footer, .site-footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+.site-footer { padding: 42px 0; font-size: 14px; color: var(--text-muted); }
+.site-footer .logo, .site-footer a:hover { color: var(--text-color); }
+:focus-visible { outline: 3px solid var(--primary-color); outline-offset: 4px; }
+[data-theme="light"] .guide h3::before,
+[data-theme="light"] .hero-badge { color: #6634bb; }
+[data-theme="light"] .guide svg { stroke: #7943d6; }
+[data-theme="light"] .difficulty,
+[data-theme="light"] .player-footer span { color: #087444; }
+
+@media (max-width: 800px) {
+    .guide { padding-block: 44px; }
+    .guide ol { grid-template-columns: 1fr; margin-top: 24px; }
+    .guide li + li::before { display: none; }
+    .site-footer { flex-direction: column; }
+    .site-footer nav { justify-content: center; gap: 12px 22px; }
+    .hero { padding: 68px 18px 40px; }
+    .battle-section { padding-inline: 14px; }
+    .player-header, .player-footer, .battle-header, .battle-feedback { padding: 14px; gap: 10px; flex-wrap: wrap; }
+    .code-editor { padding: 14px; min-height: auto; }
+    .code-editor pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+}
+@media (max-width: 520px) {
+    .navbar { padding: 12px; gap: 10px; }
+    .navbar .logo { font-size: 19px; gap: 4px; }
+    .navbar .logo span { font-size: 20px; }
+    .nav-actions { gap: 7px; }
+    .signup-btn { padding: 10px 12px; font-size: 13px; }
+    .nav-links { justify-content: space-evenly; gap: 8px; }
+    .nav-links a { display: block; padding: 10px 0; font-size: 13px; }
+    .hero-title { font-size: clamp(30px, 10vw, 46px); }
+    .hero-description { font-size: 16px; }
+    .hero-actions a { width: min(100%, 300px); }
+    .guide, .invitation, .site-footer { width: calc(100% - 32px); }
+    .invitation { padding: 42px 16px; }
+    .battle-problem { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .theme-toggle:hover, .signup-btn:hover, .btn-primary:hover, .btn-secondary:hover { transform: none; }
+}
+
+/* Keep both samples readable when the grid switches to two columns. */
+.code-editor pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 520px) {
+    .code-editor pre, .code-editor code { font-size: 12px; }
+    .code-editor { padding-inline: 10px; }
+}
