@@ -16,3 +16,5 @@ After 9689e7f - 0.3 Set up strict TypeScript and Vite with stable build paths. F
 After 087c92a - 0.4 Verify production output under Spring CSP. 44 captures including lazy editor and guest mode. Run node baseline.mjs checks to repeat. Checks passed. Next: 1 typed shell.
 After ab4b6cd - 1 Type the existing navigation and validate hash routes. Converted Navbar, PageHeader and theme in place. Reject invalid studio links. Checks passed. Next: 2A Practice.
 After 95ef0d1 - 2A Add responsive React practice table and filters. Replaced renderCatalog and its row styles. Sample room code uses crypto.randomUUID, explaining four capture differences. Checks passed. Next: 2B editor.
+After 13ad182 - 2B Move editor into React with isolated drafts and submission tabs. Replaced imperative editor and disposed Monaco model, observers and timers on unmount. Checks passed. Next: 3A canvas.
+After 13ad182 - 2B Move editor into React with isolated drafts and submission tabs. Replaced imperative editor and disposed Monaco model, observers and timers on unmount. Checks passed. Next: 3A canvas.

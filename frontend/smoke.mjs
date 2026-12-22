@@ -44,6 +44,10 @@ try {
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(390);
   }
+  await page.locator("#lang").selectOption("CPP");
+  await page.locator("#monaco .view-lines").waitFor();
+  await page.getByRole("button", { name: "Submissions", exact: true }).click();
+  await page.locator("#studio #records").waitFor();
   await page.goto(base + "#problems");
   await page.getByRole("searchbox").fill("no-such-problem");
   await page.getByText(/No matches/).waitFor();

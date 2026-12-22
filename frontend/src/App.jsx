@@ -75,27 +75,7 @@ function Account({page}){
 function Practice({page}){
 return <section id="library" className="page" hidden={page!=="problems"}><PageHeader label="Problem library" title="Practice"/><Outlet name="practice"/></section>}
 function Studio({page}){
-  return (<section id="studio" className="page" hidden={page!=="studio"}>
-        <a href="#problems">← All problems</a>
-        <p id="problem-status" role="status"></p>
-        <div id="split" hidden>
-            <article className="panel"><div className="kicker">Problem statement</div><span id="difficulty"></span><h1 id="title"></h1><p id="limits"></p><div id="statement"></div><p id="example"></p><div id="match"><Outlet name="match"/></div></article>
-            <div role="separator" tabIndex="0" aria-orientation="vertical" aria-valuemin="28" aria-valuemax="60" aria-valuenow="40" id="divider" aria-controls="statement" aria-label="Resize problem panel"></div>
-            <section className="panel" id="editor">
-                <div className="kicker">Code editor</div>
-                <div className="tools"><select id="lang" aria-label="Programming language"></select>
-                    <button className="action" id="copy-code">Copy</button><button className="action" id="reset-code">Reset</button><button className="action" id="download">Download</button>
-                    <button className="action" id="expand" aria-pressed="false">Fullscreen</button>
-                </div>
-                <div className="file-bar"><span id="filename"></span><span id="length"></span></div>
-                <div id="monaco" hidden></div><textarea id="source" aria-label="Solution" spellCheck="false" maxLength="50000"></textarea>
-                <div className="tools"><button className="primary action" id="submit">Submit solution</button><a href="#history">My submissions →</a></div>
-                <p id="result" role="status" aria-atomic="true"></p>
-            </section>
-        </div>
-    </section>);
-}
-
+return <section id="studio" className="page" hidden={page!=="studio"}><a href="#problems">← All problems</a><Outlet name="studio"/></section>}
 function History({page}){
   return (<section className="page" id="history" hidden={page!=="history"}>
         <img className="glyph" width="40" height="40" alt="" src="assets/disk.svg"/>

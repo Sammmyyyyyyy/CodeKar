@@ -6,14 +6,12 @@ import * as server from "./api.js";
 import * as guest from "./guest.js";
 import {show,display,parseHash} from "./arena.js";
 import "./motion.js";
-import {starter} from "./starter.js";
 import {contracts} from "./contracts.js";
 const preview=document.documentElement.dataset.preview==="true";
 let api = server;
 const $ = id => document.getElementById(id);
-const field=$("source"), lang=$("lang"), form=$("credentials");
+const form=$("credentials");
 const languages={JS:["JavaScript","js"],PYTHON:["Python","py"],JAVA:["Java","java"],CPP:["C++","cpp"],C:["C","c"]};
-for(const [key,[name]] of Object.entries(languages))lang.add(new Option(name,key));
 function node(tag,text,css=""){
     const el=document.createElement(tag);
     el.textContent=text;
@@ -33,12 +31,11 @@ function failure(el, error, retry) {
     el.replaceChildren(message, button);
 }
 let registered=false, expired=false;
-let revision=0, target="problems", catalog=[], current="", editorSync;
-const drafts=new Map(),saved=new Set();
+let revision=0, target="problems", catalog=[], current;
+const saved=new Set();
 
 let room=null, stats={attempts:[]}, poll, generation=0;
 let arenaReady=true;
-let spent=0, lastActivity=0;
 const extraPages=["dashboard","battles","tournaments","profile"];
 const protectedPages=["problems","studio","history",...extraPages];
 
@@ -69,7 +66,7 @@ function renderExtra(){
     }};
     show("extra",extraPages.includes(page)?(inRoom?"room":page):null,props);
     const m=myMatch();
-    show("match",m&&page==="problem/"+m.slug?"room":null,{...props,compact:true});
+    if(current&&page==="problem/"+current.slug)show("studio","studio",{item:current,api,user:api.username,guest:api===guest,match:m&&page==="problem/"+m.slug?props:null,submit:submitCode});
 }
 function myMatch(){
     return room?.rounds.at(-1)?.find(m=>m.seat>=0);
@@ -96,24 +93,15 @@ function stateOf(slug){
     const rows=stats.attempts.filter(a=>a.slug===slug);
     return rows.some(a=>a.verdict==="ACCEPTED")?"Solved":(rows.length||saved.has(slug))?"Attempted":"Unsolved";
 }
-for(const event of ["keydown","pointerdown","wheel","input"])
-    document.addEventListener(event,()=>lastActivity=Date.now(),{passive:true});
-setInterval(()=>{
-    if(!$("studio").hidden&&!document.hidden&&Date.now()-lastActivity<60000)spent++;
-},1000);
-
 function resetPrivateData(){
     clearArena();
     revision++;
     $("expiry").hidden=true;
     target=expired && /^#(history|problems|problem\/[a-z0-9-]+)$/i.test(location.hash)
         ? location.hash.slice(1) : "problems";
-    drafts.clear();saved.clear();
-    current="";
-    catalog=[];
-    field.value="";
-    editorSync?.();
-    for(const id of ["statement","title","limits","difficulty","records","result","filename","length"])$(id).replaceChildren();
+    saved.clear();
+    current=null;
+    $("records").replaceChildren();
     form.reset();
     location.replace("#login");
 }
@@ -125,7 +113,7 @@ window.addEventListener("signed-out",()=>{
 window.addEventListener("pageshow",api.checkExpiry);
 document.addEventListener("visibilitychange",api.checkExpiry);
 async function logout(){
-    if(drafts.size && !confirm("Log out and clear your unsaved drafts? Download any code you want to keep first."))return;
+    if(api===guest&&!confirm("Exit and clear sample history? Drafts stay in this browser."))return;
     const wasGuest=api===guest;
     const pending=api.logout();
     api.clearSession();
@@ -166,8 +154,8 @@ form.onsubmit=async event=>{
             await server.login(data.username,data.password);
             if(version!==revision){server.clearSession();return;}
             if(api===guest){
-                guest.clearSession();api=server;clearArena();drafts.clear();saved.clear();
-                current="";field.value="";editorSync?.();$("records").replaceChildren();
+                guest.clearSession();api=server;clearArena();saved.clear();
+                current=null;$("records").replaceChildren();
             }
             form.reset();
             location.hash=target;
@@ -221,155 +209,27 @@ async function loadHistory(version){
     }
 }
 
-function showFile(){
-    $("filename").textContent="solution."+languages[lang.value][1];
-    $("length").textContent=field.value.length.toLocaleString()+" / 50,000";
-}
-function restore(){
-    field.value=drafts.get(current+":"+lang.value) ?? (contracts[current]?starter(current,lang.value):"");
-    editorSync?.();
-    showFile();
-    $("result").textContent=api===guest?"Guest editor · Attempts are saved without grading. Download to keep your code.":"Drafts stay in this tab until refresh or logout. Download to keep a copy.";
-}
-field.oninput=()=>{
-    showFile();
-    if(current)drafts.set(current+":"+lang.value,field.value);
-    $("result").textContent="Edited · Download to keep a copy.";
-};
-lang.onchange=restore;
-$("reset-code").onclick=()=>{
-    if(!current||!confirm("Replace this draft with the starter code?"))return;
-    drafts.delete(current+":"+lang.value);restore();
-};
-$("copy-code").onclick=async()=>{
-    try{await navigator.clipboard.writeText(field.value);$("result").textContent="Code copied."}
-    catch{$("result").textContent="Clipboard unavailable. Select your code and copy it manually."}
-};
-$("download").onclick=()=>{
-    const anchor=document.createElement("a");
-    anchor.download=current+"."+languages[lang.value][1];
-    anchor.href=URL.createObjectURL(new Blob([field.value],{type:"text/plain"}));
-    anchor.click();
-    setTimeout(()=>URL.revokeObjectURL(anchor.href),10000);
-};
-$("submit").onclick=async()=>{
-    const version=revision,source=field.value,language=lang.value;
-    if(!source.trim()||source.length>50000){$("result").textContent="Enter 1–50,000 characters.";return;}
-    $("submit").disabled=true;
-    $("result").textContent=api===guest?"Saving…":language==="JS"?"Submitting…":"Checking "+languages[language][0]+" locally…";
-    try{
-        const m=myMatch(), playing=m&&!m.finished&&m.slug===current;
-        if(contracts[current]&&(arenaReady||playing)){
-            const slug=current;
-            const result=await request({action:"attempt",slug,language,code:source,seconds:spent,
-                ...(playing?{room:room.code,round:room.rounds.length-1}:{})});
-            if(api===guest){
-                await guest.submit(slug,language,source,"UNGRADED");
-                if(version===revision){
-                    spent=0;
-                    $("result").textContent=playing?"Sample round complete · Code saved without grading. View the room for results.":"Saved in guest history · Code was not graded.";
-                    if(playing){
-                        updateRoom(guest.arena({action:"state",room:room.code}));
-                        const link=node("a",room.finished?" View results →":" Next round →");
-                        link.href=room.size>2?"#tournaments":"#battles";
-                        $("result").append(link);
-                    }
-                }
-                return;
-            }
-            if(version===revision){
-                spent=0;
-                $("result").textContent=result.verdict.replaceAll("_"," ")+" · "+result.passed+"/"+result.total+" tests passed."+(field.value!==source||language!==lang.value?" Graded the previous draft.":"");
-            }
-            return;
-        }
-        const savedSlug=current,session=generation;
-        await api.submit(savedSlug,language,source);
-        if(session===generation)saved.add(savedSlug);
-        if(revision===version)$("result").textContent=source===field.value && language===lang.value?
-            (api===guest?"Saved in guest submissions until refresh or exit.":"Solution stored. No judge result yet."):"Earlier version stored. Current edits have not been submitted.";
-    }catch(error){if(revision===version)$("result").textContent=error.message;}
-    finally{$("submit").disabled=false;}
-};
-function expand(on){
-    if(on!==$("editor").classList.contains("full")){
-        (on ? $("editor") : $("main")).prepend($("expiry"));
-        for(const el of document.querySelectorAll(".shell,#skip,#split article,#divider,#studio > a"))el.inert=on;
-    }
-    $("expand").setAttribute("aria-pressed",String(on));
-    $("editor").classList.toggle("full",on);
-    $("expand").textContent=on?"Exit fullscreen":"Fullscreen";
-}
-$("expand").onclick=()=>expand(!$("editor").classList.contains("full"));
-document.addEventListener("keydown",e=>{if(e.key==="Escape" && !e.defaultPrevented && $("editor").classList.contains("full")){
-    expand(false);
-    $("expand").focus();
-}});
-const divider=$("divider");
-function resize(n){
-    const size=Math.max(28,Math.min(60,Math.round(n)));
-    $("split").style.setProperty("--left",size+"%");
-    divider.setAttribute("aria-valuenow",size);
-}
-divider.onpointerdown=e=>divider.setPointerCapture(e.pointerId);
-divider.onpointermove=e=>{
-    if(!divider.hasPointerCapture(e.pointerId))return;
-    const box=$("split").getBoundingClientRect();
-    resize(100*(e.clientX-box.left)/box.width);
-};
-divider.onkeydown=e=>{
-    if(!["ArrowLeft","ArrowRight"].includes(e.key))return;
-    e.preventDefault();
-    resize(Number(divider.getAttribute("aria-valuenow"))+(e.key==="ArrowLeft"?-2:2));
-};
-let editorStyles;
-function loadEditorStyles(){
-    if(!editorStyles){
-        editorStyles=new Promise((resolve,reject)=>{
-            const link=document.createElement("link");
-            link.rel="stylesheet";
-            link.href="assets/monaco.css";
-            link.onload=resolve;
-            link.onerror=()=>{editorStyles=null;link.remove();reject(Error("Editor styles unavailable."));};
-            document.head.append(link);
-        });
-    }
-    return editorStyles;
+async function submitCode(code,language,seconds){
+ const {slug}=current,m=myMatch(),playing=m&&!m.finished&&m.slug===slug,session=generation;
+ if(contracts[slug]&&(arenaReady||playing)){
+ const result=await request({action:"attempt",slug,language,code,seconds,...(playing?{room:room.code,round:room.rounds.length-1}:{})});
+ if(api===guest){
+ await guest.submit(slug,language,code,"UNGRADED");
+ if(playing&&room&&session===generation)updateRoom(guest.arena({action:"state",room:room.code}));
+ return playing?"Sample round complete · View the room for results.":"Saved in guest history · Code was not graded.";
+ }
+ return result.verdict.replaceAll("_"," ")+" · "+result.passed+"/"+result.total+" tests passed.";
+ }
+ await api.submit(slug,language,code);
+ if(session===generation)saved.add(slug);
+ return "Saved without grading.";
 }
 async function openProblem(slug,version){
-    $("split").hidden=true;
-    loading($("problem-status"),"Loading problem…");
-    const item=await api.problem(slug);
-    if(version!==revision)return;
-    current=slug;
-    spent=0;lastActivity=Date.now();
-
-    $("example").textContent=contracts[slug]?"Example · "+contracts[slug].example:"";
-    $("title").textContent=item.title;
-    $("difficulty").textContent=item.difficulty;
-    $("difficulty").className=item.difficulty;
-    $("limits").textContent=item.timeLimitMs+" ms  ·  "+item.memoryLimitMb+" MB";
-    $("statement").textContent=item.statement;
-    $("problem-status").textContent="";
-    $("split").hidden=false;
-    $("title").tabIndex=-1;
-    $("title").focus({preventScroll:true});
-    restore();
-    if(!editorSync){
-        try{
-            const [module]=await Promise.all([import("../assets/monaco.js"),loadEditorStyles(),
-                // Measure the editor grid with the same font used for rendering.
-                document.fonts.load('15px "JetBrains Mono"').catch(()=>[])
-            ]);
-            if(version!==revision)return;
-            $("monaco").hidden=false;
-            editorSync=module.mount($("monaco"),field,lang,()=>$("download").click());
-        }catch{
-            $("monaco").hidden=true;
-            field.hidden=false;
-            $("result").textContent="Basic editor active. You can still download and submit code.";
-        }
-    }
+ show("studio","loading");
+ const item=await api.problem(slug);
+ if(version!==revision)return;
+ current=item;
+ renderExtra();
 }
 async function route(){
     const version=++revision;
@@ -388,7 +248,7 @@ async function route(){
         location.replace("#problems");
         return;
     }
-    $("submit").textContent=api===guest?"Save attempt":"Submit solution";
+    current=null;show("studio",null);
     document.querySelector("#history > p").textContent=api===guest
         ?"Guest mode · Sample history and your ungraded attempts reset on refresh or exit."
         :"Open a submission to see your code. Pending solutions are saved but haven’t been graded.";
@@ -403,7 +263,7 @@ async function route(){
     const section=auth?"auth":(protectedPages.includes(page)?page:"home");
     display(section,{username:api.username,guest:api===guest,onLogout:logout});
     document.title=({profile:"Profile",home:"Practice & compete",dashboard:"Progress",battles:"Battles",tournaments:"Tournaments",auth:signup?"Create account":"Log in",studio:"Editor",problems:"Practice",history:"My submissions"})[section]+" | CodeKar";
-    expand(false);
+
     window.scrollTo(0,0);
     form.elements.password.value="";
     if(auth){
@@ -447,7 +307,7 @@ async function route(){
     }catch(error){
         if(version!==revision)return;
         if(extraPages.includes(section)||section==="problems")show(section==="problems"?"practice":"extra","error",{message:error.message,retry:route});
-        else failure($(section==="history"?"records":section==="studio"?"problem-status":"problems"),error,route);
+        else if(section==="studio")show("studio","error",{message:error.message,retry:route});else failure($("records"),error,route);
     }
 }
 window.addEventListener("hashchange",route);
