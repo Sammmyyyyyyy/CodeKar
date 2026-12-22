@@ -421,3 +421,6 @@ details[open] summary{color:var(--primary-color)}
 #library tbody a:hover,#library tbody a:focus-visible{color:var(--primary-color)}
 #library tbody tr:hover{background:var(--surface)}
 #records:has(.action) .action{min-height:40px}
+
+.empty-state{padding:16px;border:1px dashed var(--border);border-radius:10px;color:var(--mute);background:var(--surface)}
+.action.secondary{background:var(--surface);border-color:var(--border);color:var(--ink)}

@@ -240,7 +240,9 @@ export function Lobby({
             </button>
           ))
       ) : (
-        <p>No recent matches yet.</p>
+        <p className="empty-state">
+          No recent matches yet. Start a match above to see your history here.
+        </p>
       )}
       <h2>{stats.sample ? "Sample standings" : "Standings"}</h2>
       {stats.ranking.length ? (

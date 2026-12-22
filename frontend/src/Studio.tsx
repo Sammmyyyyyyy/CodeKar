@@ -558,7 +558,7 @@ export function Studio({
             ) : caseTab === "custom" ? (
               <div className="case-box">
                 <label className="kicker" htmlFor="custom-input">
-                  Custom JSON input ({contract?.args || "args"})
+                  Custom input ({contract?.args || "args"})
                 </label>
                 <textarea
                   id="custom-input"

@@ -107,8 +107,10 @@ export function History({ api, slug }: { api: Archive; slug?: string }) {
         </select>
       </div>
       {!results.length ? (
-        <p>
-          {rows.length ? "No matching submissions." : "No submissions yet."}{" "}
+        <p className="empty-state">
+          {rows.length
+            ? "No matching submissions. Clear your filters to see all attempts."
+            : "No submissions yet. Pick a problem to submit your first solution."}{" "}
           <a href="#problems">Browse problems →</a>
         </p>
       ) : (

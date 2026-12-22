@@ -13389,8 +13389,8 @@ function l0({ api: r, slug: v }) {
           /* @__PURE__ */ i.jsx("pre", { children: b.code })
         ] }) })
       ] }, b.id)) })
-    ] }) }) : /* @__PURE__ */ i.jsxs("p", { children: [
-      O.length ? "No matching submissions." : "No submissions yet.",
+    ] }) }) : /* @__PURE__ */ i.jsxs("p", { className: "empty-state", children: [
+      O.length ? "No matching submissions. Clear your filters to see all attempts." : "No submissions yet. Pick a problem to submit your first solution.",
       " ",
       /* @__PURE__ */ i.jsx("a", { href: "#problems", children: "Browse problems →" })
     ] })
@@ -13948,7 +13948,7 @@ function Ly({
                 ] })
               ] }) : at === "custom" ? /* @__PURE__ */ i.jsxs("div", { className: "case-box", children: [
                 /* @__PURE__ */ i.jsxs("label", { className: "kicker", htmlFor: "custom-input", children: [
-                  "Custom JSON input (",
+                  "Custom input (",
                   xt?.args || "args",
                   ")"
                 ] }),
@@ -14330,7 +14330,7 @@ function Gh({
     !f && /* @__PURE__ */ i.jsx(
       yu,
       {
-        label: (r.size > 2 ? "Tournament" : "1v1 battle") + " · " + (r.sample ? "Simulation · No live players" : "Local room"),
+        label: (r.size > 2 ? "Tournament" : "1v1 battle") + " · " + (r.sample ? "Guest preview · Simulated opponent" : "Local room"),
         title: r.title || "Battle room"
       }
     ),
@@ -14654,7 +14654,7 @@ function Xy({
         ]
       },
       T.code
-    )) : /* @__PURE__ */ i.jsx("p", { children: "No recent matches yet." }),
+    )) : /* @__PURE__ */ i.jsx("p", { className: "empty-state", children: "No recent matches yet. Start a match above to see your history here." }),
     /* @__PURE__ */ i.jsx("h2", { children: f.sample ? "Sample standings" : "Standings" }),
     f.ranking.length ? f.ranking.map((T, X) => /* @__PURE__ */ i.jsxs("div", { className: "timeRow", children: [
       "#",

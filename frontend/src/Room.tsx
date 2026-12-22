@@ -237,7 +237,7 @@ export function Room({
           label={
             (room.size > 2 ? "Tournament" : "1v1 battle") +
             " · " +
-            (room.sample ? "Simulation · No live players" : "Local room")
+            (room.sample ? "Guest preview · Simulated opponent" : "Local room")
           }
           title={room.title || "Battle room"}
         />
