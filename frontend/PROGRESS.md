@@ -39,3 +39,4 @@ After 091ff06 - Audit 1 Fix stale match state and duplicate hints with live brow
 After f09e9ef - Audit 2 Refine responsive layouts contrast and guest copy. Checked all main routes and rooms at 1920, 1366, 768 and 390 in both themes. Checks passed. Next: hero interactions.
 After 110ab07 - Audit 3 Synchronize departures with train, add layered rain and robot gaze. Kept baked-in night rain to preserve pixel art. Replace midnight only with dry matching artwork. Pause now retains canvas time. Checks passed. Next: asset and CI quality.
 After e8f87d9 - Audit 4 Convert raster assets to WebP, load active theme images only, remove unused asset dirs/CSS, add CI, RELEASE.md and INTEGRATION.md updates. Checks passed. Next: Part 2.
+After 2b87feb - Part 2 Use midnight-clean.webp, replace rain with pixel snow/sakura and celebration fireworks, build LeetCode-style split view with mobile tabs, expand to 25 verified problems, and add train-line navbar. Checks passed.

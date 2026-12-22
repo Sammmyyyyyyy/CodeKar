@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTheme } from "./theme";
 
 const links = [
@@ -21,14 +21,38 @@ export function Navbar({
   );
   const [theme, toggleTheme, animate, setAnimate] = useTheme();
   const nav = useRef<HTMLElement>(null),
+    linksRef = useRef<HTMLDivElement>(null),
     mobile = useRef<HTMLButtonElement>(null),
     profile = useRef<HTMLButtonElement>(null);
+  const [train, setTrain] = useState<{ x: number; visible: boolean }>({
+    x: 0,
+    visible: false,
+  });
   const { username, guest, onLogout } = session;
   const expanded = open === "profile" || open === "settings";
   const active = page === "studio" ? "problems" : page;
   const close = () => setOpen(null);
 
   useEffect(close, [page, username]);
+  useLayoutEffect(() => {
+    const container = linksRef.current;
+    if (!container) return;
+    const sync = () => {
+      const current = container.querySelector<HTMLElement>(
+        'a[aria-current="page"]',
+      );
+      if (!current || container.offsetParent === null) {
+        setTrain((prev) => (prev.visible ? { x: 0, visible: false } : prev));
+        return;
+      }
+      const x = Math.round(current.offsetLeft + current.offsetWidth / 2);
+      setTrain({ x, visible: true });
+    };
+    sync();
+    const observer = new ResizeObserver(sync);
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [active]);
   useEffect(() => {
     if (!open) return;
     function outside(event: Event) {
@@ -82,7 +106,12 @@ export function Navbar({
             />
           </svg>
         </button>
-        <div id="destinations" className="links" data-open={open === "mobile"}>
+        <div
+          id="destinations"
+          ref={linksRef}
+          className="links"
+          data-open={open === "mobile"}
+        >
           {links.map(([id, title]) => (
             <a
               key={id}
@@ -92,6 +121,29 @@ export function Navbar({
               {title}
             </a>
           ))}
+          <span
+            className="nav-train"
+            aria-hidden="true"
+            data-visible={train.visible}
+            style={{ transform: `translateX(${train.x}px)` }}
+          >
+            <svg viewBox="0 0 24 12" fill="none">
+              <rect
+                x="2"
+                y="2"
+                width="18"
+                height="7"
+                rx="1"
+                fill="currentColor"
+              />
+              <rect x="4" y="4" width="3" height="2" fill="var(--bg)" />
+              <rect x="9" y="4" width="3" height="2" fill="var(--bg)" />
+              <rect x="14" y="4" width="4" height="2" fill="var(--peach)" />
+              <rect x="19" y="5" width="3" height="3" fill="var(--signal)" />
+              <rect x="5" y="9" width="3" height="2" fill="var(--mute)" />
+              <rect x="14" y="9" width="3" height="2" fill="var(--mute)" />
+            </svg>
+          </span>
         </div>
         <div className="account">
           <button

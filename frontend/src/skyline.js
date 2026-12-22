@@ -2,25 +2,26 @@ export function animate(canvas,home,onArrival){
 const c=canvas.getContext("2d");
 const reduced=matchMedia("(prefers-reduced-motion: reduce)");
 let paused=false,active=false, frame, last, elapsed=0;
-const rain=[0,1].map(layer=>Array.from({length:layer?86:245},()=>[Math.random()*1910,Math.random()*1000,Math.random()]));
-function shower(t,layer){
+const flakes=[0,1].map(layer=>Array.from({length:layer?72:176},(_,i)=>[Math.random()*1720,Math.random()*980,Math.random(),i*1.7]));
+function snow(t,layer){
  const near=layer===1;
- c.strokeStyle=near?"#aadfff55":"#86bfff33";
- c.lineWidth=near?1.7:1;
- c.beginPath();
- for(const [a,b,v] of rain[layer]){
-  const y=(b+t*((near?750:330)+v*130))%1000;
-  const x=a-y*.21;
-  const length=(near?25:10)+v*9;
-  c.moveTo(x,y);c.lineTo(x-length*.21,y+length);
+ const size=near?4:2;
+ for(const [a,b,v,phase] of flakes[layer]){
+  const y=(b+t*((near?78:38)+v*24))%980-16;
+  const x=(a+Math.sin(t*(near?.85:.55)+phase)*(near?18:9)+t*(near?10:4))%1700-14;
+  rect(x,y,size,size,near?(v>.5?"#fff5e5cc":"#d7ebffcc"):"#b9d8ff77");
  }
- c.stroke();c.lineWidth=1;
- if(!near)return;
- for(let i=0;i<16;i++){
-  const u=(t*2.8+i*.731)%1;
-  if(u>.56)continue;
-  const x=154+(i*67)%352,y=854-(x-154)*.035;
-  for(const sign of [-1,1])rect(x+sign*u*12,y-65*u*(.56-u),3,2,"#c1eaff99");
+}
+function petals(t){
+ // Petals drift at different depths and turn edge-on in the wind.
+ for(let i=0;i<26;i++){
+  const speed=26+i%5*7;
+  const phase=t*1.6+i*3;
+  const y=(i*173+t*speed)%980;
+  const x=(i*719+t*speed*1.5)%1760+Math.sin(phase)*13-44;
+  const width=2+Math.abs(Math.cos(phase))*6;
+  rect(x,y,width,4,"#ea7586bb");
+  rect(x+2,y-2,width*.6,3,"#ffced3");
  }
 }
 let lastArrival=-1;
@@ -136,19 +137,7 @@ function train(t,day){
 }
 // Only the landing page gets foreground motion. Keep the sign-in scene quiet.
 function skyline(t,day){
-    if(day){
-        // Petals drift at different depths and turn edge-on in the wind.
-        for(let i=0;i<24;i++){
-            const speed=26+i%5*7;
-            const phase=t*1.6+i*3;
-            const y=(i*173+t*speed)%980;
-            const x=(i*719+t*speed*1.5)%1760+Math.sin(phase)*13-44;
-            const width=2+Math.abs(Math.cos(phase))*6;
-            rect(x,y,width,4,"#ea7586bb");
-            rect(x+2,y-2,width*.6,3,"#ffced3");
-        }
-        return;
-    }
+    if(day)return;
     // A distant plane passes in front of the moon and fades before the tower.
     const x=520+(t+6)%27*34, y=205-(x-520)*.157;
     if(x>=1220)return;
@@ -169,7 +158,7 @@ function paint(t){
     const day=document.documentElement.dataset.theme==="light";
     c.clearRect(0,0,1672,941);
     if(home)skyline(t,day);
-    if(!day)shower(t,0);
+    if(!day)snow(t,0);
     train(t,day);
     // Extend the loose end of the scarf in small pixel steps.
     for(let i=0;i<17;i++){
@@ -191,8 +180,9 @@ function paint(t){
         glow(307,627,32,"#ff472f");
         glow(1233,29,18,"#ff4828");
         c.globalAlpha=1;
-        shower(t,1);
+        snow(t,1);
     }else{
+        petals(t);
         for(let i=0;i<5;i++){
             const x=(t*38+710+i*25)%1800, y=145+Math.abs(i-2)*12;
             const wing=Math.sin(t*6+i)*6;

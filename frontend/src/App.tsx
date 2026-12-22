@@ -9,6 +9,7 @@ import { createRoot } from "react-dom/client";
 import { Guide } from "./Guide";
 import { Hero, Account } from "./Entry";
 import { Navbar } from "./Navbar";
+import { Fireworks } from "./Fireworks";
 import { PageHeader } from "./PageHeader";
 import { Practice, type Problem } from "./Practice";
 import { Studio } from "./Studio";
@@ -50,6 +51,7 @@ function App() {
   const route = useSyncExternalStore(subscribe, getRoute);
   const page = route.startsWith("problem/") ? "studio" : route;
   const [paused, pause] = useState(false);
+  const [celebrate, setCelebrate] = useState(0);
   const motion = { paused, toggle: () => pause((v) => !v) };
   const [mode, change] = useState<"guest" | "account" | "visitor">("visitor");
   const [notice, tell] = useState("");
@@ -162,9 +164,16 @@ function App() {
           />
         )}
         {mode !== "visitor" && (
-          <Workspace key={mode} sample={sample} route={route} page={page} />
+          <Workspace
+            key={mode}
+            sample={sample}
+            route={route}
+            page={page}
+            onCelebrate={() => setCelebrate((n) => n + 1)}
+          />
         )}
       </main>
+      <Fireworks trigger={celebrate} paused={paused} />
     </>
   );
 }
@@ -173,10 +182,12 @@ function Workspace({
   sample,
   route,
   page,
+  onCelebrate,
 }: {
   sample: boolean;
   route: Route;
   page: string;
+  onCelebrate: () => void;
 }) {
   const api = sample ? guest : server;
   const [room, setRoom] = useState<RoomData | null>(null);
@@ -193,6 +204,7 @@ function Workspace({
   const grading = useRef(true);
   const saved = useRef(new Set<string>());
   const alive = useRef(true);
+  const prevRoom = useRef<RoomData | null>(null);
   useEffect(
     () => () => {
       alive.current = false;
@@ -205,6 +217,17 @@ function Workspace({
     return response;
   };
   function update(next: RoomData | null) {
+    const latestMatch = next?.rounds.at(-1)?.find((m) => m.seat >= 0);
+    const prevMatch = prevRoom.current?.rounds.at(-1)?.find((m) => m.seat >= 0);
+    if (
+      next &&
+      latestMatch?.finished &&
+      latestMatch.winner === api.username &&
+      (prevRoom.current?.code !== next.code || !prevMatch?.finished)
+    ) {
+      onCelebrate();
+    }
+    prevRoom.current = next;
     setRoom(next);
     status("");
     if (next) setRecent((list) => remember(list, next));
@@ -236,8 +259,11 @@ function Workspace({
     load(undefined);
     async function fetchPage() {
       if (page === "studio") {
-        const item = await api.problem(route.slice(8));
-        if (active) load({ route, item, catalog: [] });
+        const [item, catalog] = await Promise.all([
+          api.problem(route.slice(8)),
+          api.listProblems().catch(() => []),
+        ]);
+        if (active) load({ route, item, catalog });
       } else if (
         ["dashboard", "battles", "tournaments", "profile", "problems"].includes(
           page,
@@ -300,6 +326,7 @@ function Workspace({
           ? "Sample round complete · View the room for results."
           : "Saved in guest history · Code was not graded.";
       }
+      if (result.verdict === "ACCEPTED") onCelebrate();
       return (
         result.verdict.replaceAll("_", " ") +
         " · " +
@@ -351,6 +378,7 @@ function Workspace({
         <Studio
           key={route}
           item={item}
+          catalog={catalog}
           api={api}
           guest={sample}
           user={api.username}

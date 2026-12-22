@@ -6,7 +6,7 @@ import {bank} from "./cases.mjs";
 function source(slug,lang,code,tests){
   if(lang==="PYTHON")return "import json as _json\n"+code+"\nfor _args in "+JSON.stringify(tests.map(t=>t[0])).replaceAll("null","None")+":\n    print(_json.dumps(solve(*_args)))\n";
   const java=lang==="JAVA", c=lang==="C";
-  const tree=slug==="tree-depth";
+  const tree=slug==="tree-depth"||slug==="tree-sum";
   function node(v){
     if(!v)return java?"null":c?"NULL":"nullptr";
     const args=[v[0],node(v[1]),node(v[2])].join(",");
@@ -17,7 +17,7 @@ function source(slug,lang,code,tests){
     const params=args.map((a,i)=>{
       if(tree)return node(a);
       if(!Array.isArray(a))return JSON.stringify(a);
-      const edges=slug==="path-exists";
+      const edges=slug==="path-exists"||slug==="reach-count"||slug==="cycle-check";
       const value=JSON.stringify(a).replaceAll("[","{").replaceAll("]","}");
       if(java)return (edges?"new int[][]":"new int[]")+value;
       if(!c)return value;

@@ -7,7 +7,26 @@ const formats={
   "coin-change":["int","array","int"],
   "minimum-window":["string","string","string"],
   "path-exists":["bool","int","edges","int","int"],
-  "tree-depth":["int","tree"]
+  "tree-depth":["int","tree"],
+  "peak-profit":["int","array"],
+  "step-ways":["int","int"],
+  "bracket-balance":["bool","string"],
+  "first-unique":["int","string"],
+  "missing-badge":["int","array"],
+  "majority-vote":["int","array"],
+  "binary-locate":["int","array","int"],
+  "anagram-pair":["bool","string","string"],
+  "max-streak":["int","array"],
+  "robber-line":["int","array"],
+  "jump-reach":["bool","array"],
+  "unique-span":["int","string"],
+  "top-k-pair":["pair","array","int"],
+  "kth-largest":["int","array","int"],
+  "reach-count":["int","int","edges"],
+  "cycle-check":["bool","int","edges"],
+  "tree-sum":["int","tree"],
+  "edit-steps":["int","string","string"],
+  "trap-rain":["int","array"]
 };
 const types={
   CPP:{pair:"vector<int>",array:"vector<int>",bool:"bool",string:"string",edges:"vector<vector<int>>",tree:"Node*"},
@@ -28,7 +47,7 @@ export function starter(slug,lang){
   }).join(", ");
   const heading=java?"import java.util.*;\nclass Solution {\n":c?
     "#include <stdbool.h>\n#include <stdlib.h>\n#include <string.h>\n":"#include <algorithm>\n#include <vector>\n#include <string>\n#include <unordered_map>\nusing namespace std;\n";
-  const note=slug==="tree-depth"?"// Provided Node fields: int val, left and right child nodes.\n":
+  const note=(slug==="tree-depth"||slug==="tree-sum")?"// Provided Node fields: int val, left and right child nodes.\n":
     c&&output==="pair"?"// Return a pointer to two indices (static or allocated).\n":"";
   const indent=java?"    ":"";
   return heading+note+indent+(java?"public static ":"")+(map[output]||output)+" solve("+params+") {\n"+indent+"    \n"+indent+"}"+(java?"\n}":"");

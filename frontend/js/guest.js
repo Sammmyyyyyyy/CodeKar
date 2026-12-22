@@ -37,7 +37,45 @@ const problems = [
     {slug:"path-exists",title:"Path Exists",difficulty:"MEDIUM",timeLimitMs:1000,memoryLimitMb:128,
     statement:"Given n vertices numbered from 0 and undirected edge pairs, return whether start can reach end. A vertex can reach itself."},
     {slug:"tree-depth",title:"Tree Depth",difficulty:"EASY",timeLimitMs:1000,memoryLimitMb:128,
-    statement:"Return the maximum number of nodes along a root-to-leaf path. A tree is null or [value, left, right]. Missing children are empty."}
+    statement:"Return the maximum number of nodes along a root-to-leaf path. A tree is null or [value, left, right]. Missing children are empty."},
+    {slug:"peak-profit",title:"Peak Profit",difficulty:"EASY",timeLimitMs:1000,memoryLimitMb:128,
+    statement:"Given daily prices in order, return the largest profit from buying on one day and selling on a later day, or 0 if no profit is possible."},
+    {slug:"step-ways",title:"Step Ways",difficulty:"EASY",timeLimitMs:1000,memoryLimitMb:128,
+    statement:"You can climb 1 or 2 steps at a time. Return the number of distinct ways to reach step n."},
+    {slug:"bracket-balance",title:"Bracket Balance",difficulty:"EASY",timeLimitMs:1000,memoryLimitMb:128,
+    statement:"Return true if a string of (), [], and {} brackets opens and closes in a valid nested order."},
+    {slug:"first-unique",title:"First Unique",difficulty:"EASY",timeLimitMs:1000,memoryLimitMb:128,
+    statement:"Return the zero-based index of the first character in a lowercase word that appears only once, or -1 if none exists."},
+    {slug:"missing-badge",title:"Missing Badge",difficulty:"EASY",timeLimitMs:1000,memoryLimitMb:128,
+    statement:"An array holds distinct integers from 0 to n with one number omitted. Return the missing number."},
+    {slug:"majority-vote",title:"Majority Vote",difficulty:"EASY",timeLimitMs:1000,memoryLimitMb:128,
+    statement:"Return the value that appears strictly more than half the time in a non-empty integer array."},
+    {slug:"binary-locate",title:"Binary Locate",difficulty:"EASY",timeLimitMs:1000,memoryLimitMb:128,
+    statement:"Given a sorted ascending integer array and a target, return the zero-based index of target or -1 if absent."},
+    {slug:"anagram-pair",title:"Anagram Pair",difficulty:"EASY",timeLimitMs:1000,memoryLimitMb:128,
+    statement:"Return true if two lowercase strings contain the exact same characters with the same frequencies."},
+    {slug:"max-streak",title:"Max Streak",difficulty:"MEDIUM",timeLimitMs:1000,memoryLimitMb:128,
+    statement:"Return the largest possible sum of a non-empty contiguous subarray."},
+    {slug:"robber-line",title:"Robber Line",difficulty:"MEDIUM",timeLimitMs:1000,memoryLimitMb:128,
+    statement:"Pick a subset of non-negative house values with no two adjacent houses chosen, maximizing the total."},
+    {slug:"jump-reach",title:"Jump Reach",difficulty:"MEDIUM",timeLimitMs:1000,memoryLimitMb:128,
+    statement:"Each entry gives the maximum forward jump from that index. Starting at index 0, return whether you can reach the final index."},
+    {slug:"unique-span",title:"Unique Span",difficulty:"MEDIUM",timeLimitMs:1000,memoryLimitMb:128,
+    statement:"Return the length of the longest contiguous substring that has no repeated characters."},
+    {slug:"top-k-pair",title:"Top K Pair",difficulty:"MEDIUM",timeLimitMs:1000,memoryLimitMb:128,
+    statement:"Return the [start, end] inclusive indices of the contiguous length-k subarray with the largest sum (earliest on ties)."},
+    {slug:"kth-largest",title:"Kth Largest",difficulty:"MEDIUM",timeLimitMs:1000,memoryLimitMb:128,
+    statement:"Return the k-th largest element in an integer array (1-indexed, counting duplicates)."},
+    {slug:"reach-count",title:"Reach Count",difficulty:"MEDIUM",timeLimitMs:1000,memoryLimitMb:128,
+    statement:"Given n vertices numbered 0..n-1 and undirected edges, return the number of connected components."},
+    {slug:"cycle-check",title:"Cycle Check",difficulty:"MEDIUM",timeLimitMs:1000,memoryLimitMb:128,
+    statement:"Given n vertices numbered 0..n-1 and undirected simple edges, return true if the graph contains any cycle."},
+    {slug:"tree-sum",title:"Tree Sum",difficulty:"EASY",timeLimitMs:1000,memoryLimitMb:128,
+    statement:"Return the sum of all node values in a binary tree. A tree is null or [value, left, right]."},
+    {slug:"edit-steps",title:"Edit Steps",difficulty:"HARD",timeLimitMs:1000,memoryLimitMb:128,
+    statement:"Return the minimum number of single-character insertions, deletions, or replacements needed to turn source into target."},
+    {slug:"trap-rain",title:"Trap Rain",difficulty:"HARD",timeLimitMs:1000,memoryLimitMb:128,
+    statement:"Given non-negative bar heights of width 1, return the total units of water trapped between the bars."}
 ];
 let submissions = [];
 export function startGuest() {
@@ -81,7 +119,33 @@ export function clearSession() {
 // Guest activity never leaves the tab. Scores illustrate the UI, never evaluate source.
 let stats;
 const rooms=new Map();
-const hints=["Store earlier values in a map and look up the complement.","Compare characters from opposite ends.","Build answers from amount zero up.","Shrink the window once every required character is present.","Mark visited vertices before adding their neighbors.","Take the larger subtree depth and add one."];
+const hints=[
+  "Store earlier values in a map and look up the complement.",
+  "Compare characters from opposite ends.",
+  "Build answers from amount zero up.",
+  "Shrink the window once every required character is present.",
+  "Mark visited vertices before adding their neighbors.",
+  "Take the larger subtree depth and add one.",
+  "Track the lowest price seen so far as you scan forward.",
+  "Each step count is the sum of the previous two.",
+  "Push opening brackets on a stack and match on close.",
+  "Count character frequencies first, then scan left to right.",
+  "XOR or sum all indices 0..n against the array values.",
+  "Keep a candidate and cancel out differing values.",
+  "Halve the search interval by comparing the midpoint to target.",
+  "Count the 26 letter frequencies in both strings.",
+  "Reset the running sum when it drops below the current value.",
+  "At each house, choose between skipping or adding to two steps back.",
+  "Track the farthest index reachable as you walk left to right.",
+  "Advance the left pointer past the previous occurrence of a repeat.",
+  "Slide a fixed window of size k by adding the next and dropping the oldest.",
+  "Partition or sort descending to pick index k - 1.",
+  "Run BFS or union-find from each unvisited vertex.",
+  "In DFS, seeing an already-visited neighbor other than parent means a cycle.",
+  "Add the root value to the sums of its left and right subtrees.",
+  "Use a 2D DP table over prefixes of source and target.",
+  "Water above each bar is bounded by the shorter of the left and right peaks."
+];
 function seed(){
     rooms.clear();
     const attempts=[0,1,2,0,3,1,2,0,1,2,1,0,3,1].map((p,i)=>({
