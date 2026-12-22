@@ -58,7 +58,8 @@ try {
   await expect(page.locator("#library tbody .HARD")).toHaveCount(0);
   await page.goto(base + "#battles");
   await page.getByText("Play a sample match").click();
-  await page.getByText("Ask for help").click();
+  await page.getByText("Ask for help").dblclick();
+  await expect(page.getByText(/Could I get a hint/)).toHaveCount(1);
   await page.getByText(/Compare characters/).waitFor();
   await page.locator(".scores summary").last().click();
   await page

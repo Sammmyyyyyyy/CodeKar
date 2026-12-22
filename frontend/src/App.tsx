@@ -283,13 +283,19 @@ function Workspace({
         "",
       );
       if (!alive.current) throw Error("Session ended.");
-      if (sample) {
-        await guest.submit(slug, language, code, "UNGRADED");
-        if (playing) {
+      if (sample) await guest.submit(slug, language, code, "UNGRADED");
+      if (playing) {
+        try {
           const next = await request({ action: "state", room: room.code });
-          setRoom((prev) => (prev?.code === next.code ? next : prev));
+          setRoom((prev) =>
+            prev?.code === next.code && prev.now <= next.now ? next : prev,
+          );
           setRecent((list) => remember(list, next));
+        } catch {
+          status("Waiting for a room update…");
         }
+      }
+      if (sample) {
         return playing
           ? "Sample round complete · View the room for results."
           : "Saved in guest history · Code was not graded.";
