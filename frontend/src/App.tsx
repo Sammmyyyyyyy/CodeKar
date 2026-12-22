@@ -374,7 +374,6 @@ function Workspace({
   if (item)
     return (
       <section id="studio" className="page">
-        <a href="#problems">← All problems</a>
         <Studio
           key={route}
           item={item}

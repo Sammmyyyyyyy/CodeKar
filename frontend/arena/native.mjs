@@ -40,9 +40,15 @@ function source(slug,lang,code,tests){
       typeof expected==="string"?"puts(r"+(c?"":".c_str()")+");":'printf("%d\\n",r);';
     return "{"+declarations+(c?(array?"int*":typeof expected==="string"?"char*":"int"):"auto")+" r="+expr+";"+print+"}";
   }).join("\n");
-  if(java)return code+"\n"+(tree?"class Node{int val;Node left,right;Node(int v,Node l,Node r){val=v;left=l;right=r;}}":"")+(list?"class ListNode{int val;ListNode next;ListNode(int v,ListNode n){val=v;next=n;}}":"")+
-    "\nclass Main{public static void main(String[] args){"+calls+"}}";
-  return "#include <stdio.h>\n"+(tree?"typedef struct Node {int val;struct Node *left,*right;} Node;\n":"")+(list?"typedef struct ListNode {int val;struct ListNode *next;} ListNode;\n":"")+code+"\nint main(void){"+calls+"return 0;}";
+  if(java){
+    const body=/\bclass\s+Solution\b/.test(code)?code:"class Solution {\n"+code+"\n}";
+    return "import java.util.*;\n"+body+"\n"+(tree?"class Node{int val;Node left,right;Node(int v,Node l,Node r){val=v;left=l;right=r;}}":"")+(list?"class ListNode{int val;ListNode next;ListNode(int v,ListNode n){val=v;next=n;}}":"")+
+      "\nclass Main{public static void main(String[] args){"+calls+"}}";
+  }
+  const preamble=c
+    ?"#include <stdio.h>\n#include <stdbool.h>\n#include <stdlib.h>\n#include <string.h>\n"
+    :"#include <stdio.h>\n#include <algorithm>\n#include <vector>\n#include <string>\n#include <unordered_map>\nusing namespace std;\n";
+  return preamble+(tree?"typedef struct Node {int val;struct Node *left,*right;} Node;\n":"")+(list?"typedef struct ListNode {int val;struct ListNode *next;} ListNode;\n":"")+code+"\nint main(void){"+calls+"return 0;}";
 }
 export function nativeGrade(slug,lang,code){
   const tests=bank[slug][2],total=tests.length;

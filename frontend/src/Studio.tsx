@@ -49,6 +49,12 @@ function loadStyles() {
   }));
 }
 
+function formatClock(totalSeconds: number) {
+  const m = Math.floor(totalSeconds / 60);
+  const s = totalSeconds % 60;
+  return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+
 export function Studio({
   item,
   catalog = [],
@@ -63,15 +69,24 @@ export function Studio({
   const [mobileTab, setMobileTab] = useState<"problem" | "code" | "result">(
     "code",
   );
-  const [width, resize] = useState(42);
-  const [editorPct, setEditorPct] = useState(60);
+  const [width, resize] = useState(44);
+  const [editorPct, setEditorPct] = useState(62);
   const [full, expand] = useState(false);
   const [lang, language] = useState<Language>("JS");
   const [caseTab, setCaseTab] = useState<"cases" | "custom" | "results">(
     "cases",
   );
+  const [caseIndex, setCaseIndex] = useState(0);
   const [customInput, setCustomInput] = useState("");
   const [busy, pending] = useState(false);
+  const [elapsed, setElapsed] = useState(0);
+  const [runOutcome, setRunOutcome] = useState<{
+    status: "pass" | "fail" | "preview";
+    input: string;
+    output: string;
+    expected: string;
+    runtimeMs?: number;
+  } | null>(null);
   const title = useRef<HTMLHeadingElement>(null);
   const spent = useRef(0);
 
@@ -81,7 +96,7 @@ export function Studio({
   const [code, set] = useState<string>(() => readDraft(key, initial()));
   const [message, notify] = useState(
     guest
-      ? "Guest · Ungraded. Drafts stay in this browser."
+      ? "Preview: code isn't graded here. Drafts stay in this browser."
       : "Drafts stay in this browser.",
   );
   const current = useRef(code);
@@ -106,7 +121,10 @@ export function Studio({
     const events = ["keydown", "pointerdown", "wheel", "input"];
     events.forEach((name) => document.addEventListener(name, activity));
     const timer = setInterval(() => {
-      if (!document.hidden && Date.now() - last < 60000) spent.current++;
+      if (!document.hidden && Date.now() - last < 60000) {
+        spent.current++;
+        setElapsed((v) => v + 1);
+      }
     }, 1000);
     return () => {
       clearInterval(timer);
@@ -131,16 +149,19 @@ export function Studio({
   }, [full]);
 
   const limit = (n: number) =>
-    resize(Math.max(28, Math.min(60, Math.round(n))));
+    resize(Math.max(26, Math.min(62, Math.round(n))));
   const limitHeight = (n: number) =>
-    setEditorPct(Math.max(35, Math.min(78, Math.round(n))));
+    setEditorPct(Math.max(32, Math.min(78, Math.round(n))));
   const contract = (
     contracts as Record<
       string,
       { topic: string; args: string; example: string }
     >
   )[slug];
-  const example = contract?.example;
+  const example = contract?.example || "";
+  const [sampleInput, sampleExpected] = example.includes(" → ")
+    ? example.split(" → ")
+    : [example, ""];
 
   const idx = catalog.findIndex((p) => p.slug === slug);
   const prevProblem = idx > 0 ? catalog[idx - 1] : null;
@@ -163,6 +184,10 @@ export function Studio({
       setMobileTab("result");
       return notify("Enter 1–50,000 characters.");
     }
+    const activeInput =
+      caseTab === "custom" && customInput.trim()
+        ? customInput.trim()
+        : sampleInput;
     if (caseTab === "custom" && customInput.trim()) {
       try {
         JSON.parse(customInput);
@@ -175,24 +200,38 @@ export function Studio({
     setCaseTab("results");
     setMobileTab("result");
     if (guest) {
-      notify(
-        caseTab === "custom" && customInput.trim()
-          ? "Guest · Custom input parsed (" +
-              customInput.trim() +
-              "). Judging is disabled in guest mode."
-          : example
-            ? "Guest · Sample case: " + example + " (ungraded, zero API calls)."
-            : "Guest · Sample check is ungraded.",
-      );
+      setRunOutcome({
+        status: "preview",
+        input: activeInput || "—",
+        output: "Preview: code isn't graded here",
+        expected: sampleExpected || "—",
+      });
+      notify("Preview: code isn't graded here.");
       return;
     }
     pending(true);
-    notify("Running sample check…");
+    notify("Running…");
+    const started = performance.now();
     try {
       const result = await submit(code, lang, spent.current);
+      const runtimeMs = Math.max(1, Math.round(performance.now() - started));
       spent.current = 0;
+      const passed = result.toUpperCase().includes("ACCEPTED");
+      setRunOutcome({
+        status: passed ? "pass" : "fail",
+        input: activeInput || "—",
+        output: result,
+        expected: sampleExpected || "All tests pass",
+        runtimeMs,
+      });
       notify(result);
     } catch (e) {
+      setRunOutcome({
+        status: "fail",
+        input: activeInput || "—",
+        output: String(e),
+        expected: sampleExpected || "—",
+      });
       notify(String(e));
     } finally {
       pending(false);
@@ -202,15 +241,36 @@ export function Studio({
   async function handleSubmit() {
     if (!code.trim() || code.length > 50000) {
       setCaseTab("results");
+      setMobileTab("result");
       return notify("Enter 1–50,000 characters.");
     }
     pending(true);
     setCaseTab("results");
+    setMobileTab("result");
     notify("Submitting…");
+    const started = performance.now();
     try {
       const result = await submit(code, lang, spent.current);
+      const runtimeMs = Math.max(1, Math.round(performance.now() - started));
       spent.current = 0;
       tab(false);
+      if (guest) {
+        setRunOutcome({
+          status: "preview",
+          input: sampleInput || "—",
+          output: "Preview: code isn't graded here",
+          expected: sampleExpected || "—",
+        });
+      } else {
+        const passed = result.toUpperCase().includes("ACCEPTED");
+        setRunOutcome({
+          status: passed ? "pass" : "fail",
+          input: sampleInput || "—",
+          output: result,
+          expected: sampleExpected || "All tests pass",
+          runtimeMs,
+        });
+      }
       notify(
         result +
           (current.current !== code ? " Submitted the previous draft." : ""),
@@ -226,32 +286,36 @@ export function Studio({
     <>
       <div className="studio-bar">
         <div className="studio-nav">
-          <a href="#problems">← All problems</a>
+          <a className="action secondary" href="#problems">
+            Problem list
+          </a>
           <div className="studio-pager" aria-label="Problem navigation">
             {prevProblem ? (
               <a
-                className="action"
+                className="icon-btn"
                 href={"#problem/" + prevProblem.slug}
-                title={prevProblem.title}
+                aria-label={"Previous problem: " + prevProblem.title}
+                title={"Prev: " + prevProblem.title}
               >
-                ← Prev
+                ←
               </a>
             ) : (
-              <span className="action disabled" aria-disabled="true">
-                ← Prev
+              <span className="icon-btn disabled" aria-disabled="true">
+                ←
               </span>
             )}
             {nextProblem ? (
               <a
-                className="action"
+                className="icon-btn"
                 href={"#problem/" + nextProblem.slug}
-                title={nextProblem.title}
+                aria-label={"Next problem: " + nextProblem.title}
+                title={"Next: " + nextProblem.title}
               >
-                Next →
+                →
               </a>
             ) : (
-              <span className="action disabled" aria-disabled="true">
-                Next →
+              <span className="icon-btn disabled" aria-disabled="true">
+                →
               </span>
             )}
           </div>
@@ -259,7 +323,7 @@ export function Studio({
         <div className="studio-actions">
           <button
             type="button"
-            className="action"
+            className="action secondary"
             id="run"
             disabled={busy}
             onClick={handleRun}
@@ -275,6 +339,9 @@ export function Studio({
           >
             {guest ? "Save attempt" : "Submit"}
           </button>
+        </div>
+        <div className="studio-timer" aria-label="Session timer">
+          <span>{formatClock(elapsed)}</span>
         </div>
       </div>
 
@@ -310,7 +377,7 @@ export function Studio({
         }
       >
         <article className="panel studio-left">
-          <div className="tools desktop-only-tabs">
+          <div className="tools compact-tabs">
             {["Description", "Submissions"].map((t, i) => (
               <button
                 key={t}
@@ -330,10 +397,15 @@ export function Studio({
             <History api={api} slug={slug} />
           ) : (
             <>
-              <span className={item.difficulty}>{item.difficulty}</span>
-              <p id="limits">
-                {item.timeLimitMs} ms · {item.memoryLimitMb} MB
-              </p>
+              <div className="problem-tags">
+                <span className={item.difficulty}>{item.difficulty}</span>
+                {contract?.topic && (
+                  <span className="topic-pill">{contract.topic}</span>
+                )}
+                <span id="limits">
+                  {item.timeLimitMs} ms · {item.memoryLimitMb} MB
+                </span>
+              </div>
               <div id="statement">{item.statement}</div>
               {item.examples && (
                 <div className="problem-meta">
@@ -359,8 +431,8 @@ export function Studio({
           role="separator"
           tabIndex={0}
           aria-orientation="vertical"
-          aria-valuemin={28}
-          aria-valuemax={60}
+          aria-valuemin={26}
+          aria-valuemax={62}
           aria-valuenow={width}
           id="divider"
           aria-label="Resize problem panel"
@@ -380,7 +452,6 @@ export function Studio({
 
         <div id="right-pane">
           <section id="editor" className={"panel" + (full ? " full" : "")}>
-            <div className="kicker">Code editor</div>
             <Code
               key={lang}
               {...{
@@ -404,11 +475,11 @@ export function Studio({
             role="separator"
             tabIndex={0}
             aria-orientation="horizontal"
-            aria-valuemin={35}
+            aria-valuemin={32}
             aria-valuemax={78}
             aria-valuenow={editorPct}
             id="h-divider"
-            aria-label="Resize editor and test cases"
+            aria-label="Resize editor and console"
             onPointerDown={(e) =>
               e.currentTarget.setPointerCapture(e.pointerId)
             }
@@ -427,7 +498,7 @@ export function Studio({
           />
 
           <section id="cases-panel" className="panel">
-            <div className="tools">
+            <div className="tools compact-tabs">
               <button
                 type="button"
                 className="action"
@@ -452,14 +523,37 @@ export function Studio({
               >
                 Results
               </button>
+              {guest && (
+                <span className="preview-note">
+                  Preview: code isn&apos;t graded here
+                </span>
+              )}
               <a href="#history" className="ml-auto">
                 My submissions →
               </a>
             </div>
             {caseTab === "cases" ? (
               <div className="case-box">
-                <p className="kicker">Sample case</p>
-                <pre>{example || "No sample case available."}</pre>
+                <div className="case-tabs">
+                  <button
+                    type="button"
+                    className="action"
+                    aria-pressed={caseIndex === 0}
+                    onClick={() => setCaseIndex(0)}
+                  >
+                    Case 1
+                  </button>
+                </div>
+                <div className="case-grid">
+                  <div>
+                    <span className="kicker">Input</span>
+                    <pre>{sampleInput || "—"}</pre>
+                  </div>
+                  <div>
+                    <span className="kicker">Expected</span>
+                    <pre>{sampleExpected || "—"}</pre>
+                  </div>
+                </div>
               </div>
             ) : caseTab === "custom" ? (
               <div className="case-box">
@@ -476,9 +570,43 @@ export function Studio({
                 />
               </div>
             ) : (
-              <p id="result" role="status">
-                {message}
-              </p>
+              <div className="case-box">
+                {runOutcome && (
+                  <div className="result-head">
+                    <span className={"verdict-pill " + runOutcome.status}>
+                      {runOutcome.status === "pass"
+                        ? "Passed"
+                        : runOutcome.status === "fail"
+                          ? "Needs fix"
+                          : "Preview"}
+                    </span>
+                    {runOutcome.runtimeMs !== undefined && (
+                      <span className="runtime-pill">
+                        Runtime: {runOutcome.runtimeMs} ms
+                      </span>
+                    )}
+                  </div>
+                )}
+                <p id="result" role="status">
+                  {message}
+                </p>
+                {runOutcome && (
+                  <div className="case-grid">
+                    <div>
+                      <span className="kicker">Input</span>
+                      <pre>{runOutcome.input}</pre>
+                    </div>
+                    <div>
+                      <span className="kicker">Your output</span>
+                      <pre>{runOutcome.output}</pre>
+                    </div>
+                    <div>
+                      <span className="kicker">Expected</span>
+                      <pre>{runOutcome.expected}</pre>
+                    </div>
+                  </div>
+                )}
+              </div>
             )}
           </section>
         </div>
@@ -553,7 +681,7 @@ function Code({
   const ext = languages[lang][1];
   return (
     <>
-      <div className="tools">
+      <div className="tools editor-toolbar">
         <select
           id="lang"
           disabled={busy}
@@ -567,60 +695,81 @@ function Code({
             </option>
           ))}
         </select>
-        <button
-          type="button"
-          className="action"
-          onClick={async () => {
-            try {
-              await navigator.clipboard.writeText(code);
-              notify("Code copied.");
-            } catch {
-              notify("Clipboard unavailable. Copy manually.");
-            }
-          }}
-        >
-          Copy
-        </button>
-        <button
-          type="button"
-          className="action"
-          onClick={() => {
-            if (confirm("Replace this draft with starter code?")) {
-              edit(initial());
-              sync.current?.(initial());
-            }
-          }}
-        >
-          Reset
-        </button>
-        <button
-          type="button"
-          className="action"
-          ref={download}
-          onClick={() => {
-            const a = document.createElement("a");
-            a.download = slug + "." + ext;
-            a.href = URL.createObjectURL(
-              new Blob([code], { type: "text/plain" }),
-            );
-            a.click();
-            setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-          }}
-        >
-          Download
-        </button>
-        <button
-          type="button"
-          className="action"
-          aria-pressed={full}
-          onClick={() => expand(!full)}
-        >
-          {full ? "Exit fullscreen" : "Fullscreen"}
-        </button>
-      </div>
-      <div className="file-bar">
         <span id="filename">solution.{ext}</span>
-        <span>{code.length.toLocaleString()} / 50,000</span>
+        <div className="icon-group">
+          <button
+            type="button"
+            className="icon-btn"
+            aria-label="Copy code"
+            title="Copy code"
+            onClick={async () => {
+              try {
+                await navigator.clipboard.writeText(code);
+                notify("Code copied.");
+              } catch {
+                notify("Clipboard unavailable. Copy manually.");
+              }
+            }}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="9" y="9" width="11" height="11" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            className="icon-btn"
+            aria-label="Reset to starter code"
+            title="Reset code"
+            onClick={() => {
+              if (confirm("Replace this draft with starter code?")) {
+                edit(initial());
+                sync.current?.(initial());
+              }
+            }}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            className="icon-btn"
+            ref={download}
+            aria-label="Download solution"
+            title="Download solution"
+            onClick={() => {
+              const a = document.createElement("a");
+              a.download = slug + "." + ext;
+              a.href = URL.createObjectURL(
+                new Blob([code], { type: "text/plain" }),
+              );
+              a.click();
+              setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+            }}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            className="icon-btn"
+            aria-label={full ? "Exit fullscreen" : "Fullscreen editor"}
+            title={full ? "Exit fullscreen" : "Fullscreen"}
+            aria-pressed={full}
+            onClick={() => expand(!full)}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              {full ? (
+                <path d="M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6" />
+              ) : (
+                <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+              )}
+            </svg>
+          </button>
+        </div>
       </div>
       <div ref={host} id="monaco" hidden={!ready} />
       <textarea

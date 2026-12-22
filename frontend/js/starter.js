@@ -44,11 +44,5 @@ export function starter(slug,lang){
     if(c&&type==="array")return "int *"+name+", int length";
     return (map[type]||type)+" "+name;
   }).join(", ");
-  const heading=java?"import java.util.*;\nclass Solution {\n":c?
-    "#include <stdbool.h>\n#include <stdlib.h>\n#include <string.h>\n":"#include <algorithm>\n#include <vector>\n#include <string>\n#include <unordered_map>\nusing namespace std;\n";
-  const note=inputs.includes("tree")?"// Provided Node fields: int val, left and right child nodes.\n":
-    inputs.includes("list")?"// Provided ListNode fields: int val, next node pointer.\n":
-    c&&output==="pair"?"// Return a pointer to two indices (static or allocated).\n":"";
-  const indent=java?"    ":"";
-  return heading+note+indent+(java?"public static ":"")+(map[output]||output)+" solve("+params+") {\n"+indent+"    \n"+indent+"}"+(java?"\n}":"");
+  return (java?"public static ":"")+(map[output]||output)+" solve("+params+") {\n    \n}";
 }
