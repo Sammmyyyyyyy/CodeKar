@@ -23,14 +23,14 @@ public class OnlineCompilerClient {
     private String apikey;
 
     public CodeExecutionResponseDTO getExecutionResult(CodeExecutionRequestDTO codeExecutionRequestDTO){
-        String response = restClient.post()
-                .uri("/api/run-code-sync/")
-                .header("Authorization",apikey)
-                .contentType(MediaType.APPLICATION_JSON)
-                .body(codeExecutionRequestDTO)
-                .retrieve()
-                .body(String.class);
-        System.out.println("API RAW RESPONSE :" + response);
+//        String response = restClient.post()
+//                .uri("/api/run-code-sync/")
+//                .header("Authorization",apikey)
+//                .contentType(MediaType.APPLICATION_JSON)
+//                .body(codeExecutionRequestDTO)
+//                .retrieve()
+//                .body(String.class);
+//        System.out.println("API RAW RESPONSE :" + response);
 
         return restClient.post()
                 .uri("/api/run-code-sync/")

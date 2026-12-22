@@ -9,6 +9,7 @@ import com.codekar.backend.service.SubmissionService;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -22,13 +23,15 @@ public class SubmissionController {
     private final SubmissionService submissionService;
 
     @GetMapping("/users/me/submissions")
-    ResponseEntity<List<SubmissionListItemDTO>> getMySubmissions(){
-        return new ResponseEntity<>(submissionService.getMySubmissions() , HttpStatus.OK);
+    ResponseEntity<List<SubmissionListItemDTO>> getMySubmissions(Authentication authentication){
+        String userName = (String) authentication.getPrincipal();
+        return new ResponseEntity<>(submissionService.getMySubmissions(userName) , HttpStatus.OK);
     }
 
     @PostMapping("problems/{slug}/submissions")
-    ResponseEntity<CreateSubmissionDTO> createSubmission(@PathVariable String slug , @RequestBody CreateSubmissionDTO createSubmissionDTO){
-        return new ResponseEntity<>(submissionService.createSubmission(createSubmissionDTO , slug) , HttpStatus.CREATED);
+    ResponseEntity<SubmissionResponseDTO> createSubmission(@PathVariable String slug , @RequestBody CreateSubmissionDTO createSubmissionDTO , Authentication authentication){
+        String username = (String) authentication.getPrincipal();
+        return new ResponseEntity<>(submissionService.createSubmission(createSubmissionDTO , slug , username) , HttpStatus.CREATED);
     }
 
     @GetMapping("submissions/{id}")
