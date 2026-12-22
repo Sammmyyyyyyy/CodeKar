@@ -444,3 +444,8 @@ details[open] summary{color:var(--primary-color)}
   @keyframes train-pass{from{transform:translateX(-12px);opacity:.4}to{transform:translateX(0);opacity:1}}
   .signal-train{animation:train-pass .45s ease-out}
 }
+
+[data-phase="sunrise"] .city::after,[data-phase="sunset"] .city::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0}
+[data-phase="sunrise"] .city::after{background:linear-gradient(180deg,#ffae7726,transparent 60%,#ff715c1f)}
+[data-phase="sunset"] .city::after{background:linear-gradient(180deg,#ff6a3d33,#d6301d1c 55%,#1b264024)}
+[data-phase="sunrise"] .hero::before,[data-phase="sunset"] .hero::before{background:linear-gradient(90deg,#fff7ebf2,#fff7ebd4 38%,transparent 65%)}
