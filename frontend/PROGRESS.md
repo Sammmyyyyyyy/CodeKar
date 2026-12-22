@@ -12,3 +12,4 @@
 - Keep stable public paths. Git history supplies each entry's own hash via git log --oneline -- PROGRESS.md. Record the previous hash in each next checkpoint.
 
 Open issues: hosted auth and Google unavailable, guest scores simulated. Next: 0.3 tooling.
+After 9689e7f - 0.3 Set up strict TypeScript and Vite with stable build paths. Fixed missing React runtime in Vite JSX. Checks passed. Next: 0.4 Spring verification.
