@@ -17,8 +17,6 @@
     .guide ol li:hover{transform:translateY(-5px);border-color:var(--primary-color)}
 }
 @media(prefers-reduced-motion:no-preference){
-}
-@media(prefers-reduced-motion:no-preference){
     @keyframes cursor{50%{opacity:0}}
     .hero-title span::after{animation:cursor 1.15s steps(1) infinite}
     .still .hero-title span::after{animation-play-state:paused}

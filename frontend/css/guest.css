@@ -4,8 +4,8 @@
 .google:disabled,#credentials :disabled{cursor:not-allowed}
 .google:disabled{opacity:.82}
 #credentials fieldset{border:0;padding:0;margin:0;min-width:0}
-.profileBanner{display:flex;align-items:center;gap:24px;min-height:180px;background:linear-gradient(90deg,#07101afa,#07101a88),url(../assets/midnight.png) center 47%/cover!important;color:#fff5e5}
-[data-theme=light] .profileBanner{background:linear-gradient(90deg,#fff8eeef,#fff8ee55),url(../assets/sunrise.png) center/cover!important;color:#172335}
+.profileBanner{display:flex;align-items:center;gap:24px;min-height:180px;background:linear-gradient(90deg,#07101afa,#07101a88),url(../assets/midnight-clean.webp) center 47%/cover!important;color:#fff5e5}
+[data-theme=light] .profileBanner{background:linear-gradient(90deg,#fff8eeef,#fff8ee55),url(../assets/sunrise.webp) center/cover!important;color:#172335}
 .profileBanner img,.awards img{image-rendering:pixelated}
 .awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:12px;margin:20px 0}
 #extra .awards article{margin:0;display:flex;align-items:start;flex-direction:column}

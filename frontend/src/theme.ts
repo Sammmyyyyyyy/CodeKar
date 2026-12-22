@@ -1,4 +1,4 @@
-import { useState, useRef, useLayoutEffect } from "react";
+import { useState, useRef, useLayoutEffect, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 
 function stored(key: string) {
@@ -9,10 +9,21 @@ function stored(key: string) {
   }
 }
 
+let activeTheme: "dark" | "light" =
+  stored("theme") === "light" ? "light" : "dark";
+const listeners = new Set<() => void>();
+
+function subscribeTheme(listener: () => void) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+export function useActiveTheme() {
+  return useSyncExternalStore(subscribeTheme, () => activeTheme);
+}
+
 export function useTheme() {
-  const [theme, setTheme] = useState(() =>
-    stored("theme") === "light" ? "light" : "dark",
-  );
+  const theme = useActiveTheme();
   const [animate, setAnimate] = useState(() => stored("dissolve") !== "false");
   const busy = useRef(false);
   useLayoutEffect(() => {
@@ -27,8 +38,10 @@ export function useTheme() {
 
   async function toggle(button: HTMLElement) {
     if (busy.current) return;
-    const change = () =>
-      setTheme((previous) => (previous === "light" ? "dark" : "light"));
+    const change = () => {
+      activeTheme = activeTheme === "light" ? "dark" : "light";
+      listeners.forEach((listener) => listener());
+    };
     if (
       !animate ||
       !document.startViewTransition ||

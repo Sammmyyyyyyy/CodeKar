@@ -1,3 +1,5 @@
+import { execFileSync } from "node:child_process";
+import { unlinkSync } from "node:fs";
 import { chromium } from "@playwright/test";
 const browser = await chromium.launch({ channel: "msedge" });
 try {
@@ -14,10 +16,14 @@ try {
     const base = "http://127.0.0.1:8094/";
     const shot = async (name) => {
       await page.evaluate(() => document.fonts.ready);
-      await page.screenshot({
-        path: "assets/" + name + "-" + theme + ".jpg",
-        quality: 88,
-      });
+      const tmp = "assets/" + name + "-" + theme + ".tmp.png";
+      const out = "assets/" + name + "-" + theme + ".webp";
+      await page.screenshot({ path: tmp });
+      execFileSync("python", [
+        "-c",
+        `from PIL import Image; Image.open(${JSON.stringify(tmp)}).save(${JSON.stringify(out)}, 'WEBP', quality=88, method=6)`,
+      ]);
+      unlinkSync(tmp);
     };
     await page.goto(base + "#problems");
     await page.locator("#library tbody a").first().waitFor();

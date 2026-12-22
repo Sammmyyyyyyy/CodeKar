@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { animate } from "./skyline.js";
+import { useActiveTheme } from "./theme";
 const stops = [
   ["two-sum", "Two Sum", "Easy"],
   ["coin-change", "Coin Change", "Medium"],
@@ -15,6 +16,7 @@ export function Scene({
   paused: boolean;
   toggle: () => void;
 }) {
+  const theme = useActiveTheme();
   const canvas = useRef<HTMLCanvasElement>(null);
   const animation = useRef<ReturnType<typeof animate> | null>(null);
   const [arrival, setArrival] = useState(0);
@@ -34,12 +36,15 @@ export function Scene({
     <>
       <div className="city" aria-hidden="true">
         <img
-          className="night"
-          src="assets/midnight.png"
+          className={theme === "light" ? "day" : "night"}
+          src={
+            theme === "light"
+              ? "assets/sunrise.webp"
+              : "assets/midnight-clean.webp"
+          }
           alt=""
           fetchPriority="high"
         />
-        <img className="day" src="assets/sunrise.png" alt="" />
         {home && <span className="robot-gaze" />}
         <canvas ref={canvas} id="world" width="1672" height="941" />
       </div>

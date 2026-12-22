@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { useActiveTheme } from "./theme";
 const features = [
   [
     "Practice",
@@ -17,6 +18,7 @@ const features = [
   ],
 ];
 export function Guide({ paused }: { paused: boolean }) {
+  const theme = useActiveTheme();
   const guide = useRef<HTMLElement>(null);
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -59,17 +61,14 @@ export function Guide({ paused }: { paused: boolean }) {
               <p>{desc}</p>
               <a href={"#" + path}>{title} →</a>
             </div>
-            {["dark", "light"].map((t) => (
-              <img
-                className={"shot " + t}
-                loading="lazy"
-                width={1100}
-                height={740}
-                key={t}
-                src={"assets/" + title.toLowerCase() + "-" + t + ".jpg"}
-                alt={title + " page with sample data"}
-              />
-            ))}
+            <img
+              className={"shot " + theme}
+              loading="lazy"
+              width={1100}
+              height={740}
+              src={"assets/" + title.toLowerCase() + "-" + theme + ".webp"}
+              alt={title + " page with sample data"}
+            />
           </section>
         ))}
         <section className="grid items-center gap-8 md:grid-cols-2">
