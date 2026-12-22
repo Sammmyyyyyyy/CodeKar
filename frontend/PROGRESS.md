@@ -13,3 +13,4 @@
 
 Open issues: hosted auth and Google unavailable, guest scores simulated. Next: 0.3 tooling.
 After 9689e7f - 0.3 Set up strict TypeScript and Vite with stable build paths. Fixed missing React runtime in Vite JSX. Checks passed. Next: 0.4 Spring verification.
+After 087c92a - 0.4 Verify production output under Spring CSP. 44 captures including lazy editor and guest mode. Run node baseline.mjs checks to repeat. Checks passed. Next: 1 typed shell.
