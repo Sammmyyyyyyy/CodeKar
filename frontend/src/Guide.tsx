@@ -1,41 +1,69 @@
-import { useEffect, useRef } from "react";
-import { useActiveTheme } from "./theme";
-const features = [
+import { useEffect, useRef, useState } from "react";
+
+const demoSnippet = `function solve(nums, target) {
+  const seen = new Map();
+  for (let i = 0; i < nums.length; i++) {
+    const need = target - nums[i];
+    if (seen.has(need)) return [seen.get(need), i];
+    seen.set(nums[i], i);
+  }
+}`;
+
+const stations: { name: string; x: number; y: number; line: "main" | "exp" }[] =
   [
-    "Practice",
-    "Choose a topic and difficulty. Your drafts stay in this browser.",
-    "problems",
-  ],
-  [
-    "Compete",
-    "Same problem. Same clock. Race a friend in a local room.",
-    "battles",
-  ],
-  [
-    "Collaborate",
-    "Trade a hint mid-match, then walk through each other’s approach.",
-    "battles",
-  ],
-];
+    { name: "Arrays", x: 70, y: 70, line: "main" },
+    { name: "Strings", x: 250, y: 70, line: "main" },
+    { name: "Hashing", x: 430, y: 70, line: "main" },
+    { name: "Stacks", x: 610, y: 70, line: "main" },
+    { name: "Binary search", x: 770, y: 70, line: "main" },
+    { name: "Linked lists", x: 250, y: 170, line: "exp" },
+    { name: "Trees", x: 430, y: 170, line: "exp" },
+    { name: "Dynamic programming", x: 650, y: 170, line: "exp" },
+  ];
+
 export function Guide({ paused }: { paused: boolean }) {
-  const theme = useActiveTheme();
   const guide = useRef<HTMLElement>(null);
+  const storyRef = useRef<HTMLElement>(null);
+  const [storySeen, setStorySeen] = useState(false);
+  const [typed, setTyped] = useState(0);
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const e of entries)
+        for (const e of entries) {
           if (e.isIntersecting) {
             e.target.classList.add("seen");
+            if (e.target === storyRef.current) setStorySeen(true);
             observer.unobserve(e.target);
           }
+        }
       },
-      { threshold: 0.1 },
+      { threshold: 0.15 },
     );
     guide.current
       ?.querySelectorAll("section")
       .forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (paused || reduced) {
+      setTyped(demoSnippet.length);
+      return;
+    }
+    if (!storySeen) return;
+    let i = 0;
+    const timer = window.setInterval(() => {
+      i = Math.min(demoSnippet.length, i + 4);
+      setTyped(i);
+      if (i >= demoSnippet.length) clearInterval(timer);
+    }, 32);
+    return () => clearInterval(timer);
+  }, [storySeen, paused]);
+
+  const demoDone = typed >= demoSnippet.length;
+
   return (
     <section className="guide" ref={guide} data-paused={paused}>
       <div className="page">
@@ -44,70 +72,180 @@ export function Guide({ paused }: { paused: boolean }) {
             <li key={l}>{l}</li>
           ))}
         </ul>
-        <section>
-          <div className="kicker">What is CodeKar?</div>
-          <h2>
-            Practice DSA, race a friend, <span>trade hints.</span>
-          </h2>
-        </section>
-        {features.map(([title, desc, path], i) => (
-          <section
-            key={title}
-            className="grid items-center gap-8 md:grid-cols-2"
-          >
-            <div className={i === 1 ? "md:order-last" : ""}>
-              <div className="kicker">0{i + 1} / Guest preview</div>
-              <h2>{title}</h2>
-              <p>{desc}</p>
-              <a href={"#" + path}>{title} →</a>
-            </div>
-            <img
-              className={"shot " + theme}
-              loading="lazy"
-              width={1100}
-              height={740}
-              src={"assets/" + title.toLowerCase() + "-" + theme + ".webp"}
-              alt={title + " page with sample data"}
-            />
-          </section>
-        ))}
-        <section className="grid items-center gap-8 md:grid-cols-2">
-          <div>
-            <h2>Why CodeKar?</h2>
+
+        <section ref={storyRef} className="story-section">
+          <div className="story-head">
+            <span className="demo-badge">Demo · Sample battle</span>
+            <h2>
+              Practice DSA, race a friend, <span>trade hints.</span>
+            </h2>
             <p>
-              Getting stuck doesn't have to end the match. Ask your opponent for
-              a hint and compare approaches after.
+              Same problem, same clock. Watch a sample round play out from first
+              keystroke to finish.
             </p>
           </div>
-          <div className="panel">
-            <div className="kicker">Sample chat</div>
-            <p className="bubble">You · Stuck on Two Sum. Hint?</p>
-            <p className="bubble">
-              Akira · What if you kept the numbers you’ve seen in a map?
-            </p>
+
+          <div
+            className="story-stage"
+            data-active={storySeen}
+            data-done={demoDone}
+          >
+            <div className="story-editor panel">
+              <div className="kicker">1 · Code in 5 languages</div>
+              <pre className="story-code" aria-label="Sample solution code">
+                {demoSnippet.slice(0, typed)}
+                {!demoDone && !paused && <span className="caret-block" />}
+              </pre>
+            </div>
+
+            <div className="story-side">
+              <div className="story-hint panel">
+                <div className="kicker">2 · Hint in flight (Demo)</div>
+                <div className="plane-lane" aria-hidden="true">
+                  <span>You</span>
+                  <div className="plane-wire">
+                    <svg
+                      className="paper-plane"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                    >
+                      <path
+                        d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </div>
+                  <span>Akira</span>
+                </div>
+                <p className="bubble">
+                  Akira · Try keeping seen numbers in a map.
+                </p>
+              </div>
+
+              <div className="story-race panel">
+                <div className="kicker">3 · Live race progress (Demo)</div>
+                <div className="story-track">
+                  <span>You</span>
+                  <div className="train-track">
+                    <span className="story-train lead">
+                      <svg viewBox="0 0 24 12" fill="none" aria-hidden="true">
+                        <rect
+                          x="2"
+                          y="2"
+                          width="18"
+                          height="7"
+                          rx="1"
+                          fill="currentColor"
+                        />
+                        <rect
+                          x="19"
+                          y="5"
+                          width="3"
+                          height="3"
+                          fill="var(--signal)"
+                        />
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+                <div className="story-track">
+                  <span>Akira</span>
+                  <div className="train-track">
+                    <span className="story-train">
+                      <svg viewBox="0 0 24 12" fill="none" aria-hidden="true">
+                        <rect
+                          x="2"
+                          y="2"
+                          width="18"
+                          height="7"
+                          rx="1"
+                          fill="currentColor"
+                        />
+                        <rect
+                          x="19"
+                          y="5"
+                          width="3"
+                          height="3"
+                          fill="var(--peach)"
+                        />
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="story-cta">
+            <a className="action primary" href="#battles">
+              Try a sample battle →
+            </a>
+            <a className="action secondary" href="#tournaments">
+              Explore tournaments
+            </a>
           </div>
         </section>
-        <section>
-          <h2>How to use CodeKar</h2>
-          <ol>
-            {[
-              "Pick a problem",
-              "Code in C, C++, Java, Python or JavaScript",
-              "Challenge a friend",
-              "Review together",
-            ].map((t) => (
-              <li key={t}>{t}</li>
-            ))}
-          </ol>
-        </section>
-        <section>
-          <h2>Tournaments</h2>
+
+        <section className="metro-section">
+          <div className="kicker">25 original problems</div>
+          <h2>Topics on the practice line</h2>
           <p>
-            Invite four or eight players. Winners move on to a new problem each
-            round. Try a sample bracket in Guest Mode.
+            Follow the metro line from fundamentals to dynamic programming.
+            Every problem includes examples, constraints, and five-language
+            starters.
           </p>
-          <a href="#tournaments">Explore brackets →</a>
+          <div className="metro-wrap">
+            <svg
+              className="metro-map"
+              viewBox="0 0 860 220"
+              role="img"
+              aria-label="Metro map of 8 DSA problem topics"
+            >
+              <path
+                className="metro-line main"
+                d="M70 70 H770"
+                fill="none"
+                strokeWidth="6"
+                strokeLinecap="round"
+              />
+              <path
+                className="metro-line exp"
+                d="M250 70 V170 H650"
+                fill="none"
+                strokeWidth="6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              {stations.map((s) => (
+                <g key={s.name} className="metro-station">
+                  <circle
+                    cx={s.x}
+                    cy={s.y}
+                    r="10"
+                    className={"station-dot " + s.line}
+                  />
+                  <text
+                    x={s.x}
+                    y={s.y + (s.y < 120 ? -22 : 28)}
+                    textAnchor="middle"
+                  >
+                    {s.name}
+                  </text>
+                </g>
+              ))}
+            </svg>
+          </div>
+          <ul className="metro-chips" aria-label="Problem topics">
+            {stations.map((s) => (
+              <li key={s.name}>
+                <a href="#problems">{s.name}</a>
+              </li>
+            ))}
+          </ul>
         </section>
+
         <section>
           <h2>FAQ</h2>
           {[
@@ -130,12 +268,14 @@ export function Guide({ paused }: { paused: boolean }) {
             </details>
           ))}
         </section>
+
         <section>
           <h2>One problem closer.</h2>
           <a className="action primary" href="#problems">
             Start practicing →
           </a>
         </section>
+
         <footer>
           <a className="brand" href="#home">
             <img width="32" height="32" alt="" src="assets/byte.svg" /> CodeKar

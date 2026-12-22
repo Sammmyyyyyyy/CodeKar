@@ -15,13 +15,12 @@ test("frontend sources only reference webp raster assets", () => {
   }
 });
 
-test("Scene and Guide only render one theme image at a time", () => {
+test("Scene only renders one theme image at a time", () => {
   const scene = readFileSync("src/Scene.tsx", "utf8");
   const guide = readFileSync("src/Guide.tsx", "utf8");
   expect(scene).toContain("useActiveTheme");
   expect(scene).toContain("midnight-clean.webp");
   expect(scene).toContain("sunrise.webp");
   expect(scene).not.toContain('className="day" src=');
-  expect(guide).toContain("useActiveTheme");
   expect(guide).not.toContain('["dark", "light"]');
 });
