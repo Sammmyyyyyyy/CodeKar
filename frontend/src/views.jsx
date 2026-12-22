@@ -147,7 +147,12 @@ export function Outlet({name}){
   return view;
 }
 export function show(id,page,props){
-  const element=page==="loading"?<p role="status">Loading…</p>:page==="error"?<p role="alert">{props.message} <button className="action" onClick={props.retry}>Retry</button></p>:page==="dashboard"?<Dashboard {...props}/>:page==="room"?<Room {...props}/>:page?<Lobby key={page} {...props} tournament={page==="tournaments"}/>:null;
+  const element=page==="preview"?<article className="panel">
+    <div className="kicker">Local edition</div><h1>{props.title}</h1>
+    <p>{props.description}</p><p>The hosted demo includes the editor and temporary submissions. This feature needs the local CodeKar server.</p>
+    <div className="tools"><a className="action primary" href="#problems">Practice →</a>
+    <a className="action" href="https://github.com/shaurya-s-dev/CodeKar_Frontend/blob/main/frontend/ARENA.md">Local setup ↗</a></div>
+  </article>:page==="loading"?<p role="status">Loading…</p>:page==="error"?<p role="alert">{props.message} <button className="action" onClick={props.retry}>Retry</button></p>:page==="dashboard"?<Dashboard {...props}/>:page==="room"?<Room {...props}/>:page?<Lobby key={page} {...props} tournament={page==="tournaments"}/>:null;
   outlets.get(id)(element);
 }
 

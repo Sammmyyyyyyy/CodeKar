@@ -1,6 +1,7 @@
 import React from "react";
 import {Outlet} from "./views.jsx";
 
+const preview=document.documentElement.dataset.preview==="true";
 function Navigation(){
   return (<header><nav>
     <a className="brand" href="#home"><img width="32" height="32" alt="" src="assets/byte.svg"/> CodeKar</a>
@@ -14,7 +15,7 @@ function Navigation(){
                 <path className="moon" d="M20.8 14.1A9 9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/>
             </svg>
         </button>
-        <a className="guest action" href="#login">Log in</a>
+        {!preview&&<a className="guest action" href="#login">Log in</a>}
         <a className="guest primary action" href="#demo">Try demo ↗</a>
         <span id="user"></span><button className="action" id="logout" hidden>Log out</button>
     </div>
@@ -33,10 +34,10 @@ function Hero({page}){
         <div className="hero-content">
             <div className="hero-badge"><span aria-hidden="true"></span><b id="motivation">One problem closer.</b></div>
             <h1 className="hero-title"><strong>Less scroll.</strong> <span>More code.</span></h1>
-            <p className="hero-description">Practice DSA. Race a friend. Trade hints when you get stuck.</p>
+            <p className="hero-description">{preview?"Explore six DSA problems in five languages. Grading and live matches run locally.":"Practice DSA. Race a friend. Trade hints when you get stuck."}</p>
             <div className="hero-actions">
                 <a href="#problems" className="btn-primary">Start practicing →</a>
-                <a href="#battles" className="btn-secondary">1v1 battles</a>
+                {preview?<a href="#history" className="btn-secondary">View submissions</a>:<a href="#battles" className="btn-secondary">1v1 battles</a>}
             </div>
 
         </div>

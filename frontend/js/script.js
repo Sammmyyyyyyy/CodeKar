@@ -8,6 +8,7 @@ import {show,display} from "./arena.js";
 import "./motion.js";
 import {starter} from "./starter.js";
 import {contracts} from "./contracts.js";
+const preview=document.documentElement.dataset.preview==="true";
 let api = server;
 const $ = id => document.getElementById(id);
 const field=$("source"), lang=$("lang"), form=$("credentials");
@@ -106,7 +107,7 @@ let revision=0, target="problems", catalog=[], current="", editorSync;
 const drafts=new Map(),saved=new Set();
 
 let room=null, stats={attempts:[]}, guestId="", poll, generation=0;
-let arenaReady=true;
+let arenaReady=!preview;
 let spent=0, lastActivity=0;
 const extraPages=["dashboard","battles","tournaments"];
 const protectedPages=["problems","studio","history",...extraPages];
@@ -121,7 +122,7 @@ async function request(payload){
 function clearArena(){
     generation++;
     guestId="";
-    arenaReady=true;
+    arenaReady=!preview;
     stats={attempts:[]};
     updateRoom(null);
     show("extra",null);
@@ -129,6 +130,16 @@ function clearArena(){
 }
 function renderExtra(){
     const page=location.hash.slice(1);
+    if(preview&&extraPages.includes(page)){
+        const info={
+            dashboard:["Progress","Track accuracy, active days and time spent on each problem."],
+            battles:["1v1 battles","Race the same problem, request hints and compare solutions with your opponent."],
+            tournaments:["Tournaments","Host a four- or eight-player knockout bracket or join a weekly or monthly heat."]
+        };
+        const [title,description]=info[page];
+        show("extra","preview",{title,description});
+        return;
+    }
     if(extraPages.includes(page)&&!stats.ranking){
         show("extra","loading");
         return;
@@ -214,6 +225,7 @@ $("show").onclick=()=>{
     $("show").setAttribute("aria-label",$("show").textContent+" password");
 };
 form.onsubmit=async event=>{
+    if(preview){event.preventDefault();return;}
     event.preventDefault();
     if($("authenticate").disabled)return;
     const data=Object.fromEntries(new FormData(form));
@@ -448,6 +460,11 @@ async function openProblem(slug,version){
 async function route(){
     const version=++revision;
     const path=location.hash.slice(1)||"home";
+    if(preview&&["login","signup"].includes(path)){location.replace("#demo");return;}
+    if(preview&&!api.username&&(path.startsWith("problem/")||protectedPages.includes(path))){
+        demo.startDemo();
+        api=demo;
+    }
     if(path==="demo"){
         if(!server.username && !demo.username){
             guestId=crypto.randomUUID();
@@ -460,7 +477,7 @@ async function route(){
     $("logout").textContent=api===demo?"Exit demo":"Log out";
     $("submit").textContent=api===demo?"Submit demo":"Submit solution";
     document.querySelector("#history > p").textContent=api===demo
-        ?"Sample solutions and demo submissions reset on refresh or exit. All five languages include test results."
+        ?preview?"Demo submissions are ungraded and reset on refresh or exit.":"Sample solutions and demo submissions reset on refresh or exit. All five languages include test results."
         :"Open a submission to see your code. Pending solutions are saved but haven’t been graded.";
     const page=path.startsWith("problem/")?"studio":path;
     if(protectedPages.includes(page)&&!api.username){
@@ -505,12 +522,13 @@ async function route(){
         if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}
     }
     try{
+        if(preview&&extraPages.includes(section))return;
         if(section==="problems"||extraPages.includes(section)){
             $("search").disabled=$("level").disabled=true;
             $("count").textContent="";
             $("clear").hidden=true;
             loading($("problems"),"Loading problems…");
-            const [rows,activity]=await Promise.all([api.listProblems(),request({action:"stats"}).catch(error=>{
+            const [rows,activity]=await Promise.all([api.listProblems(),preview?null:request({action:"stats"}).catch(error=>{
                 if(section!=="problems")throw error;
                 return null;
             })]);
@@ -522,7 +540,7 @@ async function route(){
             if(!arenaReady)$("progress").value="";
             document.querySelector("#library > p").textContent=arenaReady
                 ?"All five languages are graded locally. Choose a problem to start."
-                :"Local grading is offline. You can still edit and save solutions.";
+                :preview?"Demo · Edit in five languages. Submissions are ungraded and reset when you refresh or exit.":"Local grading is offline. You can still edit and save solutions.";
             renderExtra();
             renderCatalog();
         }else if(section==="studio") await openProblem(path.slice(8),version);
