@@ -56,6 +56,25 @@ try {
   await page.locator("dialog").getByText("EASY", { exact: true }).click();
   await page.keyboard.press("Escape");
   await expect(page.locator("#library tbody .HARD")).toHaveCount(0);
+  await page.goto(base + "#battles");
+  await page.getByText("Play a sample match").click();
+  await page.getByText("Ask for help").click();
+  await page.getByText(/Compare characters/).waitFor();
+  await page.locator(".scores summary").last().click();
+  await page
+    .getByText(/Sample badges/)
+    .last()
+    .waitFor();
+  await page.locator(".match a.primary").click();
+  await page.locator("#monaco .view-lines").waitFor();
+  await page.click("#submit");
+  await page.getByText("Post-match discussion").waitFor();
+  await page.getByLabel("Message opponent").fill("Two pointers");
+  await page.getByRole("button", { name: "Send", exact: true }).click();
+  await page.getByText(/Two pointers/).waitFor();
+  await page.goto(base + "#battles");
+  await page.getByText("Leave view").click();
+  await page.getByText(/Rooftop duel/).waitFor();
   expect(errors).toEqual([]);
 } finally {
   await browser.close();

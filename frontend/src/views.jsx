@@ -1,3 +1,4 @@
+import {Room} from "./Room";
 import {Lobby} from "./Lobby";
 import {Studio} from "./Studio";
 import {Practice} from "./Practice";
@@ -81,46 +82,6 @@ function Dashboard({stats,catalog}){
     {catalog.map(p=><a className="timeRow" key={p.slug} href={"#problem/"+p.slug}>{p.title}<span>{solved.has(p.slug)?"Solved":tried.has(p.slug)?"Attempted":"Unsolved"}</span>{duration(seconds(rows.filter(a=>a.slug===p.slug)))}</a>)}
     <p>Time counts visible editor sessions up to each graded submission. Idle time over a minute is excluded.</p>
   </>;
-}
-function Room({room,request,update,compact}){
-  const [text,setText]=useState(""),[error,setError]=useState("");
-  const round=room.rounds.length-1;
-  const recent=room.rounds.findLastIndex(matches=>matches.some(m=>m.seat>=0));
-  const [selected,select]=useState(null);
-  useEffect(()=>select(null),[round]);
-  const index=selected??recent;
-  const match=room.rounds[index]?.find(m=>m.seat>=0);
-  const left=Math.max(0,Math.ceil(((match?.end||0)-room.now)/1000));
-  const active=match&&!match.finished&&round===index;
-  async function chat(help){
-    try{
-      update(await request({action:"chat",room:room.code,round:index,help,text:help?"Could I get a hint?":text}));
-      if(!help)setText("");
-      setError("");
-    }catch(e){setError(e.message)}
-  }
-  return <div className="match">
-    {!compact&&<PageHeader label={(room.size>2?"Tournament":"1v1 battle")+" · "+(room.sample?"Simulation · No live players":"Local room")} title={room.title||"Battle room"}/>}
-    <div className="matchHead my-3 flex flex-wrap items-center justify-between gap-2"><strong>{room.sample?"Sample · ":"Room "}<code>{room.code}</code></strong>
-      {active&&<b>{match.overtime?"Overtime · ":""}{String(Math.floor(left/60)).padStart(2,"0")}:{String(left%60).padStart(2,"0")}</b>}
-      {!compact&&<button className="action" onClick={()=>update(null)}>Leave view</button>}</div>
-    {!match?<><h2>Waiting for players · {room.players.length}/{room.size}</h2>
-      <p>Share the code with another local player. The timer starts when everyone joins.</p>
-      <p>{room.players.join("  /  ")}</p></>:<>
-      {room.finished&&<h2>{room.champion?room.champion+" wins!":"Draw"}</h2>}
-      {room.size>2&&!compact&&room.rounds.map((matches,i)=><article key={i} className="panel bracket">
-        <h3>Round {i+1}</h3>{matches.map((m,j)=><p key={j}>{m.players.join(" vs ")} · {m.winner?m.winner+" advances":"Playing"} {m.seat>=0&&<button className="action" onClick={()=>select(i===recent?null:i)}>View round</button>}</p>)}</article>)}
-      <div className="scores my-6 grid grid-cols-2 gap-2">{match.players.map((p,i)=><div key={i}><strong>{p}{match.seat===i?" (you)":""}</strong><br/>{match.scores[i]} {room.sample?"sample points":"tests passed"} · {match.tries[i]} {match.tries[i]===1?"try":"tries"}</div>)}</div>
-      {active&&!compact&&<a className="action primary" href={"#problem/"+match.slug}>Open {match.slug.replaceAll("-"," ")} →</a>}
-      {compact&&<a href={room.size>2?"#tournaments":"#battles"}>{room.size>2?"View bracket & next round →":"View room →"}</a>}
-      <h3>Talk it through</h3>
-      <div className="messages max-h-52 overflow-auto" role="log">{match.messages.map((m,i)=><p key={i}><strong>{m.from}</strong> {m.help?" · Hint request · ":" · "}{m.text}</p>)}</div>
-      <form onSubmit={e=>{e.preventDefault();chat(false)}}><input aria-label="Message opponent" placeholder="Share an approach…" maxLength={320} value={text} onChange={e=>setText(e.target.value)}/>
-        <div className="tools"><button className="action" disabled={!text.trim()}>Send</button>
-        <button type="button" className="action" onClick={()=>chat(true)}>Ask for help</button></div></form>
-      {error&&<p role="alert">{error}</p>}
-    </>}
-  </div>
 }
 // Keep match and dashboard updates independent of the Monaco editor.
 const outlets = new Map();
