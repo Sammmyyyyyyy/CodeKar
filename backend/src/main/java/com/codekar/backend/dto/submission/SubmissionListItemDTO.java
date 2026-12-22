@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
+@lombok.Getter
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor

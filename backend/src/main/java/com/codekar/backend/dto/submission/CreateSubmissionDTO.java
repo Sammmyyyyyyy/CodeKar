@@ -21,5 +21,6 @@ public class CreateSubmissionDTO {
     private Language language;
 
     @NotBlank(message = "code is required")
+    @jakarta.validation.constraints.Size(max=50000)
     private String code;
 }

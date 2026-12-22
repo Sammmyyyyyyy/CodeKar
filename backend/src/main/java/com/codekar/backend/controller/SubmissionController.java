@@ -27,7 +27,7 @@ public class SubmissionController {
     }
 
     @PostMapping("problems/{slug}/submissions")
-    ResponseEntity<CreateSubmissionDTO> createSubmission(@PathVariable String slug , @RequestBody CreateSubmissionDTO createSubmissionDTO){
+    ResponseEntity<CreateSubmissionDTO> createSubmission(@PathVariable String slug , @jakarta.validation.Valid @RequestBody CreateSubmissionDTO createSubmissionDTO){
         return new ResponseEntity<>(submissionService.createSubmission(createSubmissionDTO , slug) , HttpStatus.CREATED);
     }
 

@@ -26,10 +26,18 @@ public class SubmissionService {
     private final UserRepository userRepository;
     private final SubmissionRepository submissionRepository;
     private final ProblemRepository problemRepository;
+    private UserEntity currentUser() {
+        var auth = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || !auth.isAuthenticated() || auth instanceof org.springframework.security.authentication.AnonymousAuthenticationToken)
+            throw new org.springframework.security.access.AccessDeniedException("Login required");
+        var user = userRepository.findByUsername(auth.getName());
+        if (user == null) throw new ResourceNotFoundException("Account unavailable");
+        return user;
+    }
+
     public List<SubmissionListItemDTO> getMySubmissions() {
 
-        //as JWT is not implemented so always fetching user with id 1 for mySubmissions
-        UserEntity user = userRepository.findById(1L).orElseThrow(() -> new ResourceNotFoundException("User with id 1 not found"));
+        UserEntity user = currentUser();
 
         List<SubmissionEntity> list = submissionRepository.findByUserEntity(user);
 
@@ -53,18 +61,16 @@ public class SubmissionService {
     public CreateSubmissionDTO createSubmission(CreateSubmissionDTO createSubmissionDTO , String slug) {
         ProblemEntity problem = problemRepository.findBySlug(slug)
                 .orElseThrow(() -> new ResourceNotFoundException("Problem with the slug " + slug + " does not exists"));
-        UserEntity user = userRepository.findById(1L)
-                .orElseThrow(() -> new ResourceNotFoundException("User with the id " + 1 + " does not exists"));
+        UserEntity user = currentUser();
 
-        //verdict and time and memory just demo data actual judge0 se aayega !
         SubmissionEntity submissionEntity = SubmissionEntity.builder()
                 .userEntity(user)
                 .problemEntity(problem)
                 .language(createSubmissionDTO.getLanguage())
                 .code(createSubmissionDTO.getCode())
                 .verdict(Verdict.PENDING)
-                .runtimeMs(1500)
-                .memoryKb(500)
+
+
                 .createdAt(LocalDateTime.now())
                 .build();
         submissionRepository.save(submissionEntity);
@@ -74,12 +80,11 @@ public class SubmissionService {
                 .build();
     }
 
+    @org.springframework.transaction.annotation.Transactional(readOnly=true)
     public SubmissionResponseDTO getById(Long id) {
 
-        //check if yeh submission current user ka hai ya nhi
 
-        UserEntity user = userRepository.findById(1L)
-                .orElseThrow(() -> new ResourceNotFoundException("User with id " + id + " does not exists"));
+        UserEntity user = currentUser();
 
         SubmissionEntity submissionEntity = submissionRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Submission with id " + id + " does not exists"));

@@ -37,28 +37,21 @@ public class jwtAuthenticationFilter extends OncePerRequestFilter {
         }
 
         final String jwt = authHeader.substring(7);
-        String username = jwtService.extractUsername(jwt);
-        String role = jwtService.extractUserRole(jwt);
-
-        if(username != null && SecurityContextHolder.getContext().getAuthentication() == null){
-        // commented this because it will call DB on every request for getting like roles of the user
-//                        UserDetails userDetails = userDetailsService.loadUserByUsername(username);
-
-            List<GrantedAuthority> authorities = List.
-                    of(
-                            new SimpleGrantedAuthority("ROLE_"+role)
-                    );
-
-            if(jwtService.isTokenValid(jwt)){
-                UsernamePasswordAuthenticationToken authToken =
-                        new UsernamePasswordAuthenticationToken(
-                                username,
-                                null,
-                                authorities
-                        );
-                authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
-                SecurityContextHolder.getContext().setAuthentication(authToken);
+        try {
+            var claims = jwtService.getAllClaims(jwt);
+            if (claims.getSubject() == null || claims.getExpiration() == null) {
+                response.setStatus(401);
+                return;
             }
+            var principal = userDetailsService.loadUserByUsername(claims.getSubject());
+            var authentication = new UsernamePasswordAuthenticationToken(
+                    principal.getUsername(), null, principal.getAuthorities());
+            authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+            SecurityContextHolder.getContext().setAuthentication(authentication);
+        } catch (io.jsonwebtoken.JwtException | IllegalArgumentException |
+                 org.springframework.security.core.userdetails.UsernameNotFoundException invalid) {
+            response.setStatus(401);
+            return;
         }
         filterChain.doFilter(request, response);
     }
