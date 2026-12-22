@@ -20,6 +20,8 @@ export type Match = {
   seat: number;
   scores: number[];
   tries: number[];
+  tickets?: number[];
+  pendingHint?: boolean[];
   winner?: string;
   end: number;
   finished: boolean;

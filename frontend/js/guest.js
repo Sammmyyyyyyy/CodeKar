@@ -185,7 +185,7 @@ function round(room,players,slug){
     room.rounds.push(Array.from({length:players.length/2},(_,i)=>{
         const pair=players.slice(i*2,i*2+2);
         return {players:pair,seat:i?-1:0,slug,end:Date.now()+room.duration,
-            scores:i?[4,2]:[0,2],tries:i?[2,1]:[0,1],winner:i?pair[0]:null,
+            scores:i?[4,2]:[0,2],tries:i?[2,1]:[0,1],tickets:[3,3],pendingHint:[false,false],winner:i?pair[0]:null,
             finished:!!i,messages:i?[]:[{from:pair[1],text:"Need a hint? Just ask."}]};
     }));
 }
@@ -235,6 +235,11 @@ export function arena(q){
     if(!room)throw Error("Guest room expired.");
     if(q.action==="chat"){
         const match=room.rounds[q.round][0];
+        match.tickets??=[3,3];
+        if(q.help){
+            if(match.tickets[0]<=0)throw Error("No hint tickets left.");
+            match.tickets[0]=Math.max(0,match.tickets[0]-1);
+        }
         match.messages.push({from:"Guest",text:q.text,help:q.help},{from:match.players[1],
             text:q.help?hints[problems.findIndex(p=>p.slug===match.slug)]:"Try walking through the example with that approach."});
     }
