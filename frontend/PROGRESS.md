@@ -24,3 +24,4 @@ After aac7fed - 3B Add landing walkthrough and real guest screenshots in both th
 After d4de995 - 4A Type the room lobby and retain recent matches per session. Lobby moved out of views.jsx. Recent rooms store summaries only. Checks passed. Next: 4B match room.
 After 8895443 - 4B Add player cards and post-match discussion to the match chat. Room moved into typed component. Post-match uses the same per-round chat so hint context remains. Checks passed. Next: 4C history.
 After a9d0726 - 4C Share filtered submission history and source view with editor. Removed imperative history loader and unused DOM helpers. Spring history needs individual detail requests to identify problems. Checks passed. Next: 5 analytics.
+After 290307c - 5 Type the existing progress dashboard and activity metrics. Extracted Dashboard. Topic grouping no longer depends on Object.groupBy. Checks passed. Next: 6 tournaments.
