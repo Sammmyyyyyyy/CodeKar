@@ -56,9 +56,9 @@ var fm;
 function Ny() {
   if (fm) return ul;
   fm = 1;
-  var r = /* @__PURE__ */ Symbol.for("react.transitional.element"), z = /* @__PURE__ */ Symbol.for("react.portal"), E = /* @__PURE__ */ Symbol.for("react.fragment"), s = /* @__PURE__ */ Symbol.for("react.strict_mode"), C = /* @__PURE__ */ Symbol.for("react.profiler"), q = /* @__PURE__ */ Symbol.for("react.consumer"), V = /* @__PURE__ */ Symbol.for("react.context"), w = /* @__PURE__ */ Symbol.for("react.forward_ref"), G = /* @__PURE__ */ Symbol.for("react.suspense"), X = /* @__PURE__ */ Symbol.for("react.memo"), O = /* @__PURE__ */ Symbol.for("react.lazy"), d = /* @__PURE__ */ Symbol.for("react.activity"), x = /* @__PURE__ */ Symbol.for("react.view_transition"), Q = Symbol.iterator;
+  var r = /* @__PURE__ */ Symbol.for("react.transitional.element"), z = /* @__PURE__ */ Symbol.for("react.portal"), E = /* @__PURE__ */ Symbol.for("react.fragment"), s = /* @__PURE__ */ Symbol.for("react.strict_mode"), C = /* @__PURE__ */ Symbol.for("react.profiler"), q = /* @__PURE__ */ Symbol.for("react.consumer"), V = /* @__PURE__ */ Symbol.for("react.context"), w = /* @__PURE__ */ Symbol.for("react.forward_ref"), G = /* @__PURE__ */ Symbol.for("react.suspense"), Y = /* @__PURE__ */ Symbol.for("react.memo"), O = /* @__PURE__ */ Symbol.for("react.lazy"), d = /* @__PURE__ */ Symbol.for("react.activity"), x = /* @__PURE__ */ Symbol.for("react.view_transition"), X = Symbol.iterator;
   function P(m) {
-    return m === null || typeof m != "object" ? null : (m = Q && m[Q] || m["@@iterator"], typeof m == "function" ? m : null);
+    return m === null || typeof m != "object" ? null : (m = X && m[X] || m["@@iterator"], typeof m == "function" ? m : null);
   }
   var nl = {
     isMounted: function() {
@@ -86,11 +86,11 @@ function Ny() {
   function dl() {
   }
   dl.prototype = K.prototype;
-  function Y(m, _, k) {
+  function Q(m, _, k) {
     this.props = m, this.context = _, this.refs = T, this.updater = k || nl;
   }
-  var Z = Y.prototype = new dl();
-  Z.constructor = Y, ll(Z, K.prototype), Z.isPureReactComponent = !0;
+  var Z = Q.prototype = new dl();
+  Z.constructor = Q, ll(Z, K.prototype), Z.isPureReactComponent = !0;
   var U = Array.isArray;
   function A() {
   }
@@ -303,7 +303,7 @@ function Ny() {
       return m;
     }
   };
-  return ul.Activity = d, ul.Children = _t, ul.Component = K, ul.Fragment = E, ul.Profiler = C, ul.PureComponent = Y, ul.StrictMode = s, ul.Suspense = G, ul.ViewTransition = x, ul.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE = B, ul.__COMPILER_RUNTIME = {
+  return ul.Activity = d, ul.Children = _t, ul.Component = K, ul.Fragment = E, ul.Profiler = C, ul.PureComponent = Q, ul.StrictMode = s, ul.Suspense = G, ul.ViewTransition = x, ul.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE = B, ul.__COMPILER_RUNTIME = {
     __proto__: null,
     c: function(m) {
       return B.H.useMemoCache(m);
@@ -371,7 +371,7 @@ function Ny() {
     };
   }, ul.memo = function(m, _) {
     return {
-      $$typeof: X,
+      $$typeof: Y,
       type: m,
       compare: _ === void 0 ? null : _
     };
@@ -474,22 +474,22 @@ function zy() {
         return V.now() - w;
       };
     }
-    var G = [], X = [], O = 1, d = null, x = 3, Q = !1, P = !1, nl = !1, ll = !1, T = typeof setTimeout == "function" ? setTimeout : null, K = typeof clearTimeout == "function" ? clearTimeout : null, dl = typeof setImmediate < "u" ? setImmediate : null;
-    function Y(D) {
-      for (var M = E(X); M !== null; ) {
-        if (M.callback === null) s(X);
+    var G = [], Y = [], O = 1, d = null, x = 3, X = !1, P = !1, nl = !1, ll = !1, T = typeof setTimeout == "function" ? setTimeout : null, K = typeof clearTimeout == "function" ? clearTimeout : null, dl = typeof setImmediate < "u" ? setImmediate : null;
+    function Q(D) {
+      for (var M = E(Y); M !== null; ) {
+        if (M.callback === null) s(Y);
         else if (M.startTime <= D)
-          s(X), M.sortIndex = M.expirationTime, z(G, M);
+          s(Y), M.sortIndex = M.expirationTime, z(G, M);
         else break;
-        M = E(X);
+        M = E(Y);
       }
     }
     function Z(D) {
-      if (nl = !1, Y(D), !P)
+      if (nl = !1, Q(D), !P)
         if (E(G) !== null)
           P = !0, U || (U = !0, il());
         else {
-          var M = E(X);
+          var M = E(Y);
           M !== null && Sl(Z, M.startTime - D);
         }
     }
@@ -504,11 +504,11 @@ function zy() {
         var M = !0;
         try {
           l: {
-            P = !1, nl && (nl = !1, K(A), A = -1), Q = !0;
+            P = !1, nl && (nl = !1, K(A), A = -1), X = !0;
             var H = x;
             try {
               t: {
-                for (Y(D), d = E(G); d !== null && !(d.expirationTime > D && gl()); ) {
+                for (Q(D), d = E(G); d !== null && !(d.expirationTime > D && gl()); ) {
                   var el = d.callback;
                   if (typeof el == "function") {
                     d.callback = null, x = d.priorityLevel;
@@ -516,16 +516,16 @@ function zy() {
                       d.expirationTime <= D
                     );
                     if (D = r.unstable_now(), typeof sl == "function") {
-                      d.callback = sl, Y(D), M = !0;
+                      d.callback = sl, Q(D), M = !0;
                       break t;
                     }
-                    d === E(G) && s(G), Y(D);
+                    d === E(G) && s(G), Q(D);
                   } else s(G);
                   d = E(G);
                 }
                 if (d !== null) M = !0;
                 else {
-                  var yt = E(X);
+                  var yt = E(Y);
                   yt !== null && Sl(
                     Z,
                     yt.startTime - D
@@ -534,7 +534,7 @@ function zy() {
               }
               break l;
             } finally {
-              d = null, x = H, Q = !1;
+              d = null, x = H, X = !1;
             }
             M = void 0;
           }
@@ -632,7 +632,7 @@ function zy() {
         startTime: H,
         expirationTime: sl,
         sortIndex: -1
-      }, H > el ? (D.sortIndex = H, z(X, D), E(G) === null && D === E(X) && (nl ? (K(A), A = -1) : nl = !0, Sl(Z, H - el))) : (D.sortIndex = sl, z(G, D), P || Q || (P = !0, U || (U = !0, il()))), D;
+      }, H > el ? (D.sortIndex = H, z(Y, D), E(G) === null && D === E(Y) && (nl ? (K(A), A = -1) : nl = !0, Sl(Z, H - el))) : (D.sortIndex = sl, z(G, D), P || X || (P = !0, U || (U = !0, il()))), D;
     }, r.unstable_shouldYield = gl, r.unstable_wrapCallback = function(D) {
       var M = x;
       return function() {
@@ -686,17 +686,17 @@ function Ay() {
     findDOMNode: null
   }, C = /* @__PURE__ */ Symbol.for("react.portal"), q = /* @__PURE__ */ Symbol.for("react.recoverable"), V = /* @__PURE__ */ Symbol.for("react.optimistic_key");
   function w(O, d, x) {
-    var Q = 3 < arguments.length && arguments[3] !== void 0 ? arguments[3] : null;
+    var X = 3 < arguments.length && arguments[3] !== void 0 ? arguments[3] : null;
     return {
       $$typeof: C,
-      key: Q == null ? null : Q === V ? V : "" + Q,
+      key: X == null ? null : X === V ? V : "" + X,
       children: O,
       containerInfo: d,
       implementation: x
     };
   }
   var G = r.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
-  function X(O, d) {
+  function Y(O, d) {
     if (O === "font") return "";
     if (typeof d == "string")
       return d === "use-credentials" ? d : "";
@@ -721,17 +721,17 @@ function Ay() {
     typeof O == "string" && s.d.D(O);
   }, ut.preinit = function(O, d) {
     if (typeof O == "string" && d && typeof d.as == "string") {
-      var x = d.as, Q = X(x, d.crossOrigin), P = typeof d.integrity == "string" ? d.integrity : void 0, nl = typeof d.fetchPriority == "string" ? d.fetchPriority : void 0;
+      var x = d.as, X = Y(x, d.crossOrigin), P = typeof d.integrity == "string" ? d.integrity : void 0, nl = typeof d.fetchPriority == "string" ? d.fetchPriority : void 0;
       x === "style" ? s.d.S(
         O,
         typeof d.precedence == "string" ? d.precedence : void 0,
         {
-          crossOrigin: Q,
+          crossOrigin: X,
           integrity: P,
           fetchPriority: nl
         }
       ) : x === "script" && s.d.X(O, {
-        crossOrigin: Q,
+        crossOrigin: X,
         integrity: P,
         fetchPriority: nl,
         nonce: typeof d.nonce == "string" ? d.nonce : void 0
@@ -741,7 +741,7 @@ function Ay() {
     if (typeof O == "string")
       if (typeof d == "object" && d !== null) {
         if (d.as == null || d.as === "script") {
-          var x = X(
+          var x = Y(
             d.as,
             d.crossOrigin
           );
@@ -755,9 +755,9 @@ function Ay() {
       } else d == null && s.d.M(O);
   }, ut.preload = function(O, d) {
     if (typeof O == "string" && typeof d == "object" && d !== null && typeof d.as == "string") {
-      var x = d.as, Q = X(x, d.crossOrigin);
+      var x = d.as, X = Y(x, d.crossOrigin);
       s.d.L(O, x, {
-        crossOrigin: Q,
+        crossOrigin: X,
         integrity: typeof d.integrity == "string" ? d.integrity : void 0,
         nonce: typeof d.nonce == "string" ? d.nonce : void 0,
         type: typeof d.type == "string" ? d.type : void 0,
@@ -771,7 +771,7 @@ function Ay() {
   }, ut.preloadModule = function(O, d) {
     if (typeof O == "string")
       if (d) {
-        var x = X(d.as, d.crossOrigin);
+        var x = Y(d.as, d.crossOrigin);
         s.d.m(O, {
           as: typeof d.as == "string" && d.as !== "script" ? d.as : void 0,
           crossOrigin: x,
@@ -845,7 +845,7 @@ function _y() {
     if (q(l) !== l)
       throw Error(s(188));
   }
-  function X(l) {
+  function Y(l) {
     var t = l.alternate;
     if (!t) {
       if (t = q(l), t === null) throw Error(s(188));
@@ -934,7 +934,7 @@ function _y() {
     }
     return null;
   }
-  function Q(l) {
+  function X(l) {
     var t = !1;
     for (l = l.return; l !== null && (l.tag === 4 && (t = !0), !(l.tag === 3 || l.tag === 5 || l.tag === 27)); )
       l = l.return;
@@ -982,7 +982,7 @@ function _y() {
   function dl(l, t, e) {
     return l === e ? !0 : l === t ? (T = l, !0) : !1;
   }
-  function Y(l, t, e) {
+  function Q(l, t, e) {
     return l === e ? (K = l, !1) : l === t ? (K !== null && (T = l), !0) : !1;
   }
   function Z(l) {
@@ -10623,7 +10623,7 @@ Error generating stack: ` + a.message + `
     );
     var a = ll(t);
     if (e.length === 0) {
-      if (e = a, Q(this._fragmentFiber)) {
+      if (e = a, X(this._fragmentFiber)) {
         l: {
           for (t = this._fragmentFiber.return; t !== null; ) {
             if (t.tag === 4) {
@@ -10645,7 +10645,7 @@ Error generating stack: ` + a.message + `
       ), u = l === 0 || l & Node.DOCUMENT_POSITION_FOLLOWING ? Node.DOCUMENT_POSITION_FOLLOWING : Node.DOCUMENT_POSITION_PRECEDING)), u |= Node.DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC;
     }
     t = ll(e[0]), u = ll(e[e.length - 1]);
-    var n = Q(this._fragmentFiber) ? t.parentElement : a;
+    var n = X(this._fragmentFiber) ? t.parentElement : a;
     if (n == null)
       return Node.DOCUMENT_POSITION_DISCONNECTED;
     a = n.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_CONTAINED_BY, n = n.compareDocumentPosition(u) & Node.DOCUMENT_POSITION_CONTAINED_BY;
@@ -10706,7 +10706,7 @@ Error generating stack: ` + a.message + `
     ), t === null ? t = !1 : (d(
       t,
       !0,
-      Y,
+      Q,
       n,
       a
     ), n = T, K = T = null, t = n !== null)), t) : !1;
@@ -11963,7 +11963,7 @@ Error generating stack: ` + a.message + `
     var t = l._reactInternals;
     if (t === void 0)
       throw typeof l.render == "function" ? Error(s(188)) : (l = Object.keys(l).join(","), Error(s(268, l)));
-    return l = X(t), l = l !== null ? O(l) : null, l = l === null ? null : l.stateNode, l;
+    return l = Y(t), l = l !== null ? O(l) : null, l = l === null ? null : l.stateNode, l;
   };
   var by = {
     bundleType: 0,
@@ -12176,16 +12176,16 @@ function Ry({ paused: r }) {
 function Uy(r, z, E) {
   const s = r.getContext("2d"), C = matchMedia("(prefers-reduced-motion: reduce)");
   let q = !1, V, w, G = 0;
-  const X = Array.from({ length: 420 }, () => [Math.random() * 1900, Math.random() * 980, Math.random()]);
-  function O(Y, Z, U, A, B) {
-    s.fillStyle = B, s.fillRect(Math.round(Y), Math.round(Z), Math.round(U), Math.round(A));
+  const Y = Array.from({ length: 420 }, () => [Math.random() * 1900, Math.random() * 980, Math.random()]);
+  function O(Q, Z, U, A, B) {
+    s.fillStyle = B, s.fillRect(Math.round(Q), Math.round(Z), Math.round(U), Math.round(A));
   }
-  function d(Y, Z, U, A) {
-    const B = s.createRadialGradient(Y, Z, 0, Y, Z, U);
-    B.addColorStop(0, A), B.addColorStop(1, "transparent"), s.fillStyle = B, s.fillRect(Y - U, Z - U, U * 2, U * 2);
+  function d(Q, Z, U, A) {
+    const B = s.createRadialGradient(Q, Z, 0, Q, Z, U);
+    B.addColorStop(0, A), B.addColorStop(1, "transparent"), s.fillStyle = B, s.fillRect(Q - U, Z - U, U * 2, U * 2);
   }
-  function x(Y, Z, U, A, B) {
-    const ol = Math.floor(Y * 12) % 6, gl = Math.max(0, 1 - Math.abs(B - Math.round(B)) * 6), pl = gl * (2 - gl) * 6, il = [[-6, 0, 4, -3], [-4, -2, 2, 0], [-2, -4, 0, 0], [4, -3, -6, 0], [2, 0, -4, -2], [0, 0, -2, -4]][ol], El = "#080e21", Al = "#8296b9", Sl = "#253755";
+  function x(Q, Z, U, A, B) {
+    const ol = Math.floor(Q * 12) % 6, gl = Math.max(0, 1 - Math.abs(B - Math.round(B)) * 6), pl = gl * (2 - gl) * 6, il = [[-6, 0, 4, -3], [-4, -2, 2, 0], [-2, -4, 0, 0], [4, -3, -6, 0], [2, 0, -4, -2], [0, 0, -2, -4]][ol], El = "#080e21", Al = "#8296b9", Sl = "#253755";
     s.save(), s.translate(Z, U), s.scale(A / 34, A / 34), O(-6, -1, 12, 1, "#0008"), s.translate(0, -pl - (ol % 3 === 0 ? 1 : 0));
     function D(M, H, el, sl, yt) {
       const gt = Math.max(Math.abs(el - M), Math.abs(sl - H));
@@ -12197,13 +12197,13 @@ function Uy(r, z, E) {
     }
     D(-2, -9, 1, -13, El), D(1, -12, -6, -10, Sl), O(-3, -9, 6, 2, "#c23322"), O(0, -18, 7, 6, El), O(1, -19, 5, 1, Al), O(1, -16, 6, 2, "#f4a55c"), O(4, -16, 2, 1, "white"), O(-1, -13, 6, 2, "#ff492a");
     for (let M = 0; M < 13; M++) {
-      const H = -13 - M * 0.21 + Math.sin(Y * 10 - M * 0.6) * M * 0.11;
+      const H = -13 - M * 0.21 + Math.sin(Q * 10 - M * 0.6) * M * 0.11;
       O(-M, H, 1, 2, M < 7 ? "#ff5531" : "#dc2814");
     }
     D(2, -11, 5, -9, Sl), O(6, -11, 2, 3, El), s.restore();
   }
-  function Q(Y, Z) {
-    const U = (Y + 8) % 24, A = 3.04 - U * 0.19;
+  function X(Q, Z) {
+    const U = (Q + 8) % 24, A = 3.04 - U * 0.19;
     if (A < -1.65) return;
     const B = (il) => 590 + 940 / Math.max(0.77, il), ol = (il) => 710 + (il - 590) * 0.051, gl = (il) => (il - 590) * 0.205;
     function pl(il, El, Al, Sl, D) {
@@ -12228,60 +12228,60 @@ function Uy(r, z, E) {
     }
     if (z) {
       const il = 4.25 - U * 0.31, El = B(A + il * 0.31);
-      il > 0 && El < 1470 && x(Y, El, ol(El) - gl(El), gl(El), il);
+      il > 0 && El < 1470 && x(Q, El, ol(El) - gl(El), gl(El), il);
     }
     s.restore();
   }
-  function P(Y, Z) {
+  function P(Q, Z) {
     if (Z) {
       for (let B = 0; B < 24; B++) {
-        const ol = 26 + B % 5 * 7, gl = Y * 1.6 + B * 3, pl = (B * 173 + Y * ol) % 980, il = (B * 719 + Y * ol * 1.5) % 1760 + Math.sin(gl) * 13 - 44, El = 2 + Math.abs(Math.cos(gl)) * 6;
+        const ol = 26 + B % 5 * 7, gl = Q * 1.6 + B * 3, pl = (B * 173 + Q * ol) % 980, il = (B * 719 + Q * ol * 1.5) % 1760 + Math.sin(gl) * 13 - 44, El = 2 + Math.abs(Math.cos(gl)) * 6;
         O(il, pl, El, 4, "#ea7586bb"), O(il + 2, pl - 2, El * 0.6, 3, "#ffced3");
       }
       return;
     }
-    const U = 520 + (Y + 6) % 27 * 34, A = 205 - (U - 520) * 0.157;
+    const U = 520 + (Q + 6) % 27 * 34, A = 205 - (U - 520) * 0.157;
     if (!(U >= 1220)) {
       s.save(), s.globalAlpha = Math.max(0, Math.min(1, (U - 520) / 130, (1220 - U) / 80));
       for (let B = 0; B < 12; B++) O(U - 9 - B * 5, A + 2 + B * 0.8, 5, 1, "#d2e5ff" + (85 - B * 6).toString(16).padStart(2, "0"));
-      O(U - 10, A, 21, 3, "#111e32"), O(U - 9, A - 4, 3, 5, "#111e32"), O(U - 3, A - 3, 5, 9, "#111e32"), O(U + 9, A, 3, 2, "#ffeed5"), Y % 1.8 < 0.24 && (O(U - 10, A - 5, 3, 3, "#ff5037"), d(U - 9, A - 4, 12, "#ff5037bb")), s.restore();
+      O(U - 10, A, 21, 3, "#111e32"), O(U - 9, A - 4, 3, 5, "#111e32"), O(U - 3, A - 3, 5, 9, "#111e32"), O(U + 9, A, 3, 2, "#ffeed5"), Q % 1.8 < 0.24 && (O(U - 10, A - 5, 3, 3, "#ff5037"), d(U - 9, A - 4, 12, "#ff5037bb")), s.restore();
     }
   }
-  function nl(Y) {
+  function nl(Q) {
     const Z = document.documentElement.dataset.theme === "light";
-    s.clearRect(0, 0, 1672, 941), z && P(Y, Z), Q(Y, Z);
+    s.clearRect(0, 0, 1672, 941), z && P(Q, Z), X(Q, Z);
     for (let U = 0; U < 17; U++) {
-      const A = 739 + Math.sin(U * 0.27 - Y * 3) * U * 0.42;
+      const A = 739 + Math.sin(U * 0.27 - Q * 3) * U * 0.42;
       O(208 - U * 2, A, 2, 12 - U * 0.6, Z ? "#cc2716" : "#b92114"), O(208 - U * 2, A, 2, 2, "#ff4627");
     }
     if (Z)
       for (let U = 0; U < 5; U++) {
-        const A = (Y * 38 + 710 + U * 25) % 1800, B = 145 + Math.abs(U - 2) * 12, ol = Math.sin(Y * 6 + U) * 6;
+        const A = (Q * 38 + 710 + U * 25) % 1800, B = 145 + Math.abs(U - 2) * 12, ol = Math.sin(Q * 6 + U) * 6;
         s.strokeStyle = "#2f4567", s.lineWidth = 2, s.beginPath(), s.moveTo(A - 8, B + ol), s.lineTo(A, B), s.lineTo(A + 8, B + ol), s.stroke(), s.lineWidth = 1;
       }
     else {
-      s.globalAlpha = 0.68 + 0.23 * Math.sin(Y * 2.4) + 0.08 * Math.sin(Y * 13), d(1474, 350, 124, "#ff301642");
+      s.globalAlpha = 0.68 + 0.23 * Math.sin(Q * 2.4) + 0.08 * Math.sin(Q * 13), d(1474, 350, 124, "#ff301642");
       for (let U = 0; U < 10; U++) {
         const A = 745 + U * 76, B = 741 + (A - 745) * 0.082;
-        s.globalAlpha = 0.25 + 0.2 * Math.sin(Y * 3 + U * 1.7), O(A, B, 7, 5, "#ffc496"), O(A - 2, B + 8, 11, 2, "#ff835c");
+        s.globalAlpha = 0.25 + 0.2 * Math.sin(Q * 3 + U * 1.7), O(A, B, 7, 5, "#ffc496"), O(A - 2, B + 8, 11, 2, "#ff835c");
       }
-      s.globalAlpha = 0.45 + 0.3 * Math.cos(Y * 2.3), d(307, 627, 32, "#ff472f"), d(1233, 29, 18, "#ff4828"), s.globalAlpha = 1;
-      for (const [U, A, B] of X) {
-        const ol = (A + Y * (320 + 400 * B)) % 980, gl = U - ol * 0.21;
+      s.globalAlpha = 0.45 + 0.3 * Math.cos(Q * 2.3), d(307, 627, 32, "#ff472f"), d(1233, 29, 18, "#ff4828"), s.globalAlpha = 1;
+      for (const [U, A, B] of Y) {
+        const ol = (A + Q * (320 + 400 * B)) % 980, gl = U - ol * 0.21;
         s.strokeStyle = B > 0.7 ? "#9acfff36" : "#a2c7ef20", s.beginPath(), s.moveTo(gl, ol), s.lineTo(gl - B * 6, ol + B * 29), s.stroke(), ol > 832 && ol < 853 && gl > 180 && gl < 490 && O(gl, ol, 7, 2, "#ffc7a799");
       }
     }
   }
-  function ll(Y) {
-    Y - w >= 30 && (G += Math.min(Y - w, 90) / 1e3 * (z ? 1 : 0.5), w = Y, nl(G)), V = requestAnimationFrame(ll);
+  function ll(Q) {
+    Q - w >= 30 && (G += Math.min(Q - w, 90) / 1e3 * (z ? 1 : 0.5), w = Q, nl(G)), V = requestAnimationFrame(ll);
   }
   function T() {
     cancelAnimationFrame(V);
-    const Y = E || C.matches || !q || document.hidden;
-    nl(G), w = performance.now(), Y || (V = requestAnimationFrame(ll));
+    const Q = E || C.matches || !q || document.hidden;
+    nl(G), w = performance.now(), Q || (V = requestAnimationFrame(ll));
   }
-  const K = new IntersectionObserver(([Y]) => {
-    q = Y.isIntersecting, T();
+  const K = new IntersectionObserver(([Q]) => {
+    q = Q.isIntersecting, T();
   });
   K.observe(r);
   const dl = new MutationObserver(T);
@@ -12379,16 +12379,16 @@ function By() {
       return;
     }
     C.current = !0;
-    const G = qy(V.getBoundingClientRect()), X = document.startViewTransition(() => Em.flushSync(w));
+    const G = qy(V.getBoundingClientRect()), Y = document.startViewTransition(() => Em.flushSync(w));
     try {
-      await X.ready, document.documentElement.animate(G, {
+      await Y.ready, document.documentElement.animate(G, {
         duration: 580,
         pseudoElement: "::view-transition-new(root)"
       });
     } catch {
     } finally {
       try {
-        await X.finished;
+        await Y.finished;
       } finally {
         C.current = !1;
       }
@@ -12399,20 +12399,20 @@ function By() {
 function qy(r) {
   const z = innerWidth, E = innerHeight, s = Math.max(18, Math.ceil(Math.max(z, E) / 52)), C = r.left + r.width / 2, q = r.top + r.height / 2, V = Math.hypot(Math.max(C, z - C), Math.max(q, E - q)), w = 26, G = Array.from(
     { length: Math.ceil(E / s) },
-    (X, O) => Array.from({ length: Math.ceil(z / s) }, (d, x) => {
-      const Q = Math.hypot(
+    (Y, O) => Array.from({ length: Math.ceil(z / s) }, (d, x) => {
+      const X = Math.hypot(
         (x + 0.5) * s - C,
         (O + 0.5) * s - q
       );
-      return Math.min(1, 0.74 * Q / V + 0.26 * Math.random());
+      return Math.min(1, 0.74 * X / V + 0.26 * Math.random());
     })
   );
-  return Array.from({ length: w + 1 }, (X, O) => {
+  return Array.from({ length: w + 1 }, (Y, O) => {
     let d = "M0 0Z";
-    return G.forEach((x, Q) => {
+    return G.forEach((x, X) => {
       let P = -1;
       for (let nl = 0; nl <= x.length; nl++)
-        nl < x.length && x[nl] <= O / w ? P < 0 && (P = nl) : P >= 0 && (d += "M" + P * s + " " + Q * s + "H" + nl * s + "v" + s + "H" + P * s + "Z", P = -1);
+        nl < x.length && x[nl] <= O / w ? P < 0 && (P = nl) : P >= 0 && (d += "M" + P * s + " " + X * s + "H" + nl * s + "v" + s + "H" + P * s + "Z", P = -1);
     }), { clipPath: 'path("' + d + '")', easing: "steps(1, end)" };
   });
 }
@@ -12429,14 +12429,14 @@ function Gy({
 }) {
   const [E, s] = $.useState(
     null
-  ), [C, q, V, w] = By(), G = $.useRef(null), X = $.useRef(null), O = $.useRef(null), { username: d, guest: x, onLogout: Q } = z, P = E === "profile" || E === "settings", nl = r === "studio" ? "problems" : r, ll = () => s(null);
+  ), [C, q, V, w] = By(), G = $.useRef(null), Y = $.useRef(null), O = $.useRef(null), { username: d, guest: x, onLogout: X } = z, P = E === "profile" || E === "settings", nl = r === "studio" ? "problems" : r, ll = () => s(null);
   return $.useEffect(ll, [r, d]), $.useEffect(() => {
     if (!E) return;
-    function T(Y) {
-      G.current?.contains(Y.target) || ll();
+    function T(Q) {
+      G.current?.contains(Q.target) || ll();
     }
-    function K(Y) {
-      Y.key === "Escape" && (ll(), (E === "mobile" ? X : O).current?.focus());
+    function K(Q) {
+      Q.key === "Escape" && (ll(), (E === "mobile" ? Y : O).current?.focus());
     }
     const dl = matchMedia("(max-width: 1020px)");
     return dl.addEventListener("change", ll), document.addEventListener("pointerdown", T), document.addEventListener("focusin", T), document.addEventListener("keydown", K), () => {
@@ -12458,7 +12458,7 @@ function Gy({
         /* @__PURE__ */ c.jsx(
           "button",
           {
-            ref: X,
+            ref: Y,
             className: "nav-icon mobile-toggle",
             "aria-label": "Navigation menu",
             "aria-controls": "destinations",
@@ -12584,7 +12584,7 @@ function Gy({
               {
                 id: "logout",
                 onClick: () => {
-                  ll(), Q();
+                  ll(), X();
                 },
                 children: x ? "Exit guest mode" : "Log out"
               }
@@ -12594,6 +12594,93 @@ function Gy({
       ]
     }
   ) });
+}
+const Qy = (r) => r.verdict === "ACCEPTED";
+function Xy({ stats: r, catalog: z }) {
+  const E = r.custom || {}, [s, C] = $.useState(r.sample && E.name || r.name), [q, V] = $.useState(r.sample && E.icon || "byte"), w = new Set(r.attempts.filter(Qy).map((Y) => Y.slug)), G = [
+    ["terminal", "First commit", "Submit a solution", r.attempts.length],
+    ["mountain", "Summit", "Solve three problems", w.size >= 3],
+    ["byte", "Duelist", "Win a match", r.wins],
+    ["disk", "Cup holder", "Win a tournament", r.cups],
+    [
+      "mountain",
+      "Full clear",
+      "Solve every problem",
+      z.length && w.size === z.length
+    ]
+  ];
+  return /* @__PURE__ */ c.jsxs(c.Fragment, { children: [
+    /* @__PURE__ */ c.jsx("div", { className: "kicker", children: r.sample ? "Guest · sample activity" : "Account" }),
+    /* @__PURE__ */ c.jsxs("div", { className: "profileBanner panel", children: [
+      /* @__PURE__ */ c.jsx("img", { src: "assets/" + q + ".svg", alt: "", width: "74" }),
+      /* @__PURE__ */ c.jsxs("div", { children: [
+        /* @__PURE__ */ c.jsx("h1", { children: s.trim() || "Guest" }),
+        /* @__PURE__ */ c.jsxs("span", { children: [
+          w.size,
+          " solved · ",
+          r.wins,
+          " wins · ",
+          r.cups,
+          " ",
+          r.cups === 1 ? "cup" : "cups"
+        ] })
+      ] })
+    ] }),
+    r.sample && /* @__PURE__ */ c.jsxs("div", { className: "tools my-4", children: [
+      /* @__PURE__ */ c.jsxs("label", { children: [
+        "Display name",
+        " ",
+        /* @__PURE__ */ c.jsx(
+          "input",
+          {
+            maxLength: 22,
+            value: s,
+            onChange: (Y) => {
+              C(Y.target.value), E.name = Y.target.value;
+            }
+          }
+        )
+      ] }),
+      ["byte", "mountain", "terminal", "disk"].map((Y) => /* @__PURE__ */ c.jsx(
+        "button",
+        {
+          className: "action",
+          "aria-label": "Choose " + Y,
+          "aria-pressed": Y === q,
+          onClick: () => {
+            V(Y), E.icon = Y;
+          },
+          children: /* @__PURE__ */ c.jsx("img", { alt: "", width: "26", src: "assets/" + Y + ".svg" })
+        },
+        Y
+      ))
+    ] }),
+    /* @__PURE__ */ c.jsxs("details", { className: "panel my-4", children: [
+      /* @__PURE__ */ c.jsx("summary", { children: "Public card preview" }),
+      /* @__PURE__ */ c.jsxs("div", { className: "flex gap-3 items-center", children: [
+        /* @__PURE__ */ c.jsx("img", { src: "assets/" + q + ".svg", alt: "", width: 48 }),
+        /* @__PURE__ */ c.jsx("strong", { children: s.trim() || "Guest" })
+      ] }),
+      /* @__PURE__ */ c.jsxs("p", { children: [
+        r.sample ? "Sample badges · " : "",
+        G.filter((Y) => Y[3]).map((Y) => Y[1]).join(" · ") || "No badges yet"
+      ] }),
+      /* @__PURE__ */ c.jsx("small", { children: "Preview only. This card is not published." })
+    ] }),
+    /* @__PURE__ */ c.jsxs("h2", { children: [
+      "Badge collection · ",
+      G.filter((Y) => Y[3]).length,
+      "/",
+      G.length
+    ] }),
+    /* @__PURE__ */ c.jsx("div", { className: "awards", children: G.map(([Y, O, d, x]) => /* @__PURE__ */ c.jsxs("article", { className: "panel", children: [
+      /* @__PURE__ */ c.jsx("img", { src: "assets/" + Y + ".svg", width: "42", alt: "" }),
+      /* @__PURE__ */ c.jsx("h3", { children: O }),
+      /* @__PURE__ */ c.jsx("p", { children: d }),
+      /* @__PURE__ */ c.jsx("strong", { children: x ? "Unlocked" : "Locked" })
+    ] }, O)) }),
+    /* @__PURE__ */ c.jsx("a", { href: "#dashboard", children: "View progress →" })
+  ] });
 }
 const fn = {
   "two-sum": {
@@ -12626,31 +12713,31 @@ const fn = {
     args: "tree",
     example: "solve([1,[2],[3,[4]]]) → 3"
   }
-}, Ms = (r) => Math.floor(r / 60) + "m " + Math.floor(r % 60) + "s", su = (r) => new Date(r).toLocaleDateString("sv-SE"), Qy = (r, z) => z ? Math.round(100 * r / z) + "%" : "—", Cs = (r) => r.verdict === "ACCEPTED";
-function Xy({ stats: r, catalog: z }) {
+}, Ms = (r) => Math.floor(r / 60) + "m " + Math.floor(r % 60) + "s", su = (r) => new Date(r).toLocaleDateString("sv-SE"), Ly = (r, z) => z ? Math.round(100 * r / z) + "%" : "—", Cs = (r) => r.verdict === "ACCEPTED";
+function Vy({ stats: r, catalog: z }) {
   const E = r.attempts.filter((T) => T.verdict !== "SAVED"), s = new Set(E.filter(Cs).map((T) => T.slug)), C = new Set(E.map((T) => T.slug)), q = (T) => T.reduce((K, dl) => K + dl.seconds, 0), V = /* @__PURE__ */ new Date(), w = /* @__PURE__ */ new Map();
   for (const T of E) w.set(su(T.at), (w.get(su(T.at)) || 0) + 1);
   let G = 0;
   for (w.has(su(V)) || V.setDate(V.getDate() - 1); w.has(su(V)); )
     G++, V.setDate(V.getDate() - 1);
-  const X = z.reduce((T, K) => {
+  const Y = z.reduce((T, K) => {
     const dl = fn[K.slug]?.topic || "Other";
     return (T[dl] ??= []).push(K), T;
-  }, {}), O = Object.entries(X).map(([T, K]) => {
-    const dl = E.filter((Y) => K.some((Z) => Z.slug === Y.slug));
+  }, {}), O = Object.entries(Y).map(([T, K]) => {
+    const dl = E.filter((Q) => K.some((Z) => Z.slug === Q.slug));
     return {
       name: T,
       items: K,
       attempts: dl,
       rate: dl.filter(Cs).length / (dl.length || 1)
     };
-  }), d = O.filter((T) => T.attempts.length && T.rate < 1).sort((T, K) => T.rate - K.rate)[0], x = /* @__PURE__ */ new Date(), Q = Array.from(
+  }), d = O.filter((T) => T.attempts.length && T.rate < 1).sort((T, K) => T.rate - K.rate)[0], x = /* @__PURE__ */ new Date(), X = Array.from(
     { length: 14 },
     (T, K) => su(
       new Date(x.getFullYear(), x.getMonth(), x.getDate() - 13 + K)
     )
-  ), P = (T) => Qy(T.filter(Cs).length, T.length), nl = (T) => P(
-    E.filter((K) => Q.slice(T, T + 7).includes(su(K.at)))
+  ), P = (T) => Ly(T.filter(Cs).length, T.length), nl = (T) => P(
+    E.filter((K) => X.slice(T, T + 7).includes(su(K.at)))
   ), ll = [
     ["Solved", s.size + " / " + z.length],
     ["Success rate", P(E)],
@@ -12676,7 +12763,7 @@ function Xy({ stats: r, catalog: z }) {
       /* @__PURE__ */ c.jsxs("article", { className: "panel", children: [
         /* @__PURE__ */ c.jsx("h2", { children: "Activity" }),
         /* @__PURE__ */ c.jsx("p", { children: "Graded submissions · 14 days" }),
-        /* @__PURE__ */ c.jsx("div", { className: "bars", children: Q.map((T) => /* @__PURE__ */ c.jsxs("div", { title: T + " · " + (w.get(T) || 0), children: [
+        /* @__PURE__ */ c.jsx("div", { className: "bars", children: X.map((T) => /* @__PURE__ */ c.jsxs("div", { title: T + " · " + (w.get(T) || 0), children: [
           /* @__PURE__ */ c.jsx("small", { children: w.get(T) || "" }),
           /* @__PURE__ */ c.jsx(
             "i",
@@ -12736,14 +12823,14 @@ function Xy({ stats: r, catalog: z }) {
     /* @__PURE__ */ c.jsx("p", { children: "Time counts visible editor sessions up to each graded submission. Idle time over a minute is excluded." })
   ] });
 }
-const Ly = (r, z, E) => "codekar:draft:" + JSON.stringify([r, z, E]), Gi = {
+const Zy = (r, z, E) => "codekar:draft:" + JSON.stringify([r, z, E]), Gi = {
   JS: ["JavaScript", "js"],
   PYTHON: ["Python", "py"],
   JAVA: ["Java", "java"],
   CPP: ["C++", "cpp"],
   C: ["C", "c"]
 }, Qi = /* @__PURE__ */ new Map();
-function Vy(r, z) {
+function wy(r, z) {
   if (Qi.has(r)) return Qi.get(r);
   try {
     return localStorage.getItem(r) ?? z;
@@ -12751,7 +12838,7 @@ function Vy(r, z) {
     return z;
   }
 }
-function Zy(r, z) {
+function Ky(r, z) {
   Qi.set(r, z);
   try {
     return localStorage.setItem(r, z), Qi.delete(r), !0;
@@ -12760,24 +12847,24 @@ function Zy(r, z) {
   }
 }
 function jm({ api: r, slug: z }) {
-  const [E, s] = $.useState(""), [C, q] = $.useState(""), [V, w] = $.useState(""), [G, X] = $.useState(), [O, d] = $.useState(), [x, Q] = $.useState(""), [P, nl] = $.useState(0);
+  const [E, s] = $.useState(""), [C, q] = $.useState(""), [V, w] = $.useState(""), [G, Y] = $.useState(), [O, d] = $.useState(), [x, X] = $.useState(""), [P, nl] = $.useState(0);
   if ($.useEffect(() => {
     let T = !0;
     async function K() {
       const dl = await r.history();
-      for (const Y of dl) {
+      for (const Q of dl) {
         if (!T) return;
-        if (!Y.problemSlug || Y.code === void 0) {
-          const Z = await r.submission(Y.id);
-          Y.problemSlug = Z.problemSlug, Y.code = Z.code;
+        if (!Q.problemSlug || Q.code === void 0) {
+          const Z = await r.submission(Q.id);
+          Q.problemSlug = Z.problemSlug, Q.code = Z.code;
         }
       }
       T && d(
-        dl.filter((Y) => !z || Y.problemSlug === z).sort((Y, Z) => Z.id - Y.id)
+        dl.filter((Q) => !z || Q.problemSlug === z).sort((Q, Z) => Z.id - Q.id)
       );
     }
     return K().catch((dl) => {
-      T && Q(dl.message);
+      T && X(dl.message);
     }), () => {
       T = !1;
     };
@@ -12790,7 +12877,7 @@ function jm({ api: r, slug: z }) {
         {
           className: "action",
           onClick: () => {
-            Q(""), nl(P + 1);
+            X(""), nl(P + 1);
           },
           children: "Retry"
         }
@@ -12851,7 +12938,7 @@ function jm({ api: r, slug: z }) {
             {
               className: "action capitalize",
               "aria-expanded": T.id === G,
-              onClick: () => X(G === T.id ? void 0 : T.id),
+              onClick: () => Y(G === T.id ? void 0 : T.id),
               children: [
                 "#",
                 T.id,
@@ -12876,7 +12963,7 @@ function jm({ api: r, slug: z }) {
     ] })
   ] });
 }
-function wy({
+function Jy({
   name: r,
   self: z,
   winner: E,
@@ -12905,11 +12992,11 @@ function Sm({
   update: E,
   compact: s
 }) {
-  const [C, q] = $.useState(""), [V, w] = $.useState(""), G = r.rounds.length - 1, X = r.rounds.findLastIndex(
+  const [C, q] = $.useState(""), [V, w] = $.useState(""), G = r.rounds.length - 1, Y = r.rounds.findLastIndex(
     (T) => T.some((K) => K.seat >= 0)
   ), [O, d] = $.useState(null);
   $.useEffect(() => d(null), [G, r.code]);
-  const x = O ?? X, Q = r.rounds[x]?.find((T) => T.seat >= 0), P = Math.max(0, Math.ceil(((Q?.end || 0) - r.now) / 1e3)), nl = Q && !Q.finished && G === x;
+  const x = O ?? Y, X = r.rounds[x]?.find((T) => T.seat >= 0), P = Math.max(0, Math.ceil(((X?.end || 0) - r.now) / 1e3)), nl = X && !X.finished && G === x;
   async function ll(T) {
     try {
       E(
@@ -12939,14 +13026,14 @@ function Sm({
         /* @__PURE__ */ c.jsx("code", { children: r.code })
       ] }),
       nl && /* @__PURE__ */ c.jsxs("b", { children: [
-        Q.overtime ? "Overtime · " : "",
+        X.overtime ? "Overtime · " : "",
         String(Math.floor(P / 60)).padStart(2, "0"),
         ":",
         String(P % 60).padStart(2, "0")
       ] }),
       !s && /* @__PURE__ */ c.jsx("button", { className: "action", onClick: () => E(null), children: "Leave view" })
     ] }),
-    Q ? /* @__PURE__ */ c.jsxs(c.Fragment, { children: [
+    X ? /* @__PURE__ */ c.jsxs(c.Fragment, { children: [
       r.finished && /* @__PURE__ */ c.jsx("h2", { children: r.champion ? r.champion + " wins!" : "Draw" }),
       r.size > 2 && !s && r.rounds.map((T, K) => /* @__PURE__ */ c.jsxs("article", { className: "panel bracket", children: [
         /* @__PURE__ */ c.jsxs("h3", { children: [
@@ -12958,7 +13045,7 @@ function Sm({
           " ",
           T.length === 1 ? "Final" : T.length === 2 ? "Semifinals" : "Quarterfinals"
         ] }),
-        T.map((dl, Y) => /* @__PURE__ */ c.jsxs("p", { children: [
+        T.map((dl, Q) => /* @__PURE__ */ c.jsxs("p", { children: [
           dl.players.join(" vs "),
           " ·",
           " ",
@@ -12973,31 +13060,31 @@ function Sm({
               children: "View round"
             }
           )
-        ] }, Y))
+        ] }, Q))
       ] }, K)),
-      /* @__PURE__ */ c.jsx("div", { className: "scores my-6 grid grid-cols-2 gap-2", children: Q.players.map((T, K) => /* @__PURE__ */ c.jsxs("div", { children: [
+      /* @__PURE__ */ c.jsx("div", { className: "scores my-6 grid grid-cols-2 gap-2", children: X.players.map((T, K) => /* @__PURE__ */ c.jsxs("div", { children: [
         /* @__PURE__ */ c.jsx(
-          wy,
+          Jy,
           {
             name: T,
             sample: !!r.sample,
-            self: Q.seat === K,
-            winner: Q.winner === T
+            self: X.seat === K,
+            winner: X.winner === T
           }
         ),
         /* @__PURE__ */ c.jsx("br", {}),
-        Q.scores[K],
+        X.scores[K],
         " ",
         r.sample ? "sample points" : "tests passed",
         " ·",
         " ",
-        Q.tries[K],
+        X.tries[K],
         " ",
-        Q.tries[K] === 1 ? "try" : "tries"
+        X.tries[K] === 1 ? "try" : "tries"
       ] }, K)) }),
-      nl && !s && /* @__PURE__ */ c.jsxs("a", { className: "action primary", href: "#problem/" + Q.slug, children: [
+      nl && !s && /* @__PURE__ */ c.jsxs("a", { className: "action primary", href: "#problem/" + X.slug, children: [
         "Open ",
-        Q.slug.replaceAll("-", " "),
+        X.slug.replaceAll("-", " "),
         " →"
       ] }),
       s && /* @__PURE__ */ c.jsx("a", { href: r.size > 2 ? "#tournaments" : "#battles", children: r.size > 2 ? "View bracket & next round →" : "View room →" }),
@@ -13006,7 +13093,7 @@ function Sm({
         r.sample ? "Simulated chat · " : "",
         nl ? "Ask for a nudge without leaving your code." : "Compare approaches, complexity and edge cases here."
       ] }),
-      /* @__PURE__ */ c.jsx("div", { className: "messages max-h-52 overflow-auto", role: "log", children: Q.messages.map((T, K) => /* @__PURE__ */ c.jsxs("p", { children: [
+      /* @__PURE__ */ c.jsx("div", { className: "messages max-h-52 overflow-auto", role: "log", children: X.messages.map((T, K) => /* @__PURE__ */ c.jsxs("p", { children: [
         /* @__PURE__ */ c.jsx("strong", { children: T.from }),
         " ",
         T.help ? " · Hint request · " : " · ",
@@ -13057,7 +13144,7 @@ function Sm({
     ] })
   ] });
 }
-function Ky({
+function Fy({
   tournament: r,
   request: z,
   catalog: E,
@@ -13065,36 +13152,36 @@ function Ky({
   join: C,
   recent: q
 }) {
-  const [V, w] = $.useState(""), [G, X] = $.useState(!1);
+  const [V, w] = $.useState(""), [G, Y] = $.useState(!1);
   async function O(x) {
-    X(!0), w("");
+    Y(!0), w("");
     try {
       C(await z({ action: "event", series: x }));
-    } catch (Q) {
-      w(String(Q));
+    } catch (X) {
+      w(String(X));
     } finally {
-      X(!1);
+      Y(!1);
     }
   }
   async function d(x) {
     x.preventDefault();
-    const Q = Object.fromEntries(new FormData(x.currentTarget));
-    X(!0), w("");
+    const X = Object.fromEntries(new FormData(x.currentTarget));
+    Y(!0), w("");
     try {
       C(
         await z(
-          Q.room ? { action: "join", room: String(Q.room).trim().toUpperCase() } : {
-            ...Q,
+          X.room ? { action: "join", room: String(X.room).trim().toUpperCase() } : {
+            ...X,
             action: "create",
-            size: Number(Q.size),
-            minutes: Number(Q.minutes)
+            size: Number(X.size),
+            minutes: Number(X.minutes)
           }
         )
       );
     } catch (P) {
       w(String(P));
     } finally {
-      X(!1);
+      Y(!1);
     }
   }
   return /* @__PURE__ */ c.jsxs(c.Fragment, { children: [
@@ -13230,13 +13317,13 @@ function Ky({
         className: "action my-2",
         disabled: G,
         onClick: async () => {
-          X(!0);
+          Y(!0);
           try {
             C(await z({ action: "state", room: x.code }));
-          } catch (Q) {
-            w(String(Q));
+          } catch (X) {
+            w(String(X));
           } finally {
-            X(!1);
+            Y(!1);
           }
         },
         children: [
@@ -13251,42 +13338,42 @@ function Ky({
       x.code
     )) : /* @__PURE__ */ c.jsx("p", { children: "No recent matches yet." }),
     /* @__PURE__ */ c.jsx("h2", { children: s.sample ? "Sample standings" : "Local standings" }),
-    s.ranking.length ? s.ranking.map((x, Q) => /* @__PURE__ */ c.jsxs("div", { className: "timeRow", children: [
+    s.ranking.length ? s.ranking.map((x, X) => /* @__PURE__ */ c.jsxs("div", { className: "timeRow", children: [
       "#",
-      Q + 1,
+      X + 1,
       " ",
       x.name,
       /* @__PURE__ */ c.jsxs("span", { children: [
         x.wins,
         " wins"
       ] }),
-      Q === 0 ? "Champion" : ""
-    ] }, Q)) : /* @__PURE__ */ c.jsx("p", { children: "Win a battle or tournament to appear here." })
+      X === 0 ? "Champion" : ""
+    ] }, X)) : /* @__PURE__ */ c.jsx("p", { children: "Win a battle or tournament to appear here." })
   ] });
 }
-const Jy = {
+const Wy = {
   "two-sum": ["pair", "array", "int"],
   "mirror-check": ["bool", "string"],
   "coin-change": ["int", "array", "int"],
   "minimum-window": ["string", "string", "string"],
   "path-exists": ["bool", "int", "edges", "int", "int"],
   "tree-depth": ["int", "tree"]
-}, Fy = {
+}, $y = {
   CPP: { pair: "vector<int>", array: "vector<int>", bool: "bool", string: "string", edges: "vector<vector<int>>", tree: "Node*" },
   C: { pair: "int*", array: "int*", bool: "bool", string: "char*", edges: "int (*edges)[2]", tree: "Node*" },
   JAVA: { pair: "int[]", array: "int[]", bool: "boolean", string: "String", edges: "int[][]", tree: "Node" }
 };
-function Wy(r, z) {
+function ky(r, z) {
   const { args: E } = fn[r];
   if (z === "JS") return "function solve(" + E + `) {
     
 }`;
   if (z === "PYTHON") return "def solve(" + E + `):
     pass`;
-  const [s, ...C] = Jy[r], q = z === "JAVA", V = z === "C", w = Fy[z], G = E.split(", ").map((x, Q) => {
-    const P = C[Q];
+  const [s, ...C] = Wy[r], q = z === "JAVA", V = z === "C", w = $y[z], G = E.split(", ").map((x, X) => {
+    const P = C[X];
     return V && P === "array" ? "int *" + x + ", int length" : V && P === "edges" ? "int edges[][2], int edgeCount" : (w[P] || P) + " " + x;
-  }).join(", "), X = q ? `import java.util.*;
+  }).join(", "), Y = q ? `import java.util.*;
 class Solution {
 ` : V ? `#include <stdbool.h>
 #include <stdlib.h>
@@ -13299,13 +13386,13 @@ using namespace std;
 `, O = r === "tree-depth" ? `// Provided Node fields: int val, left and right child nodes.
 ` : V && s === "pair" ? `// Return a pointer to two indices (static or allocated).
 ` : "", d = q ? "    " : "";
-  return X + O + d + (q ? "public static " : "") + (w[s] || s) + " solve(" + G + `) {
+  return Y + O + d + (q ? "public static " : "") + (w[s] || s) + " solve(" + G + `) {
 ` + d + `    
 ` + d + "}" + (q ? `
 }` : "");
 }
 let bm;
-function $y() {
+function Iy() {
   return bm ??= new Promise((r, z) => {
     const E = document.createElement("link");
     E.rel = "stylesheet", E.href = "assets/monaco.css", E.onload = () => r(), E.onerror = () => {
@@ -13313,8 +13400,8 @@ function $y() {
     }, document.head.append(E);
   });
 }
-function ky({ item: r, user: z, guest: E, api: s, children: C, submit: q }) {
-  const { slug: V } = r, [w, G] = $.useState(!1), [X, O] = $.useState(40), [d, x] = $.useState(!1), [Q, P] = $.useState("JS"), nl = $.useRef(null), ll = $.useRef(0);
+function Py({ item: r, user: z, guest: E, api: s, children: C, submit: q }) {
+  const { slug: V } = r, [w, G] = $.useState(!1), [Y, O] = $.useState(40), [d, x] = $.useState(!1), [X, P] = $.useState("JS"), nl = $.useRef(null), ll = $.useRef(0);
   $.useEffect(() => {
     nl.current?.focus({ preventScroll: !0 });
     let Z = Date.now();
@@ -13341,8 +13428,8 @@ function ky({ item: r, user: z, guest: E, api: s, children: C, submit: q }) {
       document.removeEventListener("keydown", U), Z.forEach((A) => A.inert = !1);
     };
   }, [d]);
-  const T = (Z) => O(Math.max(28, Math.min(60, Math.round(Z)))), K = fn[V]?.example, [dl, Y] = $.useState(!1);
-  return /* @__PURE__ */ c.jsxs("div", { id: "split", style: { "--left": X + "%" }, children: [
+  const T = (Z) => O(Math.max(28, Math.min(60, Math.round(Z)))), K = fn[V]?.example, [dl, Q] = $.useState(!1);
+  return /* @__PURE__ */ c.jsxs("div", { id: "split", style: { "--left": Y + "%" }, children: [
     /* @__PURE__ */ c.jsxs("article", { className: "panel", children: [
       /* @__PURE__ */ c.jsx("div", { className: "tools", children: ["Description", "Submissions"].map((Z, U) => /* @__PURE__ */ c.jsx(
         "button",
@@ -13379,7 +13466,7 @@ function ky({ item: r, user: z, guest: E, api: s, children: C, submit: q }) {
         "aria-orientation": "vertical",
         "aria-valuemin": 28,
         "aria-valuemax": 60,
-        "aria-valuenow": X,
+        "aria-valuenow": Y,
         id: "divider",
         "aria-label": "Resize problem panel",
         onPointerDown: (Z) => Z.currentTarget.setPointerCapture(Z.pointerId),
@@ -13389,16 +13476,16 @@ function ky({ item: r, user: z, guest: E, api: s, children: C, submit: q }) {
           T(100 * (Z.clientX - U.left) / U.width);
         },
         onKeyDown: (Z) => {
-          ["ArrowLeft", "ArrowRight"].includes(Z.key) && (Z.preventDefault(), T(X + (Z.key === "ArrowLeft" ? -2 : 2)));
+          ["ArrowLeft", "ArrowRight"].includes(Z.key) && (Z.preventDefault(), T(Y + (Z.key === "ArrowLeft" ? -2 : 2)));
         }
       }
     ),
     /* @__PURE__ */ c.jsxs("section", { id: "editor", className: "panel" + (d ? " full" : ""), children: [
       /* @__PURE__ */ c.jsx("div", { className: "kicker", children: "Code editor" }),
       /* @__PURE__ */ c.jsx(
-        Iy,
+        lg,
         {
-          lang: Q,
+          lang: X,
           language: P,
           slug: V,
           user: z,
@@ -13407,21 +13494,21 @@ function ky({ item: r, user: z, guest: E, api: s, children: C, submit: q }) {
           expand: x,
           busy: dl,
           submit: async (Z) => {
-            Y(!0);
+            Q(!0);
             try {
-              const U = await q(Z, Q, ll.current);
+              const U = await q(Z, X, ll.current);
               return ll.current = 0, G(!1), U;
             } finally {
-              Y(!1);
+              Q(!1);
             }
           }
         },
-        Q
+        X
       )
     ] })
   ] });
 }
-function Iy({
+function lg({
   lang: r,
   language: z,
   slug: E,
@@ -13432,12 +13519,12 @@ function Iy({
   busy: w,
   submit: G
 }) {
-  const X = Ly(C ? "guest" : "account:" + s, E, r), O = () => Object.hasOwn(fn, E) ? Wy(E, r) : "", [d, x] = $.useState(() => Vy(X, O())), [Q, P] = $.useState(
+  const Y = Zy(C ? "guest" : "account:" + s, E, r), O = () => Object.hasOwn(fn, E) ? ky(E, r) : "", [d, x] = $.useState(() => wy(Y, O())), [X, P] = $.useState(
     C ? "Guest · Ungraded. Drafts stay in this browser." : "Drafts stay in this browser."
-  ), [nl, ll] = $.useState(!1), T = $.useRef(null), K = $.useRef(null), dl = $.useRef(d), Y = $.useRef(null);
+  ), [nl, ll] = $.useState(!1), T = $.useRef(null), K = $.useRef(null), dl = $.useRef(d), Q = $.useRef(null);
   function Z(A) {
     dl.current = A, x(A), P(
-      Zy(X, A) ? "Draft saved locally." : "Storage unavailable. Download to keep your draft."
+      Ky(Y, A) ? "Draft saved locally." : "Storage unavailable. Download to keep your draft."
     );
   }
   $.useEffect(() => {
@@ -13448,7 +13535,7 @@ function Iy({
         /* @vite-ignore */
         ol
       ),
-      $y(),
+      Iy(),
       document.fonts.load('15px "JetBrains Mono"').catch(() => [])
     ]).then(([gl]) => {
       if (!A) return;
@@ -13459,7 +13546,7 @@ function Iy({
         Z,
         () => K.current?.click()
       );
-      Y.current = pl.set, B = pl.dispose, ll(!0);
+      Q.current = pl.set, B = pl.dispose, ll(!0);
     }).catch(() => {
       A && P("Basic editor active. Download and submit still work.");
     }), () => {
@@ -13499,7 +13586,7 @@ function Iy({
         {
           className: "action",
           onClick: () => {
-            confirm("Replace this draft with starter code?") && (Z(O()), Y.current?.(O()));
+            confirm("Replace this draft with starter code?") && (Z(O()), Q.current?.(O()));
           },
           children: "Reset"
         }
@@ -13576,10 +13663,10 @@ function Iy({
       ),
       /* @__PURE__ */ c.jsx("a", { href: "#history", children: "My submissions →" })
     ] }),
-    /* @__PURE__ */ c.jsx("p", { id: "result", role: "status", children: Q })
+    /* @__PURE__ */ c.jsx("p", { id: "result", role: "status", children: X })
   ] });
 }
-function Py({
+function tg({
   rows: r,
   guest: z,
   ready: E
@@ -13593,9 +13680,9 @@ function Py({
     (d) => d.title.toLowerCase().includes(s.query.trim().toLowerCase()) && ["topic", "difficulty", "status"].every(
       (x) => !s[x] || d[x] === s[x]
     )
-  ), X = ["EASY", "MEDIUM", "HARD"];
+  ), Y = ["EASY", "MEDIUM", "HARD"];
   q === "Title" && G.sort((d, x) => d.title.localeCompare(x.title)), q === "Difficulty" && G.sort(
-    (d, x) => X.indexOf(d.difficulty) - X.indexOf(x.difficulty)
+    (d, x) => Y.indexOf(d.difficulty) - Y.indexOf(x.difficulty)
   );
   const O = /* @__PURE__ */ c.jsx(c.Fragment, { children: ["topic", "difficulty", "status"].map((d) => /* @__PURE__ */ c.jsxs("fieldset", { disabled: d === "status" && !E, children: [
     /* @__PURE__ */ c.jsx("legend", { className: "capitalize font-bold", children: d }),
@@ -13716,69 +13803,17 @@ function Py({
     ] })
   ] });
 }
-const lg = (r) => r.verdict === "ACCEPTED";
-function tg({ stats: r, catalog: z }) {
-  const E = r.custom || {}, [s, C] = $.useState(r.sample && E.name || r.name), [q, V] = $.useState(r.sample && E.icon || "byte"), w = new Set(r.attempts.filter(lg).map((X) => X.slug)), G = [
-    ["terminal", "First commit", "Submit a solution", r.attempts.length],
-    ["mountain", "Summit", "Solve three problems", w.size >= 3],
-    ["byte", "Duelist", "Win a match", r.wins],
-    ["disk", "Cup holder", "Win a tournament", r.cups],
-    ["mountain", "Full clear", "Solve every problem", z.length && w.size === z.length]
-  ];
-  return /* @__PURE__ */ c.jsxs(c.Fragment, { children: [
-    /* @__PURE__ */ c.jsx("div", { className: "kicker", children: r.sample ? "Guest · sample activity" : "Account" }),
-    /* @__PURE__ */ c.jsxs("div", { className: "profileBanner panel", children: [
-      /* @__PURE__ */ c.jsx("img", { src: "assets/" + q + ".svg", alt: "", width: "74" }),
-      /* @__PURE__ */ c.jsxs("div", { children: [
-        /* @__PURE__ */ c.jsx("h1", { children: s || "Guest" }),
-        /* @__PURE__ */ c.jsxs("span", { children: [
-          w.size,
-          " solved · ",
-          r.wins,
-          " wins · ",
-          r.cups,
-          " ",
-          r.cups === 1 ? "cup" : "cups"
-        ] })
-      ] })
-    ] }),
-    r.sample && /* @__PURE__ */ c.jsxs("div", { className: "tools my-4", children: [
-      /* @__PURE__ */ c.jsxs("label", { children: [
-        "Display name ",
-        /* @__PURE__ */ c.jsx("input", { maxLength: 22, value: s, onChange: (X) => {
-          C(X.target.value), E.name = X.target.value;
-        } })
-      ] }),
-      ["byte", "mountain", "terminal", "disk"].map((X) => /* @__PURE__ */ c.jsx("button", { className: "action", "aria-label": "Choose " + X, "aria-pressed": X === q, onClick: () => {
-        V(X), E.icon = X;
-      }, children: /* @__PURE__ */ c.jsx("img", { alt: "", width: "26", src: "assets/" + X + ".svg" }) }, X))
-    ] }),
-    /* @__PURE__ */ c.jsxs("h2", { children: [
-      "Badge collection · ",
-      G.filter((X) => X[3]).length,
-      "/",
-      G.length
-    ] }),
-    /* @__PURE__ */ c.jsx("div", { className: "awards", children: G.map(([X, O, d, x]) => /* @__PURE__ */ c.jsxs("article", { className: "panel", children: [
-      /* @__PURE__ */ c.jsx("img", { src: "assets/" + X + ".svg", width: "42", alt: "" }),
-      /* @__PURE__ */ c.jsx("h3", { children: O }),
-      /* @__PURE__ */ c.jsx("p", { children: d }),
-      /* @__PURE__ */ c.jsx("strong", { children: x ? "Unlocked" : "Locked" })
-    ] }, O)) }),
-    /* @__PURE__ */ c.jsx("a", { href: "#dashboard", children: "View progress →" })
-  ] });
-}
 const Ds = /* @__PURE__ */ new Map();
 function Xi({ name: r }) {
   const [z, E] = $.useState(null);
   return Tm.useLayoutEffect(() => (Ds.set(r, E), () => Ds.delete(r)), [r]), z;
 }
 function dg(r, z, E) {
-  const s = z === "history" ? /* @__PURE__ */ c.jsx(jm, { ...E }) : z === "studio" ? /* @__PURE__ */ c.jsx(ky, { ...E, children: E.match && /* @__PURE__ */ c.jsx(Sm, { ...E.match, compact: !0 }) }, E.item.slug) : z === "practice" ? /* @__PURE__ */ c.jsx(Py, { ...E }) : z === "profile" ? /* @__PURE__ */ c.jsx(tg, { ...E }) : z === "loading" ? /* @__PURE__ */ c.jsx("p", { role: "status", children: "Loading…" }) : z === "error" ? /* @__PURE__ */ c.jsxs("p", { role: "alert", children: [
+  const s = z === "history" ? /* @__PURE__ */ c.jsx(jm, { ...E }) : z === "studio" ? /* @__PURE__ */ c.jsx(Py, { ...E, children: E.match && /* @__PURE__ */ c.jsx(Sm, { ...E.match, compact: !0 }) }, E.item.slug) : z === "practice" ? /* @__PURE__ */ c.jsx(tg, { ...E }) : z === "profile" ? /* @__PURE__ */ c.jsx(Xy, { ...E }) : z === "loading" ? /* @__PURE__ */ c.jsx("p", { role: "status", children: "Loading…" }) : z === "error" ? /* @__PURE__ */ c.jsxs("p", { role: "alert", children: [
     E.message,
     " ",
     /* @__PURE__ */ c.jsx("button", { className: "action", onClick: E.retry, children: "Retry" })
-  ] }) : z === "dashboard" ? /* @__PURE__ */ c.jsx(Xy, { ...E }) : z === "room" ? /* @__PURE__ */ c.jsx(Sm, { ...E }) : z ? /* @__PURE__ */ c.jsx(Ky, { ...E, tournament: z === "tournaments" }, z) : null;
+  ] }) : z === "dashboard" ? /* @__PURE__ */ c.jsx(Vy, { ...E }) : z === "room" ? /* @__PURE__ */ c.jsx(Sm, { ...E }) : z ? /* @__PURE__ */ c.jsx(Fy, { ...E, tournament: z === "tournaments" }, z) : null;
   Ds.get(r)(s);
 }
 const Rs = document.documentElement.dataset.preview === "true";
