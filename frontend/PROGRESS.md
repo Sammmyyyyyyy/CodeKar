@@ -27,3 +27,4 @@ After a9d0726 - 4C Share filtered submission history and source view with editor
 After 290307c - 5 Type the existing progress dashboard and activity metrics. Extracted Dashboard. Topic grouping no longer depends on Object.groupBy. Checks passed. Next: 6 tournaments.
 After 9d46a80 - 6 Clarify tournament rounds and test both bracket sizes. Fixed final winner label and incorrect rotating problem text on guest events. Checks passed. Next: 7 profile.
 After 9661e9e - 7 Type profile and add public card preview. Removed Profile from views.jsx. Card is local and guest badges are labelled. Checks passed. Next: 8 auth and routing.
+After ea32da3 - 8 Move auth and session routing to React and remove legacy controller. Removed js/script.js, App.jsx, arena.jsx and views.jsx after switching index and Vite and verifying no remaining source imports. Stale login responses cannot replace an active session. Checks passed. Next: 9 final verification.

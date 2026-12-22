@@ -28,7 +28,7 @@ Visit http://127.0.0.1:8094/#home. Stop the running preview before starting anot
 
 ## Development
 
-- React renders src/App.jsx and src/views.jsx. js/script.js connects navigation, session and editor behavior. js/motion.js draws the canvas. npm run build compiles the React bundle, Monaco and the Tailwind stylesheet. js/contracts.js is generated from the first example of each server test suite.
+- React mounts src/App.tsx via Vite at js/arena.js. Scene.tsx manages the canvas. Monaco loads on demand.
 - The local Spring controller serializes room updates through arena/worker.mjs. JavaScript uses QuickJS WebAssembly. Two native grading jobs may run concurrently outside the match lock. The Python launcher runs compiler and solution processes in temporary Windows AppContainers and Job Objects with restricted capabilities, output and execution limits. Native suites use one process per submission and a one-second execution deadline plus separate compile time.
 - For trusted local use only. These small fixed tests and Windows limits do not constitute a hardened public judging service or anti-cheat system. Keep the server bound to loopback. Internet use needs separate infrastructure, quotas and security review.
 

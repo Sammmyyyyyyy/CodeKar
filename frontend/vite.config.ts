@@ -7,7 +7,7 @@ export default defineConfig({
     outDir: "js",
     emptyOutDir: false,
     lib: {
-      entry: "src/arena.jsx",
+      entry: "src/App.tsx",
       formats: ["es"],
       fileName: () => "arena.js",
     },
