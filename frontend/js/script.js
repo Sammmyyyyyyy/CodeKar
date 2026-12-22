@@ -20,76 +20,6 @@ function node(tag,text,css=""){
     el.className=css;
     return el;
 }
-function theme(value){
-    const light=value==="light";
-    document.documentElement.dataset.theme=light?"light":"dark";
-    $("theme").setAttribute("aria-label",light?"Switch to dark mode":"Switch to light mode");
-}
-try{theme(localStorage.getItem("codekar:theme"));}catch{theme("dark");}
-const root=document.documentElement;
-// Reveal the new snapshot in square tiles. Merge adjacent tiles into one
-// rectangle per run so each frame needs only one clip and no DOM elements.
-function pixelFrames(button) {
-    const width = innerWidth, height = innerHeight;
-    const size = Math.max(18, Math.ceil(Math.max(width, height) / 52));
-    const x = button.left + button.width / 2, y = button.top + button.height / 2;
-    const radius = Math.hypot(Math.max(x, width - x), Math.max(y, height - y));
-    const frames = 26;
-    const rows = Array.from({length: Math.ceil(height / size)}, (_, row) =>
-        Array.from({length: Math.ceil(width / size)}, (_, col) => {
-            const distance = Math.hypot((col + .5) * size - x, (row + .5) * size - y);
-            return Math.min(1, .74 * distance / radius + .26 * Math.random());
-        })
-    );
-    return Array.from({length: frames + 1}, (_, frame) => {
-        let path = "M0 0Z";
-        rows.forEach((row, r) => {
-            let start = -1;
-            for (let c = 0; c <= row.length; c++) {
-                if (c < row.length && row[c] <= frame / frames) {
-                    if (start < 0) start = c;
-                } else if (start >= 0) {
-                    path += "M" + start * size + " " + r * size + "H" + c * size + "v" + size + "H" + start * size + "Z";
-                    start = -1;
-                }
-            }
-        });
-        return {clipPath: 'path("' + path + '")', easing: "steps(1, end)"};
-    });
-}
-
-let themeTransition;
-$("theme").onclick=()=>{
-    if(themeTransition)return;
-    const next=root.dataset.theme==="light"?"dark":"light";
-    const apply=()=>{
-        theme(next);
-        try{localStorage.setItem("codekar:theme",next);}catch{}
-    };
-    if(!document.startViewTransition || !CSS.supports('clip-path: path("M0 0Z")') || matchMedia("(prefers-reduced-motion: reduce)").matches){
-        apply();
-        return;
-    }
-    const frames = pixelFrames($("theme").getBoundingClientRect());
-    themeTransition=document.startViewTransition(apply);
-    themeTransition.ready.then(() => {
-        root.animate(frames, {
-            duration: 580,
-            pseudoElement: "::view-transition-new(root)"
-        });
-    }).catch(() => { /* The browser can skip transitions when the tab is hidden. */ });
-    themeTransition.finished.finally(()=>{themeTransition=null;});
-};
-
-$("skip").onclick = event => {
-    event.preventDefault();
-    $("main").focus();
-};
-$("top").onclick = () => {
-    document.querySelector(".brand").focus();
-    window.scrollTo(0, 0);
-};
-
 function loading(el, message) {
     const status=node("span", message, "loading");
     status.setAttribute("role","status");
@@ -198,7 +128,7 @@ window.addEventListener("signed-out",()=>{
 });
 window.addEventListener("pageshow",api.checkExpiry);
 document.addEventListener("visibilitychange",api.checkExpiry);
-$("logout").onclick=async()=>{
+async function logout(){
     if(drafts.size && !confirm("Log out and clear your unsaved drafts? Download any code you want to keep first."))return;
     const wasGuest=api===guest;
     const pending=api.logout();
@@ -207,7 +137,7 @@ $("logout").onclick=async()=>{
     resetPrivateData();
     if(wasGuest)location.replace("#home");
     await pending.catch(()=>{});
-};
+}
 $("show").onclick=()=>{
     const password=form.elements.password;
     password.type=password.type==="password"?"text":"password";
@@ -395,7 +325,7 @@ $("submit").onclick=async()=>{
 function expand(on){
     if(on!==$("editor").classList.contains("full")){
         (on ? $("editor") : $("main")).prepend($("expiry"));
-        for(const el of document.querySelectorAll("header,#skip,#split article,#divider,#studio > a"))el.inert=on;
+        for(const el of document.querySelectorAll(".shell,#skip,#split article,#divider,#studio > a"))el.inert=on;
     }
     $("expand").setAttribute("aria-pressed",String(on));
     $("editor").classList.toggle("full",on);
@@ -489,7 +419,6 @@ async function route(){
         location.replace("#problems");
         return;
     }
-    $("logout").textContent=api===guest?"Exit guest":"Log out";
     $("submit").textContent=api===guest?"Save attempt":"Submit solution";
     document.querySelector("#history > p").textContent=api===guest
         ?"Guest mode · Sample history and your ungraded attempts reset on refresh or exit."
@@ -503,14 +432,7 @@ async function route(){
     const signup=page==="signup",auth=signup||page==="login";
     if(auth && server.username){location.replace("#problems");return;}
     const section=auth?"auth":(protectedPages.includes(page)?page:"home");
-    display(section);
-    document.querySelectorAll(".guest").forEach(el=>el.hidden=el.hash==="#login"?!!server.username:!!api.username);
-    for(const link of document.querySelectorAll(".links a")){
-        if(link.hash==="#"+(section==="studio"?"problems":section))link.setAttribute("aria-current","page");
-        else link.removeAttribute("aria-current");
-    }
-    $("logout").hidden=!api.username;
-    $("user").textContent=api.username;
+    display(section,{username:api.username,guest:api===guest,onLogout:logout});
     document.title=({profile:"Profile",home:"Practice & compete",dashboard:"Progress",battles:"Battles",tournaments:"Tournaments",auth:signup?"Create account":"Log in",studio:"Editor",problems:"Practice",history:"My submissions"})[section]+" | CodeKar";
     expand(false);
     window.scrollTo(0,0);

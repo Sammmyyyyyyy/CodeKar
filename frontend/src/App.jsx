@@ -1,27 +1,9 @@
+import {PageHeader} from "./PageHeader.jsx";
+import {Navbar} from "./Navbar.jsx";
 import React from "react";
 import {Outlet} from "./views.jsx";
 
 const preview=document.documentElement.dataset.preview==="true";
-function Navigation(){
-  return (<header><nav>
-    <a className="brand" href="#home"><img width="32" height="32" alt="" src="assets/byte.svg"/> CodeKar</a>
-    <div className="links"><a href="#problems">Practice</a><a href="#dashboard">Progress</a><a href="#battles">Battles</a><a href="#tournaments">Tournaments</a><a href="#history">Submissions</a><a href="#profile">Profile</a></div>
-    <div className="account">
-        <button className="action" id="theme" aria-label="Switch theme">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <g className="sun"><circle cx="12" cy="12" r="4"/>
-                    <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>
-                </g>
-                <path className="moon" d="M20.8 14.1A9 9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/>
-            </svg>
-        </button>
-        <a className="guest action" href="#login">Log in</a>
-        <a className="guest primary action" href="#guest">Guest mode ↗</a>
-        <span id="user"></span><button className="action" id="logout" hidden>Log out</button>
-    </div>
-</nav></header>);
-}
-
 function Hero({page}){
   return (<section className="hero" hidden={page!=="home"}>
 
@@ -59,7 +41,7 @@ function Guide({page}){
             <a className="action primary" href="#problems">Browse problems →</a>
             <footer><a className="brand" href="#home"><img width="32" height="32" alt="" src="assets/byte.svg"/> CodeKar</a>
                 <a href="#problems">Practice</a><a href="#history">Submissions</a>
-                <a href="#home" id="top">Back to top ↑</a>
+                <a href="#home" id="top" onClick={()=>{document.querySelector(".shell .brand").focus();window.scrollTo(0,0)}}>Back to top ↑</a>
             </footer>
         </div>
     </section>);
@@ -93,8 +75,7 @@ function Account({page}){
 function Practice({page}){
   return (<section id="library" className="page" hidden={page!=="problems"}>
         <img className="glyph" width="40" height="40" alt="" src="assets/mountain.svg"/>
-        <div className="kicker">Problem library</div>
-        <h1>Practice</h1>
+        <PageHeader label="Problem library" title="Practice"/>
         <p>All five languages are graded locally. Choose a problem to start.</p>
         <div className="tools">
             <input type="search" id="search" placeholder="Search problems" aria-label="Search problems"/>
@@ -132,16 +113,16 @@ function Studio({page}){
 function History({page}){
   return (<section className="page" id="history" hidden={page!=="history"}>
         <img className="glyph" width="40" height="40" alt="" src="assets/disk.svg"/>
-        <div className="kicker">Code archive</div><h1>My submissions</h1>
+        <PageHeader label="Code archive" title="My submissions"/>
         <p>Open a submission to see your code. Pending solutions are saved but haven’t been graded.</p>
         <div id="records" className="panel" aria-label="Submission history" role="region"></div>
     </section>);
 }
 
-export function App({page}){
+export function App({page,session}){
   return <>
-<a className="skip" href="#main" id="skip">Skip to content</a>
-<Navigation/>
+<a className="skip" href="#main" id="skip" onClick={e=>{e.preventDefault();document.getElementById("main").focus()}}>Skip to content</a>
+<Navbar page={page} session={session}/>
 <main id="main" tabIndex="-1">
     <p id="expiry" role="status" hidden>Session ending soon. Download drafts before sign-out clears them.</p>
 

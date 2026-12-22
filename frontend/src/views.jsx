@@ -1,3 +1,4 @@
+import {PageHeader} from "./PageHeader.jsx";
 import React,{useState,useEffect} from "react";
 
 import {contracts} from "../js/contracts.js";
@@ -57,7 +58,7 @@ function Dashboard({stats,catalog}){
   const weekly=start=>accuracy(rows.filter(a=>dates.slice(start,start+7).includes(day(a.at))));
   const metrics=[["Solved",solved.size+" / "+catalog.length],["Success rate",accuracy(rows)],["Avg. per problem",tried.size?duration(seconds(rows)/tried.size):"—"],["Active streak",streak+(streak===1?" day":" days")]];
   return <>
-    <div className="kicker">Personal analytics</div><h1>Your progress</h1>
+    <PageHeader label="Personal analytics" title="Your progress"/>
     <p>{rows.length?rows.length+(rows.length===1?" graded submission · ":" graded submissions · ")+duration(seconds(rows))+" in the editor":"Submit a solution to start tracking progress."} · {stats.sample?"Sample activity · Guest mode":"Local activity"}</p>
     <div className="metrics my-6 grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-4">{metrics.map(([label,value])=><div key={label}>{label}<strong>{value}</strong></div>)}</div>
     <div className="my-6 grid gap-4 md:grid-cols-2">
@@ -95,8 +96,7 @@ function Lobby({tournament,request,catalog,stats,join}){
     }catch(e){setError(e.message)}finally{setBusy(false)}
   }
   return <>
-    <div className="kicker">{tournament?"Knockout series":"Head to head"} · {stats.name}</div>
-    <h1>{tournament?"Tournaments":"1v1 battles"}</h1>
+    <PageHeader label={(tournament?"Knockout series":"Head to head")+" · "+stats.name} title={tournament?"Tournaments":"1v1 battles"}/>
     {stats.sample&&<div className="sample-note">Guest mode · Simulated opponents, chat and results</div>}
     <p>{tournament?"Run a four- or eight-player bracket. Each round brings a new problem.":"Same problem. Same clock. Ask your opponent for a hint whenever you need one."}</p>
     {!tournament&&<button className="action primary" disabled={busy} onClick={()=>event("quick")}>{stats.sample?"Play a sample match →":"Find a local opponent →"}</button>}
@@ -143,8 +143,7 @@ function Room({room,request,update,compact}){
     }catch(e){setError(e.message)}
   }
   return <div className="match">
-    {!compact&&<><div className="kicker">{room.size>2?"Tournament":"1v1 battle"} · {room.sample?"Simulation · No live players":"Local room"}</div>
-    <h1>{room.title||"Battle room"}</h1></>}
+    {!compact&&<PageHeader label={(room.size>2?"Tournament":"1v1 battle")+" · "+(room.sample?"Simulation · No live players":"Local room")} title={room.title||"Battle room"}/>}
     <div className="matchHead my-3 flex flex-wrap items-center justify-between gap-2"><strong>{room.sample?"Sample · ":"Room "}<code>{room.code}</code></strong>
       {active&&<b>{match.overtime?"Overtime · ":""}{String(Math.floor(left/60)).padStart(2,"0")}:{String(left%60).padStart(2,"0")}</b>}
       {!compact&&<button className="action" onClick={()=>update(null)}>Leave view</button>}</div>
