@@ -33,7 +33,7 @@ export function Practice({
     results.sort(
       (a, b) => levels.indexOf(a.difficulty) - levels.indexOf(b.difficulty),
     );
-  const rail = (
+  const rail = (group: string) => (
     <>
       {(["topic", "difficulty", "status"] as const).map((k) => (
         <fieldset key={k} disabled={k === "status" && !ready}>
@@ -42,6 +42,7 @@ export function Practice({
             <label key={value} className="flex items-center gap-2 py-1">
               <input
                 type="radio"
+                name={group + k}
                 checked={filters[k] === value}
                 onChange={() => set({ ...filters, [k]: value })}
               />
@@ -69,13 +70,15 @@ export function Practice({
         </p>
       )}
       <div className="grid gap-6 lg:grid-cols-[14rem_1fr]">
-        <aside className="panel hidden lg:block self-start">{rail}</aside>
+        <aside className="panel hidden lg:block self-start">
+          {rail("desktop")}
+        </aside>
         <div className="min-w-0">
           <div className="flex gap-2 flex-wrap">
             <input
               className="min-w-0 flex-1"
               type="search"
-              placeholder="Search problems"
+              placeholder="Search"
               aria-label="Search problems"
               value={filters.query}
               onChange={(e) => set({ ...filters, query: e.target.value })}
@@ -100,7 +103,7 @@ export function Practice({
             <button className="action" onClick={() => dialog.current?.close()}>
               Show {results.length} results
             </button>
-            {rail}
+            {rail("drawer")}
           </dialog>
           <div className="my-4 flex items-center gap-2 flex-wrap" role="status">
             {results.length} of {rows.length} problems

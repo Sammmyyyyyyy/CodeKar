@@ -24,21 +24,20 @@ export function History({ api, slug }: { api: Archive; slug?: string }) {
   useEffect(() => {
     let active = true;
     async function load() {
-      const list = await api.history();
-      for (const row of list) {
+      const list = (await api.history()).slice().sort((a, b) => b.id - a.id);
+      const output: RecordRow[] = [];
+      for (let i = 0; i < list.length; i += 4) {
         if (!active) return;
-        if (!row.problemSlug || row.code === undefined) {
-          const record = await api.submission(row.id);
-          row.problemSlug = record.problemSlug;
-          row.code = record.code;
-        }
-      }
-      if (active)
-        set(
-          list
-            .filter((r) => !slug || r.problemSlug === slug)
-            .sort((a, b) => b.id - a.id),
+        const batch = await Promise.all(
+          list.slice(i, i + 4).map(async (row) => {
+            if (row.problemSlug && row.code !== undefined) return row;
+            return { ...row, ...(await api.submission(row.id)) };
+          }),
         );
+        output.push(...batch.filter((r) => !slug || r.problemSlug === slug));
+        if (active && output.length) set([...output]);
+      }
+      if (active) set(output);
     }
     load().catch((e) => {
       if (active) fail(e.message);

@@ -42,6 +42,7 @@ export function Room({
 }) {
   const [text, setText] = useState(""),
     [error, setError] = useState("");
+  const [sending, send] = useState(false);
   const round = room.rounds.length - 1;
   const recent = room.rounds.findLastIndex((matches) =>
     matches.some((m) => m.seat >= 0),
@@ -53,6 +54,8 @@ export function Room({
   const left = Math.max(0, Math.ceil(((match?.end || 0) - room.now) / 1000));
   const active = match && !match.finished && round === index;
   async function chat(help: boolean) {
+    if (sending) return;
+    send(true);
     try {
       update(
         await request({
@@ -63,10 +66,12 @@ export function Room({
           text: help ? "Could I get a hint?" : text,
         }),
       );
-      if (!help) setText("");
+      if (!help) setText((previous) => (previous === text ? "" : previous));
       setError("");
     } catch (e) {
       setError(String(e));
+    } finally {
+      send(false);
     }
   }
   return (
@@ -205,13 +210,14 @@ export function Room({
               onChange={(e) => setText(e.target.value)}
             />
             <div className="tools">
-              <button className="action" disabled={!text.trim()}>
+              <button className="action" disabled={sending || !text.trim()}>
                 Send
               </button>
               {active && (
                 <button
                   type="button"
                   className="action"
+                  disabled={sending}
                   onClick={() => chat(true)}
                 >
                   Ask for help

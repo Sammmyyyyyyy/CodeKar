@@ -1,17 +1,17 @@
 # CodeKar frontend migration
 
 ## Checkpoint
-- cc2a272 — 0.1. React navbar, Settings, guest menu, shared headings and theme transition complete. Keep these. Typed router and component migration pending.
+- cc2a272 — 0.1. React navbar, Settings, guest menu, shared headings and theme transition complete. Keep these. See later checkpoints for migration status.
 - 0.2 — Playwright baseline. Run npm run baseline with Spring on 8094. Screenshots are ignored locally. Check home, login, signup, practice, dashboard, profile, history, battles, room, tournaments and editor. Desktop and mobile in both themes, reduced motion, fixed clock. Check CSP, no console errors, no guest API calls, lazy Monaco.
 
 ## Output path inventory before Vite
 - Spring pom.xml copies frontend/index.html, css/**, js/** and assets/** to classpath static. Local 8094 uses the frontend file directory first. SecurityConfig allows those paths and restricts scripts, connections and workers to self.
 - Deployment build-site.mjs copies those same paths into dist and marks html data-preview when CODEKAR_API_ORIGIN is absent. vercel.mjs runs node build-site.mjs, serves dist and conditionally rewrites /api. No changes there.
-- index.html loads css/site.css and module entry. build.mjs generates js/contracts.js, Monaco JS/CSS, worker, notices and app bundle. Monaco resolves editorWorker.js relative to assets/monaco.js.
+- index.html loads css/site.css and module entry. build.mjs generates js/contracts.js, Monaco JS/CSS, worker and notices. Vite generates the app bundle. Monaco resolves editorWorker.js relative to assets/monaco.js.
 - Spring ArenaController starts ../frontend/arena/worker.mjs and grade.mjs from backend. Node uses cases, sandbox and native runtime files outside served paths. Preserve these and tests importing js/api.js and js/guest.js.
 - Keep stable public paths. Git history supplies each entry's own hash via git log --oneline -- PROGRESS.md. Record the previous hash in each next checkpoint.
 
-Open issues: hosted auth and Google unavailable, guest scores simulated. Next: 0.3 tooling.
+Open issues: hosted auth and Google unavailable, guest scores simulated. See latest entry below.
 After 9689e7f - 0.3 Set up strict TypeScript and Vite with stable build paths. Fixed missing React runtime in Vite JSX. Checks passed. Next: 0.4 Spring verification.
 After 087c92a - 0.4 Verify production output under Spring CSP. 44 captures including lazy editor and guest mode. Run node baseline.mjs checks to repeat. Checks passed. Next: 1 typed shell.
 After ab4b6cd - 1 Type the existing navigation and validate hash routes. Converted Navbar, PageHeader and theme in place. Reject invalid studio links. Checks passed. Next: 2A Practice.
@@ -28,3 +28,4 @@ After 290307c - 5 Type the existing progress dashboard and activity metrics. Ext
 After 9d46a80 - 6 Clarify tournament rounds and test both bracket sizes. Fixed final winner label and incorrect rotating problem text on guest events. Checks passed. Next: 7 profile.
 After 9661e9e - 7 Type profile and add public card preview. Removed Profile from views.jsx. Card is local and guest badges are labelled. Checks passed. Next: 8 auth and routing.
 After ea32da3 - 8 Move auth and session routing to React and remove legacy controller. Removed js/script.js, App.jsx, arena.jsx and views.jsx after switching index and Vite and verifying no remaining source imports. Stale login responses cannot replace an active session. Checks passed. Next: 9 final verification.
+After 6939bba - 9 Finish mobile, keyboard, session and draft regression checks. Removed stale problem counter and history summary styles after the table migration. Fixed wrapping, radio keyboard groups, duplicate chat sends and guest exit. Checks passed. Next: final capture audit.

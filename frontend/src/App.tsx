@@ -59,7 +59,7 @@ function App() {
   const auth = page === "signup" || page === "login";
   const privatePage = !auth && page !== "home";
   useEffect(() => {
-    if (mode === "visitor" && privatePage) {
+    if (mode === "visitor" && privatePage && route === getRoute()) {
       guest.startGuest();
       change("guest");
     }
@@ -71,7 +71,9 @@ function App() {
   }, [route, page, privatePage, auth, mode]);
   useEffect(() => {
     const expire = () => {
-      target.current = getRoute();
+      target.current = ["login", "signup", "guest", "home"].includes(getRoute())
+        ? "problems"
+        : getRoute();
       warn(false);
       tell("Your session expired. Log in again to continue.");
       change("visitor");

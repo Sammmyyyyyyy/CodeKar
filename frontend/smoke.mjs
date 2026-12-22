@@ -88,6 +88,33 @@ try {
   await page.getByLabel("Verdict filter").selectOption("UNGRADED");
   await page.locator("#records tbody button").first().click();
   await page.locator("#records pre").waitFor();
+  await page.goto(base + "#problem/two-sum");
+  await page.locator("#monaco .view-lines").waitFor();
+  await page.locator("#monaco .view-line").first().click();
+  await page.keyboard.press("Control+a");
+  await page.keyboard.insertText("draftMarker");
+  await page.getByText("Draft saved locally.").waitFor();
+  await page.locator("#lang").selectOption("PYTHON");
+  await expect(page.locator("#source")).not.toHaveValue("draftMarker");
+  await page.reload();
+  await expect(page.locator("#source")).toHaveValue("draftMarker");
+  await page.click(".profile-trigger");
+  page.once("dialog", (d) => d.accept());
+  await page.click("#logout");
+  await page.locator(".hero-title").waitFor();
+  await expect(page.locator(".profile-trigger")).toContainText("Account");
+  await page.goto(base + "#login");
+  await expect(page.locator(".google")).toBeDisabled();
+  await page.getByRole("button", { name: "Show password" }).click();
+  await expect(page.locator("#password")).toHaveAttribute("type", "text");
+  await page.goto(base + "#home");
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.locator(".guide footer").scrollIntoViewIfNeeded();
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(320);
+  await page.getByText("Is code really judged?").click();
+  await page.getByText(/Local accounts can run/).waitFor();
   expect(errors).toEqual([]);
 } finally {
   await browser.close();

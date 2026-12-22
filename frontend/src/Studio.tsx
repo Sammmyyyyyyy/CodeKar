@@ -110,7 +110,7 @@ export function Studio({ item, user, guest, api, children, submit }: Props) {
         ) : (
           <>
             <span className={item.difficulty}>{item.difficulty}</span>
-            <p>
+            <p id="limits">
               {item.timeLimitMs} ms · {item.memoryLimitMb} MB
             </p>
             <div id="statement">{item.statement}</div>
@@ -302,7 +302,7 @@ function Code({
         </button>
       </div>
       <div className="file-bar">
-        <span>solution.{ext}</span>
+        <span id="filename">solution.{ext}</span>
         <span>{code.length.toLocaleString()} / 50,000</span>
       </div>
       <div ref={host} id="monaco" hidden={!ready} />

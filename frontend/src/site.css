@@ -4,5 +4,5 @@
 @import "../css/shell.css";
 @import "../css/motion.css";
 @import "../css/arena.css";
-@source "./*.{jsx,tsx}";
+@source "./*.tsx";
 @import "../css/guest.css";
