@@ -218,7 +218,9 @@ export function Room({
                   type="button"
                   className="action"
                   disabled={sending}
-                  onClick={() => chat(true)}
+                  onClick={(e) => {
+                    if (e.detail < 2) chat(true);
+                  }}
                 >
                   Ask for help
                 </button>

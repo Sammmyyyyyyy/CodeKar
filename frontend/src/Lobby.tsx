@@ -76,7 +76,7 @@ export function Lobby({
           disabled={busy}
           onClick={() => event("quick")}
         >
-          {stats.sample ? "Play a sample match →" : "Find a local opponent →"}
+          {stats.sample ? "Play a sample match →" : "Find an opponent →"}
         </button>
       )}
       {tournament && (
@@ -85,7 +85,7 @@ export function Lobby({
           <p>
             {stats.sample
               ? "Play a simulated bracket."
-              : "Join the next local heat."}{" "}
+              : "Join the next open bracket."}{" "}
             {stats.sample
               ? "Sample events start with Mirror Check."
               : "The opening problem rotates each week or month."}{" "}
@@ -199,7 +199,7 @@ export function Lobby({
       </div>
       {error && <p role="alert">{error}</p>}
       <h2>Recent matches</h2>
-      <p>{stats.sample ? "Sample rooms" : "Local rooms"} · This session</p>
+      <p>{stats.sample ? "Sample rooms" : "Your rooms"} · This session</p>
       {recent.some((r) => r.size > 2 === tournament) ? (
         recent
           .filter((r) => r.size > 2 === tournament)
@@ -226,7 +226,7 @@ export function Lobby({
       ) : (
         <p>No recent matches yet.</p>
       )}
-      <h2>{stats.sample ? "Sample standings" : "Local standings"}</h2>
+      <h2>{stats.sample ? "Sample standings" : "Standings"}</h2>
       {stats.ranking.length ? (
         stats.ranking.map((r, i) => (
           <div key={i} className="timeRow">

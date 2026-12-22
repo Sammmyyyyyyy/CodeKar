@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 const features = [
   [
     "Practice",
-    "Pick your topic, dial in the difficulty and keep your drafts between sessions.",
+    "Choose a topic and difficulty. Your drafts stay in this browser.",
     "problems",
   ],
   [
@@ -104,7 +104,8 @@ export function Guide({ paused }: { paused: boolean }) {
         <section>
           <h2>Tournaments</h2>
           <p>
-            Four players, two rounds. Eight players, three rounds. One champion.
+            Invite four or eight players. Winners move on to a new problem each
+            round. Try a sample bracket in Guest Mode.
           </p>
           <a href="#tournaments">Explore brackets →</a>
         </section>
@@ -113,7 +114,7 @@ export function Guide({ paused }: { paused: boolean }) {
           {[
             [
               "Is an account needed?",
-              "Guest Mode opens every page with sample data. Local multiplayer requires an account.",
+              "Explore with sample data in Guest Mode. To play together, both players need accounts on the same server.",
             ],
             [
               "Which languages can I use?",
@@ -121,7 +122,7 @@ export function Guide({ paused }: { paused: boolean }) {
             ],
             [
               "Is code really judged?",
-              "Local accounts can run supported problems against test cases. Guest Mode and the hosted preview simulate matches and save ungraded attempts.",
+              "Local accounts can run supported problems against test cases. Guest battles are simulated and guest attempts are ungraded.",
             ],
           ].map(([q, a]) => (
             <details key={q}>

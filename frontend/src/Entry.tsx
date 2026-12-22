@@ -17,22 +17,16 @@ export function Hero({ motion }: { motion: Motion }) {
         </h1>
         <p className="hero-description">
           {preview
-            ? "Practice in five languages. Try a simulated battle or chase a new badge."
+            ? "Practice in five languages. Try a battle against a simulated opponent."
             : "Practice DSA. Race a friend. Trade hints when you get stuck."}
         </p>
         <div className="hero-actions">
           <a href="#problems" className="btn-primary">
             Start practicing →
           </a>
-          {preview ? (
-            <a href="#history" className="btn-secondary">
-              View submissions
-            </a>
-          ) : (
-            <a href="#battles" className="btn-secondary">
-              1v1 battles
-            </a>
-          )}
+          <a className="btn-secondary" href="#battles">
+            Try a battle
+          </a>
         </div>
       </div>
     </section>
@@ -101,7 +95,7 @@ export function Account({
         <h1 id="auth-title">{signup ? "Create account" : "Welcome back."}</h1>
         <p id="intro">
           {preview
-            ? "Account preview · Sign-in is unavailable here. Continue as a guest to explore every page."
+            ? "Sign-in is unavailable on this preview. Continue as a guest."
             : signup
               ? "Choose a username with letters, numbers or underscores."
               : "Log in to pick up where you left off."}
