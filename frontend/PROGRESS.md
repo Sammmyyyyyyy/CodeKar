@@ -21,3 +21,4 @@ After 13ad182 - 2B Move editor into React with isolated drafts and submission ta
 After 630c22b - 3A Manage the Tokyo canvas and animation lifecycle with React. Retired js/motion.js after removing the only import. Dispose timers and observers on route changes. Checks passed. Next: 3B landing sections.
 After 630c22b - 3A Manage the Tokyo canvas and animation lifecycle with React. Retired js/motion.js after removing the only import. Dispose timers and observers on route changes. Checks passed. Next: 3B landing sections.
 After aac7fed - 3B Add landing walkthrough and real guest screenshots in both themes. Removed superseded Guide markup and glyph effects. Regenerate images with node showcase.mjs. Checks passed. Next: 4A recent matches.
+After d4de995 - 4A Type the room lobby and retain recent matches per session. Lobby moved out of views.jsx. Recent rooms store summaries only. Checks passed. Next: 4B match room.

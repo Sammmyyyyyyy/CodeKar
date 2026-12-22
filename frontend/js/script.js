@@ -4,7 +4,7 @@ if (location.port === "5500" && ["localhost", "127.0.0.1"].includes(location.hos
 }
 import * as server from "./api.js";
 import * as guest from "./guest.js";
-import {show,display,parseHash} from "./arena.js";
+import {show,display,parseHash,remember} from "./arena.js";
 
 import {contracts} from "./contracts.js";
 const preview=document.documentElement.dataset.preview==="true";
@@ -34,7 +34,7 @@ let registered=false, expired=false;
 let revision=0, target="problems", catalog=[], current;
 const saved=new Set();
 
-let room=null, stats={attempts:[]}, poll, generation=0;
+let recent=[],room=null, stats={attempts:[]}, poll, generation=0;
 let arenaReady=true;
 const extraPages=["dashboard","battles","tournaments","profile"];
 const protectedPages=["problems","studio","history",...extraPages];
@@ -46,7 +46,7 @@ async function request(payload){
     return response;
 }
 function clearArena(){
-    generation++;
+    generation++;recent=[];
 
     arenaReady=true;
     stats={attempts:[]};
@@ -60,7 +60,7 @@ function renderExtra(){
         return;
     }
     const inRoom=room && page===(room.size>2?"tournaments":"battles");
-    const props={room,request,catalog,stats,update:updateRoom,join:next=>{
+    const props={recent,room,request,catalog,stats,update:updateRoom,join:next=>{
         updateRoom(next);
         location.hash=next.size>2?"tournaments":"battles";
     }};
@@ -73,7 +73,7 @@ function myMatch(){
 }
 function updateRoom(next){
     clearTimeout(poll);
-    room=next;
+    room=next;if(next)recent=remember(recent,next);
     $("connection").textContent="";
     renderExtra();
     if(!next)return;

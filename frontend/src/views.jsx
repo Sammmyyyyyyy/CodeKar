@@ -1,3 +1,4 @@
+import {Lobby} from "./Lobby";
 import {Studio} from "./Studio";
 import {Practice} from "./Practice";
 import {PageHeader} from "./PageHeader";
@@ -79,52 +80,6 @@ function Dashboard({stats,catalog}){
     <h2>Time by problem</h2>
     {catalog.map(p=><a className="timeRow" key={p.slug} href={"#problem/"+p.slug}>{p.title}<span>{solved.has(p.slug)?"Solved":tried.has(p.slug)?"Attempted":"Unsolved"}</span>{duration(seconds(rows.filter(a=>a.slug===p.slug)))}</a>)}
     <p>Time counts visible editor sessions up to each graded submission. Idle time over a minute is excluded.</p>
-  </>;
-}
-function Lobby({tournament,request,catalog,stats,join}){
-  const [error,setError]=useState(""),[busy,setBusy]=useState(false);
-  async function event(series){
-    setBusy(true);setError("");
-    try {join(await request({action:"event",series}))}
-    catch(e){setError(e.message)}finally{setBusy(false)}
-  }
-  async function send(e){
-    e.preventDefault();
-    const data=Object.fromEntries(new FormData(e.currentTarget));
-    setBusy(true);setError("");
-    try{
-      join(await request(data.room?{action:"join",room:data.room.trim().toUpperCase()}:
-        {...data,action:"create",size:Number(data.size),minutes:Number(data.minutes)}));
-    }catch(e){setError(e.message)}finally{setBusy(false)}
-  }
-  return <>
-    <PageHeader label={(tournament?"Knockout series":"Head to head")+" · "+stats.name} title={tournament?"Tournaments":"1v1 battles"}/>
-    {stats.sample&&<div className="sample-note">Guest mode · Simulated opponents, chat and results</div>}
-    <p>{tournament?"Run a four- or eight-player bracket. Each round brings a new problem.":"Same problem. Same clock. Ask your opponent for a hint whenever you need one."}</p>
-    {!tournament&&<button className="action primary" disabled={busy} onClick={()=>event("quick")}>{stats.sample?"Play a sample match →":"Find a local opponent →"}</button>}
-    {tournament&&<article className="panel"><h2>Open events</h2>
-      <p>{stats.sample?"Play a simulated bracket.":"Join the next local heat."} The opening problem rotates each week or month. Rounds last 15 minutes.</p>
-      <div className="tools"><button className="action" disabled={busy} onClick={()=>event("weekly")}>Weekly Sprint · 4 players</button>
-      <button className="action" disabled={busy} onClick={()=>event("monthly")}>Monthly Masters · 8 players</button></div></article>}
-    <div className="my-6 grid gap-4 md:grid-cols-2">
-      <form className="panel" onSubmit={send}>
-        <h2>{tournament?"Host a private cup":"Challenge a friend"}</h2>
-        {tournament?<><label>Event or college name<input name="title" required maxLength="50" placeholder="Friday campus cup"/></label>
-          <label>Players<select name="size"><option>4</option><option>8</option></select></label></>:<input type="hidden" name="size" value="2"/>}
-        <label>Opening problem<select name="slug">{catalog.filter(p=>contracts[p.slug]).map(p=><option key={p.slug} value={p.slug}>{p.title} · {p.difficulty}</option>)}</select></label>
-        <label>Round length<select name="minutes" defaultValue="15">{[5,15,30].map(n=><option value={n} key={n}>{n} minutes</option>)}</select></label>
-        <button className="action primary" disabled={busy}>Create room →</button>
-      </form>
-      <div><form className="panel" onSubmit={send}><h2>Join with a code</h2>
-        <label>Room code<input name="room" required maxLength="8" pattern="[a-fA-F0-9]{8}" placeholder="8 characters"/></label>
-        <button className="action" disabled={busy}>Join room →</button>
-        <p>{stats.sample?"Try CAFE2026 for a sample room. Opponents and results are simulated.":"Share your code with a signed-in player."}</p></form>
-        <article className="panel"><h2>Match rules</h2><p>{stats.sample?"Save an attempt to preview a win. No code is graded.":"Any of the five languages. First full pass wins."} At timeout the most tests passed wins. Ties {tournament?"extend the round by two minutes.":"end in a draw."}</p></article>
-      </div>
-    </div>
-    {error&&<p role="alert">{error}</p>}
-    <h2>{stats.sample?"Sample standings":"Local standings"}</h2>
-    {stats.ranking.length?stats.ranking.map((r,i)=><div key={i} className="timeRow">#{i+1} {r.name}<span>{r.wins} wins</span>{i===0?"Champion":""}</div>):<p>Win a battle or tournament to appear here.</p>}
   </>;
 }
 function Room({room,request,update,compact}){
