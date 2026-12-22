@@ -11,25 +11,6 @@ const preview=document.documentElement.dataset.preview==="true";
 let api = server;
 const $ = id => document.getElementById(id);
 const form=$("credentials");
-const languages={JS:["JavaScript","js"],PYTHON:["Python","py"],JAVA:["Java","java"],CPP:["C++","cpp"],C:["C","c"]};
-function node(tag,text,css=""){
-    const el=document.createElement(tag);
-    el.textContent=text;
-    el.className=css;
-    return el;
-}
-function loading(el, message) {
-    const status=node("span", message, "loading");
-    status.setAttribute("role","status");
-    el.replaceChildren(status);
-}
-function failure(el, error, retry) {
-    const button = node("button", "Try again", "action");
-    button.onclick = retry;
-    const message=node("p", error.message);
-    message.setAttribute("role","alert");
-    el.replaceChildren(message, button);
-}
 let registered=false, expired=false;
 let revision=0, target="problems", catalog=[], current;
 const saved=new Set();
@@ -101,7 +82,7 @@ function resetPrivateData(){
         ? location.hash.slice(1) : "problems";
     saved.clear();
     current=null;
-    $("records").replaceChildren();
+    show("archive",null);
     form.reset();
     location.replace("#login");
 }
@@ -155,7 +136,7 @@ form.onsubmit=async event=>{
             if(version!==revision){server.clearSession();return;}
             if(api===guest){
                 guest.clearSession();api=server;clearArena();saved.clear();
-                current=null;$("records").replaceChildren();
+                current=null;show("archive",null);
             }
             form.reset();
             location.hash=target;
@@ -167,47 +148,6 @@ form.onsubmit=async event=>{
         $("authenticate").textContent=location.hash==="#signup"?"Create account":"Log in";
     }
 };
-
-async function loadHistory(version){
-    const list=$("records");
-    loading(list,"Loading submissions…");
-    const rows=await api.history();
-    if(version!==revision)return;
-    list.replaceChildren();
-    for(const item of rows.sort((a,b)=>b.id-a.id)){
-        const details=node("details","");
-        const stamp=item.createdAt?new Date(item.createdAt).toLocaleString():"";
-        const label=node("summary","");
-        label.append(node("strong","#"+item.id),node("span",languages[item.language]?.[0]||item.language),
-            node("time",stamp),node("span",item.verdict,"verdict"));
-        const content=node("div","");
-        let loaded=false;
-        details.append(label,content);
-        list.append(details);
-        details.ontoggle=async()=>{
-            if(!details.open || loaded)return;
-            loaded=true;
-            loading(content,"Loading code…");
-            try{
-                const record=await api.submission(item.id);
-                if(version!==revision)return;
-                const link=node("a","Open problem · "+record.problemSlug);
-                if(api.validSlug(record.problemSlug))link.href="#problem/"+record.problemSlug;
-                content.replaceChildren(link,node("pre",record.code));
-            }catch(error){
-                loaded=false;
-                if(version===revision)failure(content,error,()=>details.ontoggle());
-            }
-        };
-    }
-    if(!rows.length){
-        const link=node("a","Browse problems →","action primary");
-        link.href="#problems";
-        const empty=node("div","","empty");
-        empty.append(node("strong","No submissions yet"),node("p","Your saved solutions will appear here."),link);
-        list.append(empty);
-    }
-}
 
 async function submitCode(code,language,seconds){
  const {slug}=current,m=myMatch(),playing=m&&!m.finished&&m.slug===slug,session=generation;
@@ -248,7 +188,7 @@ async function route(){
         location.replace("#problems");
         return;
     }
-    current=null;show("studio",null);
+    current=null;show("studio",null);show("archive",null);
     document.querySelector("#history > p").textContent=api===guest
         ?"Guest mode · Sample history and your ungraded attempts reset on refresh or exit."
         :"Open a submission to see your code. Pending solutions are saved but haven’t been graded.";
@@ -303,11 +243,11 @@ async function route(){
             if(section==="problems") show("practice","practice",{ready:arenaReady,guest:api===guest,rows:rows.map(p=>({...p,status:stateOf(p.slug),topic:contracts[p.slug]?.topic||"Other"}))});
             renderExtra();
         }else if(section==="studio") await openProblem(path.slice(8),version);
-        else if(section==="history")await loadHistory(version);
+        else if(section==="history")show("archive","history",{api});
     }catch(error){
         if(version!==revision)return;
         if(extraPages.includes(section)||section==="problems")show(section==="problems"?"practice":"extra","error",{message:error.message,retry:route});
-        else if(section==="studio")show("studio","error",{message:error.message,retry:route});else failure($("records"),error,route);
+        else if(section==="studio")show("studio","error",{message:error.message,retry:route});
     }
 }
 window.addEventListener("hashchange",route);

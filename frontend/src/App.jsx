@@ -57,7 +57,7 @@ function History({page}){
         <img className="glyph" width="40" height="40" alt="" src="assets/disk.svg"/>
         <PageHeader label="Code archive" title="My submissions"/>
         <p>Open a submission to see your code. Pending solutions are saved but haven’t been graded.</p>
-        <div id="records" className="panel" aria-label="Submission history" role="region"></div>
+        <Outlet name="archive"/>
     </section>);
 }
 

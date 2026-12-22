@@ -1,3 +1,4 @@
+import {History} from "./History";
 import {Room} from "./Room";
 import {Lobby} from "./Lobby";
 import {Studio} from "./Studio";
@@ -94,6 +95,6 @@ export function Outlet({name}){
   return view;
 }
 export function show(id,page,props){
-  const element=page==="studio"?<Studio key={props.item.slug} {...props}>{props.match&&<Room {...props.match} compact/>}</Studio>:page==="practice"?<Practice {...props}/>:page==="profile"?<Profile {...props}/>:page==="loading"?<p role="status">Loading…</p>:page==="error"?<p role="alert">{props.message} <button className="action" onClick={props.retry}>Retry</button></p>:page==="dashboard"?<Dashboard {...props}/>:page==="room"?<Room {...props}/>:page?<Lobby key={page} {...props} tournament={page==="tournaments"}/>:null;
+  const element=page==="history"?<History {...props}/>:page==="studio"?<Studio key={props.item.slug} {...props}>{props.match&&<Room {...props.match} compact/>}</Studio>:page==="practice"?<Practice {...props}/>:page==="profile"?<Profile {...props}/>:page==="loading"?<p role="status">Loading…</p>:page==="error"?<p role="alert">{props.message} <button className="action" onClick={props.retry}>Retry</button></p>:page==="dashboard"?<Dashboard {...props}/>:page==="room"?<Room {...props}/>:page?<Lobby key={page} {...props} tournament={page==="tournaments"}/>:null;
   outlets.get(id)(element);
 }
