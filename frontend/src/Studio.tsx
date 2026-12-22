@@ -66,6 +66,13 @@ export function Studio({
 }: Props) {
   const { slug } = item;
   const [history, tab] = useState(false);
+  const [reviewMode, setReviewMode] = useState(() => {
+    try {
+      return sessionStorage.getItem("codekar:review-slug") === slug;
+    } catch {
+      return false;
+    }
+  });
   const [mobileTab, setMobileTab] = useState<"problem" | "code" | "result">(
     "code",
   );
@@ -96,7 +103,9 @@ export function Studio({
   const key = draftKey(guest ? "guest" : "account:" + user, slug, lang);
   const initial = () =>
     Object.hasOwn(contracts, slug) ? starter(slug, lang) : "";
-  const [code, set] = useState<string>(() => readDraft(key, initial()));
+  const [code, set] = useState<string>(() =>
+    reviewMode ? initial() : readDraft(key, initial()),
+  );
   const [message, notify] = useState(
     guest
       ? "Preview: code isn't graded here. Drafts stay in this browser."
@@ -109,11 +118,11 @@ export function Studio({
     const nextInitial = Object.hasOwn(contracts, slug)
       ? starter(slug, lang)
       : "";
-    const loaded = readDraft(key, nextInitial);
+    const loaded = reviewMode ? nextInitial : readDraft(key, nextInitial);
     current.current = loaded;
     set(loaded);
     sync.current?.(loaded);
-  }, [key, slug, lang]);
+  }, [key, slug, lang, reviewMode]);
 
   useEffect(() => {
     title.current?.focus({ preventScroll: true });
@@ -174,6 +183,10 @@ export function Studio({
   function edit(s: string) {
     current.current = s;
     set(s);
+    if (reviewMode) {
+      notify("Review mode · Old draft kept safely.");
+      return;
+    }
     notify(
       saveDraft(key, s)
         ? "Draft saved locally."
@@ -259,6 +272,14 @@ export function Studio({
       const result = await submit(code, lang, spent.current);
       const runtimeMs = Math.max(1, Math.round(performance.now() - started));
       spent.current = 0;
+      if (reviewMode) {
+        setReviewMode(false);
+        try {
+          sessionStorage.removeItem("codekar:review-slug");
+        } catch {
+          /* ignore */
+        }
+      }
       tab(false);
       if (guest) {
         setRunOutcome({
@@ -387,17 +408,24 @@ export function Studio({
       >
         <article className="panel studio-left">
           <div className="tools compact-tabs">
-            {["Description", "Submissions"].map((t, i) => (
-              <button
-                key={t}
-                type="button"
-                className="action"
-                aria-pressed={history === !!i}
-                onClick={() => tab(!!i)}
-              >
-                {t}
-              </button>
-            ))}
+            {["Description", ...(reviewMode ? [] : ["Submissions"])].map(
+              (t, i) => (
+                <button
+                  key={t}
+                  type="button"
+                  className="action"
+                  aria-pressed={history === !!i}
+                  onClick={() => tab(!!i)}
+                >
+                  {t}
+                </button>
+              ),
+            )}
+            {reviewMode && (
+              <span className="preview-note">
+                Review mode · Submissions &amp; hints hidden until submit
+              </span>
+            )}
           </div>
           <h1 ref={title} tabIndex={-1} id="title">
             {item.title}

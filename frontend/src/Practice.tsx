@@ -1,5 +1,6 @@
 import { Fragment, useMemo, useState } from "react";
 import { guides, startHereSlugs } from "./hints";
+import { readRevisionQueue, sampleRevisionQueue, toDateKey } from "./revision";
 
 export type Problem = { title: string; slug: string; difficulty: string };
 type Row = Problem & { topic: string; status: string };
@@ -36,10 +37,12 @@ export function Practice({
   rows,
   guest,
   ready,
+  user = "",
 }: {
   rows: Row[];
   guest: boolean;
   ready: boolean;
+  user?: string;
 }) {
   const [filters, set] = useState({
     topic: "",
@@ -69,10 +72,40 @@ export function Practice({
     });
   };
 
-  const openProblem = (slug: string) => {
+  const openProblem = (slug: string, review = false) => {
     saveLastProblem(slug);
+    try {
+      if (review) sessionStorage.setItem("codekar:review-slug", slug);
+      else sessionStorage.removeItem("codekar:review-slug");
+    } catch {
+      /* ignore */
+    }
     location.hash = "problem/" + slug;
   };
+
+  const today = toDateKey();
+  const revisionMap = useMemo(
+    () =>
+      guest ? sampleRevisionQueue(today) : readRevisionQueue("account:" + user),
+    [guest, user, today],
+  );
+  const dueItems = Object.values(revisionMap)
+    .filter((e) => e.stage < 3 && e.dueDate <= today)
+    .map((e) => ({
+      ...e,
+      title: rows.find((r) => r.slug === e.slug)?.title || e.slug,
+    }));
+  const upcomingItems = Object.values(revisionMap)
+    .filter((e) => e.stage < 3 && e.dueDate > today)
+    .sort((a, b) => a.dueDate.localeCompare(b.dueDate))
+    .slice(0, 4)
+    .map((e) => ({
+      ...e,
+      title: rows.find((r) => r.slug === e.slug)?.title || e.slug,
+    }));
+  const masteredCount = Object.values(revisionMap).filter(
+    (e) => e.stage === 3,
+  ).length;
 
   const topics = useMemo(() => [...new Set(rows.map((p) => p.topic))], [rows]);
   const statuses = useMemo(
@@ -127,6 +160,38 @@ export function Practice({
         </p>
 
         <div className="practice-quick" aria-label="Quick start">
+          <div className="quick-card revision-card">
+            <small>
+              {guest ? "Revision queue · Sample" : "Revision queue"}
+              {masteredCount > 0 ? ` · ${masteredCount} mastered` : ""}
+            </small>
+            <strong>Due today ({dueItems.length})</strong>
+            <div className="revision-links">
+              {dueItems.length > 0 ? (
+                dueItems.slice(0, 2).map((item) => (
+                  <button
+                    key={item.slug}
+                    type="button"
+                    className="revision-btn"
+                    onClick={() => openProblem(item.slug, true)}
+                  >
+                    Review {item.title} →
+                  </button>
+                ))
+              ) : (
+                <span className="quick-muted">Nothing due today</span>
+              )}
+              {upcomingItems.length > 0 && (
+                <span className="quick-muted">
+                  Next:{" "}
+                  {upcomingItems
+                    .slice(0, 2)
+                    .map((u) => `${u.title} (${u.dueDate.slice(5)})`)
+                    .join(", ")}
+                </span>
+              )}
+            </div>
+          </div>
           {potd && (
             <button
               type="button"

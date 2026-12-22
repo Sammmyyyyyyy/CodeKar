@@ -27,6 +27,11 @@ import {
   type RoomRequest,
 } from "./types";
 import { parseHash, type Route } from "./router";
+import {
+  readRevisionQueue,
+  writeRevisionQueue,
+  recordReviewResult,
+} from "./revision";
 import * as server from "../js/api.js";
 import * as guest from "../js/guest.js";
 import { contracts } from "../js/contracts.js";
@@ -329,6 +334,13 @@ function Workspace({
           : "Saved in guest history · Code was not graded.";
       }
       if (result.verdict === "ACCEPTED") onCelebrate();
+      const userKey = "account:" + api.username;
+      const updatedQueue = recordReviewResult(
+        readRevisionQueue(userKey),
+        slug,
+        result.verdict === "ACCEPTED",
+      );
+      writeRevisionQueue(userKey, updatedQueue);
       return (
         result.verdict.replaceAll("_", " ") +
         " · " +
@@ -398,6 +410,7 @@ function Workspace({
         <Practice
           guest={sample}
           ready={!!stats}
+          user={api.username}
           rows={catalog.map((p) => {
             const attempts = stats?.attempts.filter((a) => a.slug === p.slug);
             return {

@@ -606,3 +606,13 @@ button.signal-lamp{padding:0;cursor:pointer}
   .col-topic { display: none; }
   .hint-toggle { display: none; }
 }
+
+.revision-card { cursor: default; }
+.revision-card:hover { border-color: var(--border); background: var(--surface); }
+.revision-links { display: flex; flex-direction: column; gap: 4px; width: 100%; }
+.revision-btn {
+  padding: 0; border: 0; background: transparent; color: var(--primary-color);
+  font: 600 12px var(--mono); text-align: left; cursor: pointer;
+}
+.revision-btn:hover { text-decoration: underline; }
+.quick-muted { font: 12px var(--mono); color: var(--mute); }
