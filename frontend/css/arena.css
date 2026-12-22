@@ -23,7 +23,30 @@
 #match .scores{grid-template-columns:repeat(auto-fit,minmax(min(128px,100%),1fr))}
 #example{font:13px/1.7 var(--mono);color:var(--peach)}
 #connection{color:var(--primary-color);text-align:center}
+.how-steps{list-style:none;padding:0;margin:18px 0 24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.how-steps li{border:1px solid var(--border);border-radius:10px;padding:14px 16px;background:var(--surface);display:flex;flex-direction:column;gap:4px}
+.how-steps strong{font:600 14px var(--mono);color:var(--primary-color)}
+.how-steps span{font-size:14px;color:var(--mute)}
+.match-trains{display:grid;gap:10px;margin:12px 0;padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:var(--bg)}
+.train-lane{display:grid;grid-template-columns:minmax(130px,auto) 1fr;align-items:center;gap:12px}
+.train-label{font:600 12px var(--mono);color:var(--ink);white-space:nowrap}
+.train-track{position:relative;height:14px;border-bottom:2px dashed var(--border)}
+.train-runner{position:absolute;bottom:1px;transform:translateX(-50%);width:26px;height:13px;color:var(--ink)}
+.train-runner svg{width:26px;height:13px;display:block}
+@media(prefers-reduced-motion:no-preference){.train-runner{transition:left .4s ease}}
+.match-compact-strip{border-top:1px solid var(--border);margin-top:14px;padding-top:12px}
+.match-strip-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.match-clock{font:600 15px var(--mono);color:var(--primary-color)}
+.match-end-banner{border:1px solid var(--primary-color);border-radius:10px;padding:12px 16px;background:var(--bg);margin:12px 0}
+.chat-drawer{position:fixed;top:76px;right:0;bottom:0;width:min(360px,92vw);z-index:20;background:var(--surface);border-left:1px solid var(--border);box-shadow:-12px 0 36px #0005;padding:18px;overflow:auto}
+.chat-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.chat-drawer-head h3{margin:0}
+.chat-subtitle,.empty-chat{font-size:13px;color:var(--mute)}
+.match-chat-inline{margin-top:18px}
+.match-chat-inline .chat-drawer-head .icon-btn{display:none}
 @media(max-width:760px){
  .bars{gap:2px}
  .timeRow,.topicLine{font-size:13px;gap:6px}
+ .how-steps{grid-template-columns:1fr}
+ .train-lane{grid-template-columns:1fr;gap:4px}
 }

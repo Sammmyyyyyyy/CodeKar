@@ -71,6 +71,22 @@ export function Lobby({
           : "Same problem. Same clock. Ask your opponent for a hint whenever you need one."}
       </p>
       {!tournament && (
+        <ol className="how-steps" aria-label="How it works">
+          <li>
+            <strong>1. Create or join</strong>
+            <span>Start a room or enter a friend&apos;s code.</span>
+          </li>
+          <li>
+            <strong>2. Solve</strong>
+            <span>Race on the same problem and clock.</span>
+          </li>
+          <li>
+            <strong>3. Trade hints</strong>
+            <span>Ask for a nudge mid-match and compare after.</span>
+          </li>
+        </ol>
+      )}
+      {!tournament && (
         <button
           className="action primary"
           disabled={busy}
