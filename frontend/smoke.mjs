@@ -75,6 +75,19 @@ try {
   await page.goto(base + "#battles");
   await page.getByText("Leave view").click();
   await page.getByText(/Rooftop duel/).waitFor();
+  await page.goto(base + "#tournaments");
+  for (const [event, count] of [
+    ["Weekly Sprint", 2],
+    ["Monthly Masters", 4],
+  ]) {
+    await page.getByText(event, { exact: false }).first().click();
+    await expect(page.locator(".bracket p")).toHaveCount(count);
+    await page.getByText("Leave view").click();
+  }
+  await page.goto(base + "#history");
+  await page.getByLabel("Verdict filter").selectOption("UNGRADED");
+  await page.locator("#records tbody button").first().click();
+  await page.locator("#records pre").waitFor();
   expect(errors).toEqual([]);
 } finally {
   await browser.close();

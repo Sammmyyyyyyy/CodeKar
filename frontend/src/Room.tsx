@@ -119,11 +119,21 @@ export function Room({
             !compact &&
             room.rounds.map((matches, i) => (
               <article key={i} className="panel bracket">
-                <h3>Round {i + 1}</h3>
+                <h3>
+                  Round {i + 1} / {Math.log2(room.size)} ·{" "}
+                  {matches.length === 1
+                    ? "Final"
+                    : matches.length === 2
+                      ? "Semifinals"
+                      : "Quarterfinals"}
+                </h3>
                 {matches.map((m, j) => (
                   <p key={j}>
                     {m.players.join(" vs ")} ·{" "}
-                    {m.winner ? m.winner + " advances" : "Playing"}{" "}
+                    {m.winner
+                      ? m.winner +
+                        (matches.length === 1 ? " wins" : " advances")
+                      : "Playing"}{" "}
                     {m.seat >= 0 && (
                       <button
                         className="action"

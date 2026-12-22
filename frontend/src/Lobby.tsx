@@ -86,8 +86,11 @@ export function Lobby({
             {stats.sample
               ? "Play a simulated bracket."
               : "Join the next local heat."}{" "}
-            The opening problem rotates each week or month. Rounds last 15
-            minutes.
+            {stats.sample
+              ? "Sample events start with Mirror Check."
+              : "The opening problem rotates each week or month."}{" "}
+            Rounds last 15 minutes. Four players play two rounds, eight play
+            three.
           </p>
           <div className="tools">
             <button
