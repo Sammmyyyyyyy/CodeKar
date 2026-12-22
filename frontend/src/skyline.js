@@ -1,23 +1,7 @@
-const hero=document.querySelector(".hero");
-const canvas=document.querySelector("#world");
+export function animate(canvas,home,paused){
 const c=canvas.getContext("2d");
-const pause=document.querySelector("#motion-toggle");
 const reduced=matchMedia("(prefers-reduced-motion: reduce)");
-const city=document.querySelector(".city");
-const auth=document.querySelector("#auth");
-const promptLabel=document.querySelector("#motivation");
-const prompts=["One problem closer.","Make it work. Then faster.","Small wins stack up.","Stuck? Trade a hint.","One more test case."];
-let promptIndex=0;
-setInterval(()=>{
-    if(hero.hidden||paused||reduced.matches||document.hidden)return;
-    promptLabel.style.opacity="0";
-    setTimeout(()=>{
-        if(!paused&&!reduced.matches)promptLabel.textContent=prompts[++promptIndex%prompts.length];
-        promptLabel.style.opacity="1";
-    },260);
-},6500);
-
-let active=false, paused=false, frame, last, elapsed=0;
+let active=false, frame, last, elapsed=0;
 const rain=Array.from({length:420},()=>[Math.random()*1900,Math.random()*980,Math.random()]);
 function rect(x,y,w,h,color){
     c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));
@@ -118,7 +102,7 @@ function train(t,day){
             }
         }
     }
-    if(auth.hidden){
+    if(home){
         const car=4.25-phase*.31;
         const x=project(distance+car*.31);
         if(car>0 && x<1470)ninja(t,x,rail(x)-height(x),height(x),car);
@@ -159,7 +143,7 @@ function skyline(t,day){
 function paint(t){
     const day=document.documentElement.dataset.theme==="light";
     c.clearRect(0,0,1672,941);
-    if(auth.hidden)skyline(t,day);
+    if(home)skyline(t,day);
     train(t,day);
     // Extend the loose end of the scarf in small pixel steps.
     for(let i=0;i<17;i++){
@@ -199,7 +183,7 @@ function paint(t){
 }
 function tick(now){
     if(now-last>=30){
-        elapsed+=Math.min(now-last,90)/1000*(auth.hidden?1:.5);
+        elapsed+=Math.min(now-last,90)/1000*(home?1:.5);
         last=now;paint(elapsed);
     }
     frame=requestAnimationFrame(tick);
@@ -207,34 +191,24 @@ function tick(now){
 function sync(){
     cancelAnimationFrame(frame);
     const still=paused||reduced.matches||!active||document.hidden;
-    hero.classList.toggle("still",still);
+
     paint(elapsed);
     last=performance.now();
     if(!still)frame=requestAnimationFrame(tick);
 }
-const guide=document.querySelector(".guide");
-const reveal=new IntersectionObserver(([entry])=>{
-    if(!entry.isIntersecting)return;
-    if(!paused && !reduced.matches)guide.classList.add("revealed");
-    reveal.disconnect();
-});
-reveal.observe(guide.querySelector("ol"));
-pause.onclick=()=>{
-    paused=!paused;
-    pause.textContent=paused?"â–¶":"â…¡";
-    pause.title=paused?"Play animation":"Pause animation";
-    pause.setAttribute("aria-label",pause.title);
-    sync();
-};
-// Reuse the skyline and its single animation loop across both routes.
-function placeScene(){
-    const stage=auth.hidden?hero:auth;
-    if(city.parentElement!==stage)stage.prepend(city,pause);
-    sync();
-}
-new MutationObserver(placeScene).observe(auth,{attributes:true,attributeFilter:["hidden"]});
-placeScene();
-new IntersectionObserver(([item])=>{active=item.isIntersecting;sync()}).observe(city);
-new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+
+const visibility=new IntersectionObserver(([entry])=>{active=entry.isIntersecting;sync()});
+visibility.observe(canvas);
+const theme=new MutationObserver(sync);
+theme.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 document.addEventListener("visibilitychange",sync);
 reduced.addEventListener("change",sync);
+sync();
+return ()=>{
+cancelAnimationFrame(frame);
+visibility.disconnect();
+theme.disconnect();
+document.removeEventListener("visibilitychange",sync);
+reduced.removeEventListener("change",sync);
+}
+}

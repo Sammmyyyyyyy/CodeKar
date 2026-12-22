@@ -18,3 +18,5 @@ After ab4b6cd - 1 Type the existing navigation and validate hash routes. Convert
 After 95ef0d1 - 2A Add responsive React practice table and filters. Replaced renderCatalog and its row styles. Sample room code uses crypto.randomUUID, explaining four capture differences. Checks passed. Next: 2B editor.
 After 13ad182 - 2B Move editor into React with isolated drafts and submission tabs. Replaced imperative editor and disposed Monaco model, observers and timers on unmount. Checks passed. Next: 3A canvas.
 After 13ad182 - 2B Move editor into React with isolated drafts and submission tabs. Replaced imperative editor and disposed Monaco model, observers and timers on unmount. Checks passed. Next: 3A canvas.
+After 630c22b - 3A Manage the Tokyo canvas and animation lifecycle with React. Retired js/motion.js after removing the only import. Dispose timers and observers on route changes. Checks passed. Next: 3B landing sections.
+After 630c22b - 3A Manage the Tokyo canvas and animation lifecycle with React. Retired js/motion.js after removing the only import. Dispose timers and observers on route changes. Checks passed. Next: 3B landing sections.

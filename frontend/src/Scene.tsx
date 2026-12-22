@@ -1,0 +1,72 @@
+import { useEffect, useRef, useState } from "react";
+import { animate } from "./skyline.js";
+export function Scene({
+  home,
+  paused,
+  toggle,
+}: {
+  home: boolean;
+  paused: boolean;
+  toggle: () => void;
+}) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  useEffect(() => animate(canvas.current!, home, paused), [home, paused]);
+  const label = paused ? "Play animation" : "Pause animation";
+  return (
+    <>
+      <div className="city" aria-hidden="true">
+        <img
+          className="night"
+          src="assets/midnight.png"
+          alt=""
+          fetchPriority="high"
+        />
+        <img className="day" src="assets/sunrise.png" alt="" />
+        <canvas ref={canvas} id="world" width="1672" height="941" />
+      </div>
+      <button
+        type="button"
+        id="motion-toggle"
+        aria-label={label}
+        title={label}
+        onClick={toggle}
+      >
+        {paused ? "▶" : "Ⅱ"}
+      </button>
+    </>
+  );
+}
+const prompts = [
+  "One problem closer.",
+  "Make it work. Then faster.",
+  "Small wins stack up.",
+  "Stuck? Trade a hint.",
+  "One more test case.",
+];
+export function Motivation({ paused }: { paused: boolean }) {
+  const [index, set] = useState(0);
+  const [fade, hide] = useState(false);
+  useEffect(() => {
+    if (paused) return;
+    const media = matchMedia("(prefers-reduced-motion: reduce)");
+    let timeout: number;
+    const timer = window.setInterval(() => {
+      if (document.hidden || media.matches) return;
+      hide(true);
+      timeout = window.setTimeout(() => {
+        if (!media.matches) set((i) => (i + 1) % prompts.length);
+        hide(false);
+      }, 260);
+    }, 6500);
+    return () => {
+      clearInterval(timer);
+      clearTimeout(timeout);
+      hide(false);
+    };
+  }, [paused]);
+  return (
+    <b id="motivation" style={{ opacity: fade ? 0 : 1 }}>
+      {prompts[index]}
+    </b>
+  );
+}

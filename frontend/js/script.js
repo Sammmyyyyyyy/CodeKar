@@ -5,7 +5,7 @@ if (location.port === "5500" && ["localhost", "127.0.0.1"].includes(location.hos
 import * as server from "./api.js";
 import * as guest from "./guest.js";
 import {show,display,parseHash} from "./arena.js";
-import "./motion.js";
+
 import {contracts} from "./contracts.js";
 const preview=document.documentElement.dataset.preview==="true";
 let api = server;

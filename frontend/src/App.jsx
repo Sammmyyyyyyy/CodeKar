@@ -1,20 +1,16 @@
+import {Scene,Motivation} from "./Scene";
 import {PageHeader} from "./PageHeader";
 import {Navbar} from "./Navbar";
 import React from "react";
 import {Outlet} from "./views.jsx";
 
 const preview=document.documentElement.dataset.preview==="true";
-function Hero({page}){
-  return (<section className="hero" hidden={page!=="home"}>
+function Hero({page,motion}){
+  return (<section className={motion.paused?"hero still":"hero"} hidden={page!=="home"}>
 
-        <div className="city" aria-hidden="true">
-            <img className="night" src="assets/midnight.png" alt="" fetchPriority="high"/>
-            <img className="day" src="assets/sunrise.png" alt=""/>
-            <canvas id="world" width="1672" height="941"></canvas>
-        </div>
-        <button type="button" id="motion-toggle" aria-label="Pause animation" title="Pause animation">Ⅱ</button>
+        {page==="home"&&<Scene home {...motion}/>}
         <div className="hero-content">
-            <div className="hero-badge"><span aria-hidden="true"></span><b id="motivation">One problem closer.</b></div>
+            <div className="hero-badge"><span aria-hidden="true"></span><Motivation paused={motion.paused||page!=="home"}/></div>
             <h1 className="hero-title"><strong>Less scroll.</strong> <span>More code.</span></h1>
             <p className="hero-description">{preview?"Practice in five languages. Try a simulated battle or chase a new badge.":"Practice DSA. Race a friend. Trade hints when you get stuck."}</p>
             <div className="hero-actions">
@@ -47,9 +43,9 @@ function Guide({page}){
     </section>);
 }
 
-function Account({page}){
+function Account({page,motion}){
   return (<section id="auth" hidden={page!=="auth"}>
-        <div className="auth-card">
+        {page==="auth"&&<Scene home={false} {...motion}/>}<div className="auth-card">
         <div className="ticket-line">
             <img width="36" height="36" src="assets/byte.svg" alt=""/>
             <span>Practice club</span>
@@ -86,15 +82,16 @@ function History({page}){
 }
 
 export function App({page,session}){
+  const [paused,pause]=React.useState(false);const motion={paused,toggle:()=>pause(v=>!v)};
   return <>
 <a className="skip" href="#main" id="skip" onClick={e=>{e.preventDefault();document.getElementById("main").focus()}}>Skip to content</a>
 <Navbar page={page} session={session}/>
 <main id="main" tabIndex="-1">
     <p id="expiry" role="status" hidden>Session ending soon. Download drafts before sign-out clears them.</p>
 
-    <Hero page={page}/>
+    <Hero motion={motion} page={page}/>
     <Guide page={page}/>
-    <Account page={page}/>
+    <Account motion={motion} page={page}/>
     <div id="connection" role="status"></div><section id="extra" className="page" hidden={!["dashboard","battles","tournaments","profile"].includes(page)}><Outlet name="extra"/></section>
     <Practice page={page}/>
     <Studio page={page}/>
