@@ -10,6 +10,7 @@ import { Guide } from "./Guide";
 import { Hero, Account } from "./Entry";
 import { Navbar } from "./Navbar";
 import { Fireworks } from "./Fireworks";
+import { TrainDoors } from "./TrainDoors";
 import { PageHeader } from "./PageHeader";
 import { Practice, type Problem } from "./Practice";
 import { Studio } from "./Studio";
@@ -174,6 +175,7 @@ function App() {
         )}
       </main>
       <Fireworks trigger={celebrate} paused={paused} />
+      <TrainDoors route={route} label={titles[page] ?? "Practice"} />
     </>
   );
 }

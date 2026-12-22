@@ -453,3 +453,26 @@ details[open] summary{color:var(--primary-color)}
 .signal-lamp.grey{background:var(--border);border-color:var(--border);box-shadow:none}
 button.signal-lamp{padding:0;cursor:pointer}
 .signal-detail{margin-bottom:8px}
+
+.train-pass{border:2px solid var(--border);background:linear-gradient(135deg,var(--surface),var(--bg))}
+.pass-rank{font:600 13px var(--mono);color:var(--peach);margin:4px 0 0}
+.stamp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0 10px}
+.stamp{border:1px dashed var(--border);border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.stamp.earned{border-style:solid;border-color:var(--signal);background:color-mix(in srgb,var(--signal) 10%,transparent)}
+.stamp strong{font:600 13px var(--mono)}
+.stamp small,.pass-note{font:12px var(--mono);color:var(--mute)}
+
+.train-doors{position:fixed;inset:0;z-index:55;pointer-events:none;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.train-doors .door{position:absolute;top:0;bottom:0;width:50%;background:var(--bg);border:1px solid var(--border)}
+.train-doors .door.left{left:0;transform:translateX(-100%)}
+.train-doors .door.right{right:0;transform:translateX(100%)}
+.door-sign{position:relative;z-index:1;padding:8px 18px;border:2px solid var(--signal);border-radius:6px;background:var(--surface);color:var(--ink);font:700 18px var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes door-l{0%{transform:translateX(-100%)}35%,55%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+  @keyframes door-r{0%{transform:translateX(100%)}35%,55%{transform:translateX(0)}100%{transform:translateX(100%)}}
+  @keyframes sign-flash{0%,20%{opacity:0}35%,60%{opacity:1}100%{opacity:0}}
+  .train-doors .door.left{animation:door-l .42s ease-in-out both}
+  .train-doors .door.right{animation:door-r .42s ease-in-out both}
+  .door-sign{animation:sign-flash .42s ease-in-out both}
+}
+@media(prefers-reduced-motion:reduce){.train-doors{display:none}}

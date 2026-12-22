@@ -1,9 +1,4 @@
-import {
-  useState,
-  useRef,
-  useLayoutEffect,
-  useSyncExternalStore,
-} from "react";
+import { useState, useRef, useLayoutEffect, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 
 export type DayPhase = "sunrise" | "day" | "sunset" | "night";
