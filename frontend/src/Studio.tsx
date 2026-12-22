@@ -20,6 +20,8 @@ import type { Problem } from "./Practice";
 type Props = {
   item: Problem & {
     statement: string;
+    examples?: string;
+    constraints?: string;
     timeLimitMs: number;
     memoryLimitMb: number;
   };
@@ -58,14 +60,17 @@ export function Studio({
 }: Props) {
   const { slug } = item;
   const [history, tab] = useState(false);
-  const [mobileTab, setMobileTab] = useState<
-    "description" | "submissions" | "code" | "tests"
-  >("code");
+  const [mobileTab, setMobileTab] = useState<"problem" | "code" | "result">(
+    "code",
+  );
   const [width, resize] = useState(42);
   const [editorPct, setEditorPct] = useState(60);
   const [full, expand] = useState(false);
   const [lang, language] = useState<Language>("JS");
-  const [caseTab, setCaseTab] = useState<"cases" | "results">("cases");
+  const [caseTab, setCaseTab] = useState<"cases" | "custom" | "results">(
+    "cases",
+  );
+  const [customInput, setCustomInput] = useState("");
   const [busy, pending] = useState(false);
   const title = useRef<HTMLHeadingElement>(null);
   const spent = useRef(0);
@@ -155,15 +160,29 @@ export function Studio({
   async function handleRun() {
     if (!code.trim() || code.length > 50000) {
       setCaseTab("results");
-      setMobileTab("tests");
+      setMobileTab("result");
       return notify("Enter 1–50,000 characters.");
     }
+    if (caseTab === "custom" && customInput.trim()) {
+      try {
+        JSON.parse(customInput);
+      } catch {
+        setCaseTab("results");
+        setMobileTab("result");
+        return notify("Custom input must be valid JSON.");
+      }
+    }
     setCaseTab("results");
+    setMobileTab("result");
     if (guest) {
       notify(
-        example
-          ? "Guest · Sample case: " + example + " (ungraded, zero API calls)."
-          : "Guest · Sample check is ungraded.",
+        caseTab === "custom" && customInput.trim()
+          ? "Guest · Custom input parsed (" +
+              customInput.trim() +
+              "). Judging is disabled in guest mode."
+          : example
+            ? "Guest · Sample case: " + example + " (ungraded, zero API calls)."
+            : "Guest · Sample check is ungraded.",
       );
       return;
     }
@@ -262,10 +281,9 @@ export function Studio({
       <div className="mobile-tabs" role="tablist" aria-label="Studio views">
         {(
           [
-            ["description", "Description"],
-            ["submissions", "Submissions"],
+            ["problem", "Problem"],
             ["code", "Code"],
-            ["tests", "Tests"],
+            ["result", "Result"],
           ] as const
         ).map(([id, label]) => (
           <button
@@ -274,11 +292,7 @@ export function Studio({
             role="tab"
             className="action"
             aria-selected={mobileTab === id}
-            onClick={() => {
-              setMobileTab(id);
-              if (id === "description") tab(false);
-              if (id === "submissions") tab(true);
-            }}
+            onClick={() => setMobileTab(id)}
           >
             {label}
           </button>
@@ -321,7 +335,21 @@ export function Studio({
                 {item.timeLimitMs} ms · {item.memoryLimitMb} MB
               </p>
               <div id="statement">{item.statement}</div>
-              {example && <p id="example">Example · {example}</p>}
+              {item.examples && (
+                <div className="problem-meta">
+                  <p className="kicker">Examples</p>
+                  <pre>{item.examples}</pre>
+                </div>
+              )}
+              {item.constraints && (
+                <div className="problem-meta">
+                  <p className="kicker">Constraints</p>
+                  <pre>{item.constraints}</pre>
+                </div>
+              )}
+              {example && !item.examples && (
+                <p id="example">Example · {example}</p>
+              )}
             </>
           )}
           <div id="match">{children}</div>
@@ -411,6 +439,14 @@ export function Studio({
               <button
                 type="button"
                 className="action"
+                aria-pressed={caseTab === "custom"}
+                onClick={() => setCaseTab("custom")}
+              >
+                Custom input
+              </button>
+              <button
+                type="button"
+                className="action"
                 aria-pressed={caseTab === "results"}
                 onClick={() => setCaseTab("results")}
               >
@@ -424,6 +460,20 @@ export function Studio({
               <div className="case-box">
                 <p className="kicker">Sample case</p>
                 <pre>{example || "No sample case available."}</pre>
+              </div>
+            ) : caseTab === "custom" ? (
+              <div className="case-box">
+                <label className="kicker" htmlFor="custom-input">
+                  Custom JSON input ({contract?.args || "args"})
+                </label>
+                <textarea
+                  id="custom-input"
+                  rows={3}
+                  spellCheck={false}
+                  placeholder="Enter JSON arguments..."
+                  value={customInput}
+                  onChange={(e) => setCustomInput(e.target.value)}
+                />
               </div>
             ) : (
               <p id="result" role="status">

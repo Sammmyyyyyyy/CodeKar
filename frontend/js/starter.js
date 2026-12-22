@@ -3,35 +3,35 @@ import {contracts} from "./contracts.js";
 // Types follow the argument order in the problem examples.
 const formats={
   "two-sum":["pair","array","int"],
-  "mirror-check":["bool","string"],
-  "coin-change":["int","array","int"],
-  "minimum-window":["string","string","string"],
-  "path-exists":["bool","int","edges","int","int"],
-  "tree-depth":["int","tree"],
   "peak-profit":["int","array"],
-  "step-ways":["int","int"],
-  "bracket-balance":["bool","string"],
-  "first-unique":["int","string"],
-  "missing-badge":["int","array"],
-  "majority-vote":["int","array"],
-  "binary-locate":["int","array","int"],
-  "anagram-pair":["bool","string","string"],
   "max-streak":["int","array"],
+  "trap-rain":["int","array"],
+  "mirror-check":["bool","string"],
+  "minimum-window":["string","string","string"],
+  "unique-span":["int","string"],
+  "first-unique":["int","string"],
+  "anagram-pair":["bool","string","string"],
+  "majority-vote":["int","array"],
+  "pair-diff":["int","array","int"],
+  "bracket-balance":["bool","string"],
+  "postfix-eval":["int","string"],
+  "binary-locate":["int","array","int"],
+  "insert-slot":["int","array","int"],
+  "list-sum":["int","list"],
+  "list-middle":["int","list"],
+  "tree-depth":["int","tree"],
+  "tree-sum":["int","tree"],
+  "tree-max":["int","tree"],
+  "coin-change":["int","array","int"],
+  "step-ways":["int","int"],
   "robber-line":["int","array"],
   "jump-reach":["bool","array"],
-  "unique-span":["int","string"],
-  "top-k-pair":["pair","array","int"],
-  "kth-largest":["int","array","int"],
-  "reach-count":["int","int","edges"],
-  "cycle-check":["bool","int","edges"],
-  "tree-sum":["int","tree"],
-  "edit-steps":["int","string","string"],
-  "trap-rain":["int","array"]
+  "edit-steps":["int","string","string"]
 };
 const types={
-  CPP:{pair:"vector<int>",array:"vector<int>",bool:"bool",string:"string",edges:"vector<vector<int>>",tree:"Node*"},
-  C:{pair:"int*",array:"int*",bool:"bool",string:"char*",edges:"int (*edges)[2]",tree:"Node*"},
-  JAVA:{pair:"int[]",array:"int[]",bool:"boolean",string:"String",edges:"int[][]",tree:"Node"}
+  CPP:{pair:"vector<int>",array:"vector<int>",bool:"bool",string:"string",tree:"Node*",list:"ListNode*"},
+  C:{pair:"int*",array:"int*",bool:"bool",string:"char*",tree:"Node*",list:"ListNode*"},
+  JAVA:{pair:"int[]",array:"int[]",bool:"boolean",string:"String",tree:"Node",list:"ListNode"}
 };
 export function starter(slug,lang){
   const {args}=contracts[slug];
@@ -42,12 +42,12 @@ export function starter(slug,lang){
   const params=args.split(", ").map((name,i)=>{
     const type=inputs[i];
     if(c&&type==="array")return "int *"+name+", int length";
-    if(c&&type==="edges")return "int edges[][2], int edgeCount";
     return (map[type]||type)+" "+name;
   }).join(", ");
   const heading=java?"import java.util.*;\nclass Solution {\n":c?
     "#include <stdbool.h>\n#include <stdlib.h>\n#include <string.h>\n":"#include <algorithm>\n#include <vector>\n#include <string>\n#include <unordered_map>\nusing namespace std;\n";
-  const note=(slug==="tree-depth"||slug==="tree-sum")?"// Provided Node fields: int val, left and right child nodes.\n":
+  const note=inputs.includes("tree")?"// Provided Node fields: int val, left and right child nodes.\n":
+    inputs.includes("list")?"// Provided ListNode fields: int val, next node pointer.\n":
     c&&output==="pair"?"// Return a pointer to two indices (static or allocated).\n":"";
   const indent=java?"    ":"";
   return heading+note+indent+(java?"public static ":"")+(map[output]||output)+" solve("+params+") {\n"+indent+"    \n"+indent+"}"+(java?"\n}":"");
