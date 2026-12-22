@@ -1,5 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { animate } from "./skyline.js";
+const stops = [
+  ["two-sum", "Two Sum", "Easy"],
+  ["coin-change", "Coin Change", "Medium"],
+  ["minimum-window", "Minimum Window", "Hard"],
+  ["mirror-check", "Mirror Check", "Easy"],
+];
 export function Scene({
   home,
   paused,
@@ -10,7 +16,19 @@ export function Scene({
   toggle: () => void;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
-  useEffect(() => animate(canvas.current!, home, paused), [home, paused]);
+  const animation = useRef<ReturnType<typeof animate> | null>(null);
+  const [arrival, setArrival] = useState(0);
+  const [slug, title, difficulty] = stops[arrival % stops.length];
+  useEffect(() => {
+    const scene = animate(canvas.current!, home, setArrival);
+    animation.current = scene;
+    return () => {
+      scene.dispose();
+      animation.current = null;
+    };
+  }, [home]);
+  useEffect(() => animation.current?.pause(paused), [paused]);
+
   const label = paused ? "Play animation" : "Pause animation";
   return (
     <>
@@ -22,8 +40,16 @@ export function Scene({
           fetchPriority="high"
         />
         <img className="day" src="assets/sunrise.png" alt="" />
+        {home && <span className="robot-gaze" />}
         <canvas ref={canvas} id="world" width="1672" height="941" />
       </div>
+      {home && (
+        <a href={"#problem/" + slug} className="departure">
+          <span key={arrival}>
+            Next stop: {title} · {difficulty}
+          </span>
+        </a>
+      )}
       <button
         type="button"
         id="motion-toggle"

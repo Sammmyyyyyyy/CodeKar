@@ -32,3 +32,16 @@
     .hero:not(.still) .hero-badge span{animation:beacon 2.6s ease-in-out infinite}
 }
 @media(prefers-reduced-motion:no-preference){.hero-badge b{transition:opacity .25s}}
+
+.departure{position:absolute;bottom:4%;right:5%;z-index:1;display:flex;gap:10px;align-items:center;background:#09131ef5;color:#ffcd87;border:1px solid #9d7549;border-radius:5px;padding:10px 14px;font:600 clamp(11px,1vw,16px) var(--mono);box-shadow:0 4px 14px #0005}
+.departure::before{content:"";width:7px;height:7px;background:#fe7046;box-shadow:0 0 9px #ff623e}
+.departure:is(:hover,:focus-visible){color:#fff5e5;outline:2px solid #ffbc72}
+.robot-gaze{position:absolute;left:21.34%;top:72.1%;width:1.74%;height:2.9%;background:#18131a;transform:rotate(-7deg);opacity:0}
+.robot-gaze::before,.robot-gaze::after{content:"";position:absolute;top:27%;width:19%;height:52%;background:#ffdb97;box-shadow:0 0 3px #ff8e45}
+.robot-gaze::before{left:16%}.robot-gaze::after{right:12%}
+@media(prefers-reduced-motion:no-preference){
+ .hero:not(.still):has(.btn-primary:is(:hover,:focus-visible)) .robot-gaze{opacity:1}
+ .hero:not(.still):has(.btn-primary:is(:hover,:focus-visible)) .robot-gaze::before,.hero:not(.still):has(.btn-primary:is(:hover,:focus-visible)) .robot-gaze::after{transform:translate(-22%,-40%);transition:transform .24s steps(4)}
+ .hero:not(.still) .departure span{animation:arrive .35s steps(6)}
+}
+@media(max-width:760px){.departure{bottom:10px;right:10px;font-size:10px;padding:8px;max-width:72%}}

@@ -16,6 +16,13 @@ try {
   expect(response.headers()["content-security-policy"]).toContain(
     "script-src 'self'",
   );
+  const start = page.locator(".hero .btn-primary");
+  await start.focus();
+  await expect(page.locator(".robot-gaze")).toHaveCSS("opacity", "1");
+  await page.click("#motion-toggle");
+  await start.hover();
+  await expect(page.locator(".robot-gaze")).toHaveCSS("opacity", "0");
+  await page.click("#motion-toggle");
   await page.click("#theme");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.waitForTimeout(700);
@@ -130,6 +137,11 @@ try {
     "display",
     "grid",
   );
+  await page.goto(base + "#home");
+  await page.locator(".departure").focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#problem\/two-sum$/);
+  await page.locator("#monaco .view-lines").waitFor();
   expect(errors).toEqual([]);
 } finally {
   await browser.close();

@@ -1,8 +1,29 @@
-export function animate(canvas,home,paused){
+export function animate(canvas,home,onArrival){
 const c=canvas.getContext("2d");
 const reduced=matchMedia("(prefers-reduced-motion: reduce)");
-let active=false, frame, last, elapsed=0;
-const rain=Array.from({length:420},()=>[Math.random()*1900,Math.random()*980,Math.random()]);
+let paused=false,active=false, frame, last, elapsed=0;
+const rain=[0,1].map(layer=>Array.from({length:layer?86:245},()=>[Math.random()*1910,Math.random()*1000,Math.random()]));
+function shower(t,layer){
+ const near=layer===1;
+ c.strokeStyle=near?"#aadfff55":"#86bfff33";
+ c.lineWidth=near?1.7:1;
+ c.beginPath();
+ for(const [a,b,v] of rain[layer]){
+  const y=(b+t*((near?750:330)+v*130))%1000;
+  const x=a-y*.21;
+  const length=(near?25:10)+v*9;
+  c.moveTo(x,y);c.lineTo(x-length*.21,y+length);
+ }
+ c.stroke();c.lineWidth=1;
+ if(!near)return;
+ for(let i=0;i<16;i++){
+  const u=(t*2.8+i*.731)%1;
+  if(u>.56)continue;
+  const x=154+(i*67)%352,y=854-(x-154)*.035;
+  for(const sign of [-1,1])rect(x+sign*u*12,y-65*u*(.56-u),3,2,"#c1eaff99");
+ }
+}
+let lastArrival=-1;
 function rect(x,y,w,h,color){
     c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));
 }
@@ -52,6 +73,10 @@ function ninja(t,x,roof,h,car){
 // Project cars of equal length onto the railway, approaching from the skyline.
 function train(t,day){
     const phase=(t+8)%24;
+    const arrival=Math.floor((t+8)/24);
+    if(home&&phase>=6&&lastArrival!==arrival){
+        lastArrival=arrival;onArrival(arrival);
+    }
     const distance=3.04-phase*.19;
     if(distance < -1.65)return;
     const project=z=>590+940/Math.max(.77,z);
@@ -144,6 +169,7 @@ function paint(t){
     const day=document.documentElement.dataset.theme==="light";
     c.clearRect(0,0,1672,941);
     if(home)skyline(t,day);
+    if(!day)shower(t,0);
     train(t,day);
     // Extend the loose end of the scarf in small pixel steps.
     for(let i=0;i<17;i++){
@@ -165,13 +191,7 @@ function paint(t){
         glow(307,627,32,"#ff472f");
         glow(1233,29,18,"#ff4828");
         c.globalAlpha=1;
-        for(const [a,b,v] of rain){
-            const y=(b+t*(320+400*v))%980;
-            const x=a-y*.21;
-            c.strokeStyle=v>.7?"#9acfff36":"#a2c7ef20";
-            c.beginPath();c.moveTo(x,y);c.lineTo(x-v*6,y+v*29);c.stroke();
-            if(y>832 && y<853 && x>180 && x<490)rect(x,y,7,2,"#ffc7a799");
-        }
+        shower(t,1);
     }else{
         for(let i=0;i<5;i++){
             const x=(t*38+710+i*25)%1800, y=145+Math.abs(i-2)*12;
@@ -204,11 +224,11 @@ theme.observe(document.documentElement,{attributes:true,attributeFilter:["data-t
 document.addEventListener("visibilitychange",sync);
 reduced.addEventListener("change",sync);
 sync();
-return ()=>{
+return {pause(value){paused=value;sync()},dispose(){
 cancelAnimationFrame(frame);
 visibility.disconnect();
 theme.disconnect();
 document.removeEventListener("visibilitychange",sync);
 reduced.removeEventListener("change",sync);
-}
+}}
 }
