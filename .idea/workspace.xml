@@ -5,9 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="4d6a885b-5393-4658-b0a2-9b7387cdc072" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/codekar/backend/config/jwtAuthenticationFilter.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/codekar/backend/config/jwtAuthenticationFilter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/codekar/backend/controller/AuthController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/codekar/backend/controller/AuthController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/codekar/backend/service/JwtService.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/codekar/backend/service/JwtService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/codekar/backend/config/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/codekar/backend/config/security/SecurityConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/codekar/backend/config/jwtAuthenticationFilter.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/codekar/backend/config/security/jwtAuthenticationFilter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/resources/application.properties" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -56,61 +57,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0001203897344353" />
-      <entry key="MS500" value="1.1645130783716895" />
-      <entry key="S2" value="1.8149979814323278" />
-      <entry key="S5" value="3.093862302474111" />
-      <entry key="S10" value="4.906189218126045" />
-      <entry key="S30" value="8.350528985297718" />
-      <entry key="S60" value="10.199044274648891" />
-      <entry key="M2" value="12.44343940645718" />
-      <entry key="M5" value="18.72254863548129" />
-      <entry key="M10" value="30.17064759008929" />
-      <entry key="M15" value="48.006736867409884" />
-      <entry key="M30" value="111.63510403173372" />
-      <entry key="H1" value="202.77549944432255" />
-      <entry key="H2" value="306.81607875506785" />
-      <entry key="H4" value="442.6532602457283" />
-      <entry key="D1" value="1180.4204973603785" />
-      <entry key="W1" value="2171.816277079576" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0000000000000415" />
+      <entry key="S10" value="1.0000004157540607" />
+      <entry key="S30" value="1.0329182923577853" />
+      <entry key="S60" value="1.660048495179409" />
+      <entry key="M2" value="4.434098516582192" />
+      <entry key="M5" value="12.579602452041339" />
+      <entry key="M10" value="21.626128512251363" />
+      <entry key="M15" value="31.538138693539" />
+      <entry key="M30" value="72.18835204651171" />
+      <entry key="H1" value="164.95878404538504" />
+      <entry key="H2" value="315.59834563721313" />
+      <entry key="H4" value="512.215513704867" />
+      <entry key="D1" value="1358.7287817725135" />
+      <entry key="W1" value="2413.018116823666" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="3.113553130045776E-20" />
-      <entry key="MS500" value="1.255283735276309E-4" />
-      <entry key="S2" value="0.11881631675602994" />
-      <entry key="S5" value="0.6370862373942082" />
-      <entry key="S10" value="1.433816307852146" />
-      <entry key="S30" value="3.0845480795830422" />
-      <entry key="S60" value="3.957822511735923" />
-      <entry key="M2" value="4.8309052448721435" />
-      <entry key="M5" value="6.799096607044509" />
-      <entry key="M10" value="9.490560428260391" />
-      <entry key="M15" value="13.43364863057772" />
-      <entry key="M30" value="30.130146526470835" />
-      <entry key="H1" value="59.04275291680632" />
-      <entry key="H2" value="96.91745776647217" />
-      <entry key="H4" value="161.67211454527924" />
-      <entry key="D1" value="673.6925286020689" />
-      <entry key="W1" value="1214.5703056353575" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="2.5150490436276925E-131" />
+      <entry key="S2" value="2.4509716826026017E-33" />
+      <entry key="S5" value="1.7262588835774284E-13" />
+      <entry key="S10" value="1.0917811185463561E-6" />
+      <entry key="S30" value="0.04909289168831614" />
+      <entry key="S60" value="0.7754345671704785" />
+      <entry key="M2" value="3.6011415227705723" />
+      <entry key="M5" value="11.703384839492513" />
+      <entry key="M10" value="20.207182784050072" />
+      <entry key="M15" value="27.369137253515923" />
+      <entry key="M30" value="47.92320781747681" />
+      <entry key="H1" value="83.60532142722114" />
+      <entry key="H2" value="137.22386358802854" />
+      <entry key="H4" value="216.99189869559515" />
+      <entry key="D1" value="754.0049572469877" />
+      <entry key="W1" value="1329.605380120484" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.6002614646110942E-4" />
-      <entry key="MS500" value="0.24799369172398136" />
-      <entry key="S2" value="1.4036480206640924" />
-      <entry key="S5" value="3.338813336176186" />
-      <entry key="S10" value="6.0170860278683564" />
-      <entry key="S30" value="11.242467737697694" />
-      <entry key="S60" value="14.037849892722448" />
-      <entry key="M2" value="17.20008354783428" />
-      <entry key="M5" value="25.470854775111768" />
-      <entry key="M10" value="39.62259483388086" />
-      <entry key="M15" value="61.406207341338956" />
-      <entry key="M30" value="141.73369235466166" />
-      <entry key="H1" value="261.79024675375035" />
-      <entry key="H2" value="403.71069457808204" />
-      <entry key="H4" value="604.305775858406" />
-      <entry key="D1" value="1854.0983549332202" />
-      <entry key="W1" value="3386.3827391113864" />
+      <entry key="MS100" value="0.006301888743922862" />
+      <entry key="MS500" value="0.3629895699759736" />
+      <entry key="S2" value="0.7761998180220047" />
+      <entry key="S5" value="0.9036274487042012" />
+      <entry key="S10" value="0.9505946488769885" />
+      <entry key="S30" value="1.0641029323845188" />
+      <entry key="S60" value="2.417192294257922" />
+      <entry key="M2" value="8.005244957238922" />
+      <entry key="M5" value="24.242848834524885" />
+      <entry key="M10" value="41.79573558280879" />
+      <entry key="M15" value="58.869671719271906" />
+      <entry key="M30" value="120.07186468149969" />
+      <entry key="H1" value="248.5259935028954" />
+      <entry key="H2" value="452.789862637532" />
+      <entry key="H4" value="729.1812473343523" />
+      <entry key="D1" value="2112.717508069522" />
+      <entry key="W1" value="3742.619322966275" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -125,40 +126,43 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.CodeKar.executor": "Run",
-    "Application.Unnamed.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "Spring Boot.BackendApplication.executor": "Run",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "main",
-    "junie.onboarding.icon.badge.shown": "true",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "D:/PROJECTS/CodeKar",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Project",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.0",
-    "settings.editor.selected.configurable": "ml.llm.AcpAgentsConfigurable",
-    "to.speed.mode.migration.done": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.CodeKar.executor&quot;: &quot;Run&quot;,
+    &quot;Application.Unnamed.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;Spring Boot.BackendApplication.executor&quot;: &quot;Run&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/PROJECTS/CodeKar&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;ml.llm.AcpAgentsConfigurable&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager">
     <configuration name="CodeKar" type="Application" factoryName="Application">
       <option name="ALTERNATIVE_JRE_PATH" value="25" />
       <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
+      <envs>
+        <env name="ONLINECOMPILER_API_KEY" value="eb43c8bf6b4681d8fa34278e7dfdeacf" />
+      </envs>
       <option name="MAIN_CLASS_NAME" value="com.codekar.backend.BackendApplication" />
       <module name="backend" />
       <option name="VM_PARAMETERS" value="-Duser.timezone=Asia/Kolkata" />
