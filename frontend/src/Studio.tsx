@@ -77,6 +77,7 @@ export function Studio({
     "cases",
   );
   const [caseIndex, setCaseIndex] = useState(0);
+  const [selectedSignal, setSelectedSignal] = useState<number | null>(null);
   const [customInput, setCustomInput] = useState("");
   const [busy, pending] = useState(false);
   const [elapsed, setElapsed] = useState(0);
@@ -598,6 +599,25 @@ export function Studio({
                 <p id="result" role="status">
                   {message}
                 </p>
+                {guest && (
+                  <div
+                    className="signal-track guest"
+                    aria-label="Preview signals: code is not graded in Guest Mode"
+                  >
+                    <div className="signal-lamps">
+                      {[0, 1, 2, 3].map((i) => (
+                        <span
+                          key={i}
+                          className="signal-lamp grey"
+                          title={`Case ${i + 1}: ungraded preview`}
+                        />
+                      ))}
+                    </div>
+                    <span className="preview-note">
+                      Preview: code isn&apos;t graded here
+                    </span>
+                  </div>
+                )}
                 {!guest &&
                   runOutcome?.totalCount !== undefined &&
                   runOutcome.totalCount > 0 && (
@@ -630,15 +650,27 @@ export function Studio({
                           (_, i) => {
                             const ok = i < (runOutcome.passedCount ?? 0);
                             return (
-                              <span
+                              <button
                                 key={i}
+                                type="button"
                                 className={
                                   ok ? "signal-lamp pass" : "signal-lamp fail"
+                                }
+                                aria-pressed={selectedSignal === i}
+                                aria-label={
+                                  ok
+                                    ? `Test ${i + 1}: passed`
+                                    : `Test ${i + 1}: failed. Click for details`
                                 }
                                 title={
                                   ok
                                     ? `Test ${i + 1}: passed`
                                     : `Test ${i + 1}: failed`
+                                }
+                                onClick={() =>
+                                  setSelectedSignal((prev) =>
+                                    prev === i ? null : i,
+                                  )
                                 }
                               />
                             );
@@ -647,6 +679,24 @@ export function Studio({
                       </div>
                     </div>
                   )}
+                {!guest && selectedSignal !== null && runOutcome && (
+                  <div className="case-grid signal-detail">
+                    <div>
+                      <span className="kicker">
+                        Test {selectedSignal + 1} · Input
+                      </span>
+                      <pre>{runOutcome.input}</pre>
+                    </div>
+                    <div>
+                      <span className="kicker">Your output</span>
+                      <pre>{runOutcome.output}</pre>
+                    </div>
+                    <div>
+                      <span className="kicker">Expected</span>
+                      <pre>{runOutcome.expected}</pre>
+                    </div>
+                  </div>
+                )}
                 {runOutcome && (
                   <div className="case-grid">
                     <div>

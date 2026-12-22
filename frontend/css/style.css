@@ -449,3 +449,7 @@ details[open] summary{color:var(--primary-color)}
 [data-phase="sunrise"] .city::after{background:linear-gradient(180deg,#ffae7726,transparent 60%,#ff715c1f)}
 [data-phase="sunset"] .city::after{background:linear-gradient(180deg,#ff6a3d33,#d6301d1c 55%,#1b264024)}
 [data-phase="sunrise"] .hero::before,[data-phase="sunset"] .hero::before{background:linear-gradient(90deg,#fff7ebf2,#fff7ebd4 38%,transparent 65%)}
+
+.signal-lamp.grey{background:var(--border);border-color:var(--border);box-shadow:none}
+button.signal-lamp{padding:0;cursor:pointer}
+.signal-detail{margin-bottom:8px}
