@@ -15,3 +15,4 @@ Open issues: hosted auth and Google unavailable, guest scores simulated. Next: 0
 After 9689e7f - 0.3 Set up strict TypeScript and Vite with stable build paths. Fixed missing React runtime in Vite JSX. Checks passed. Next: 0.4 Spring verification.
 After 087c92a - 0.4 Verify production output under Spring CSP. 44 captures including lazy editor and guest mode. Run node baseline.mjs checks to repeat. Checks passed. Next: 1 typed shell.
 After ab4b6cd - 1 Type the existing navigation and validate hash routes. Converted Navbar, PageHeader and theme in place. Reject invalid studio links. Checks passed. Next: 2A Practice.
+After 95ef0d1 - 2A Add responsive React practice table and filters. Replaced renderCatalog and its row styles. Sample room code uses crypto.randomUUID, explaining four capture differences. Checks passed. Next: 2B editor.

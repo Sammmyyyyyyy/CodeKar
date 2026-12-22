@@ -41,7 +41,6 @@ let arenaReady=true;
 let spent=0, lastActivity=0;
 const extraPages=["dashboard","battles","tournaments","profile"];
 const protectedPages=["problems","studio","history",...extraPages];
-for(const topic of new Set(Object.values(contracts).map(c=>c.topic)))$("topic").add(new Option(topic,topic));
 
 async function request(payload){
     const before=generation;
@@ -56,7 +55,6 @@ function clearArena(){
     stats={attempts:[]};
     updateRoom(null);
     show("extra",null);
-    $("topic").value=$("progress").value="";
 }
 function renderExtra(){
     const page=location.hash.slice(1);
@@ -115,9 +113,7 @@ function resetPrivateData(){
     catalog=[];
     field.value="";
     editorSync?.();
-    for(const id of ["statement","title","limits","difficulty","records","problems","result","count","filename","length"])$(id).replaceChildren();
-    $("search").value="";
-    $("level").value="";
+    for(const id of ["statement","title","limits","difficulty","records","result","filename","length"])$(id).replaceChildren();
     form.reset();
     location.replace("#login");
 }
@@ -184,33 +180,6 @@ form.onsubmit=async event=>{
     }
 };
 
-function renderCatalog(){
-    const list=$("problems");
-    const q=$("search").value.trim().toLowerCase();
-    const results=document.createDocumentFragment();
-    for(const p of catalog){
-        if(!p.title.toLowerCase().includes(q) || ($("level").value && p.difficulty!==$("level").value)) continue;
-        const topic=contracts[p.slug]?.topic||"Other", status=stateOf(p.slug);
-        if(($("topic").value && topic!==$("topic").value)||($("progress").value && status!==$("progress").value))continue;
-        const link=node("a","","row");
-        link.href="#problem/"+p.slug;
-        const title=node("strong",p.title);
-        title.append(node("small",topic+" · "+status));
-        link.append(title,node("span",p.difficulty,p.difficulty),node("span","→"));
-        results.append(link);
-    }
-    list.replaceChildren(results);
-    const count=list.childElementCount;
-    $("count").textContent=count+" of "+catalog.length+(catalog.length===1?" problem":" problems");
-    $("clear").hidden=!($("search").value || $("level").value || $("topic").value || $("progress").value);
-    if(!count)list.append(node("p",catalog.length?"No matches. Try a different title or clear the filters.":"No problems published yet.", "empty"));
-}
-$("clear").onclick=()=>{
-    $("search").value=$("level").value=$("topic").value=$("progress").value="";
-    renderCatalog();
-    $("search").focus();
-};
-$("search").oninput=$("level").onchange=$("topic").onchange=$("progress").onchange=renderCatalog;
 async function loadHistory(version){
     const list=$("records");
     loading(list,"Loading submissions…");
@@ -463,30 +432,21 @@ async function route(){
     try{
 
         if(section==="problems"||extraPages.includes(section)){
-            $("search").disabled=$("level").disabled=true;
-            $("count").textContent="";
-            $("clear").hidden=true;
-            loading($("problems"),"Loading problems…");
+            show("practice","loading");
             const [rows,activity]=await Promise.all([api.listProblems(),request({action:"stats"}).catch(error=>{
                 if(section!=="problems")throw error;
                 return null;
             })]);
             if(version!==revision)return;
-            $("search").disabled=$("level").disabled=false;
             arenaReady=!!activity;
             catalog=rows;stats=activity||{attempts:[]};
-            $("progress").disabled=!arenaReady;
-            if(!arenaReady)$("progress").value="";
-            document.querySelector("#library > p").textContent=api===guest?"Guest mode · Sample progress. Your edits and ungraded attempts stay in this tab.":arenaReady
-                ?"All five languages are graded locally. Choose a problem to start."
-                :preview?"Guest · Edit in five languages. Submissions are ungraded and reset when you refresh or exit.":"Local grading is offline. You can still edit and save solutions.";
+            if(section==="problems") show("practice","practice",{ready:arenaReady,guest:api===guest,rows:rows.map(p=>({...p,status:stateOf(p.slug),topic:contracts[p.slug]?.topic||"Other"}))});
             renderExtra();
-            renderCatalog();
         }else if(section==="studio") await openProblem(path.slice(8),version);
         else if(section==="history")await loadHistory(version);
     }catch(error){
         if(version!==revision)return;
-        if(extraPages.includes(section))show("extra","error",{message:error.message,retry:route});
+        if(extraPages.includes(section)||section==="problems")show(section==="problems"?"practice":"extra","error",{message:error.message,retry:route});
         else failure($(section==="history"?"records":section==="studio"?"problem-status":"problems"),error,route);
     }
 }

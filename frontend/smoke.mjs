@@ -44,6 +44,14 @@ try {
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(390);
   }
+  await page.goto(base + "#problems");
+  await page.getByRole("searchbox").fill("no-such-problem");
+  await page.getByText(/No matches/).waitFor();
+  await page.getByText("Clear all").click();
+  await page.getByRole("button", { name: "Filters" }).click();
+  await page.locator("dialog").getByText("EASY", { exact: true }).click();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#library tbody .HARD")).toHaveCount(0);
   expect(errors).toEqual([]);
 } finally {
   await browser.close();

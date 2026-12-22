@@ -73,21 +73,7 @@ function Account({page}){
 }
 
 function Practice({page}){
-  return (<section id="library" className="page" hidden={page!=="problems"}>
-        <img className="glyph" width="40" height="40" alt="" src="assets/mountain.svg"/>
-        <PageHeader label="Problem library" title="Practice"/>
-        <p>All five languages are graded locally. Choose a problem to start.</p>
-        <div className="tools">
-            <input type="search" id="search" placeholder="Search problems" aria-label="Search problems"/>
-            <select id="topic" aria-label="Topic"><option value="">All topics</option></select>
-            <select id="progress" aria-label="Progress"><option value="">All statuses</option><option>Solved</option><option>Attempted</option><option>Unsolved</option></select>
-            <select id="level" aria-label="Filter difficulty"><option value="">All difficulties</option><option value="EASY">Easy</option><option value="MEDIUM">Medium</option><option value="HARD">Hard</option></select>
-        </div>
-        <div className="list-head"><span id="count" role="status"></span><button id="clear" hidden>Clear filters</button></div>
-        <div className="panel" id="problems"></div>
-    </section>);
-}
-
+return <section id="library" className="page" hidden={page!=="problems"}><PageHeader label="Problem library" title="Practice"/><Outlet name="practice"/></section>}
 function Studio({page}){
   return (<section id="studio" className="page" hidden={page!=="studio"}>
         <a href="#problems">← All problems</a>
