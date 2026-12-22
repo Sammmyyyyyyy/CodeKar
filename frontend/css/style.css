@@ -62,7 +62,7 @@ pre{padding:18px;border-radius:10px;background:var(--bg)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 .guide{border-top:1px solid var(--border);background:var(--bg);text-align:center}
-.guide .page{padding-block:34px 24px;text-align:center}
+.guide .page{padding-block:34px 24px;text-align:left}
 h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.045em;margin:0}
 .guide ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);padding:0;gap:18px;text-align:left;margin:44px 0;counter-reset:step}
 .guide ol li{counter-increment:step;border:1px solid var(--border);border-radius:15px;padding:28px;background:radial-gradient(ellipse at top right,#f6835914,transparent 68%),var(--surface);overflow:hidden}
@@ -184,7 +184,6 @@ details[open] summary{color:var(--primary-color)}
 :is(#library,#history) .glyph{width:64px;height:64px;margin:8px}
 
 @media (max-width:760px){
-    .guide ol li .glyph{float:none;display:block;margin:auto auto 12px}
     .guide ol li::before{margin-bottom:0}
     :is(#library,#history) .glyph{width:36px;height:36px}
 }
@@ -193,8 +192,6 @@ details[open] summary{color:var(--primary-color)}
 #motion-toggle:hover{background:#8f2818}
 .guide h2 span{display:inline;color:var(--signal);font:1.5em Jersey,monospace}
 
-.guide ol li .glyph{width:56px;height:56px;image-rendering:pixelated}
-.guide ol li:nth-child(2){--delay:.1s}
 .primary,.btn-primary{background:linear-gradient(#e53922,#ca2c19);border-color:#ff6046;color:white;box-shadow:inset 0 1px #ffffff26,0 4px 16px #ec321217}
 .primary:hover,.btn-primary:hover{background:#cf2d18}
 
@@ -307,3 +304,20 @@ details[open] summary{color:var(--primary-color)}
 #library td,#library th{padding:16px 5px;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
 #library td a{font-weight:700}
 @media(max-width:600px){#library table{font-size:13px}#library td,#library th{padding:14px 2px}}
+
+.guide section{padding-block:clamp(32px,6vw,84px);border-bottom:1px solid var(--border)}
+.guide section p{margin:18px 0;max-width:52ch}
+.guide .shot{width:100%;height:auto;border-radius:14px;border:1px solid var(--border)}
+[data-theme=light] .shot.dark,[data-theme=dark] .shot.light{display:none}
+.guide ol{position:relative}
+.guide ol::before{content:"";height:3px;position:absolute;inset: -12px 0 auto;background:var(--primary-color);transform-origin:left}
+.guide .bubble{padding:12px 18px;border-left:3px solid var(--primary-color);background:var(--bg)}
+.guide .bubble:last-child{margin-left:10%}
+@media(min-width:801px){.guide ol{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:no-preference){
+.guide[data-paused=false] .seen{animation:arrive .45s ease-out backwards}
+.guide[data-paused=false] .seen ol::before{animation:rail 1.6s ease-out backwards}
+.guide[data-paused=false] .seen .bubble{animation:arrive .4s .4s backwards}
+.guide[data-paused=false] .seen .bubble:last-child{animation-delay:1.45s}
+}
+@keyframes rail{from{transform:scaleX(0)}}

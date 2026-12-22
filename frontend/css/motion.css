@@ -17,8 +17,6 @@
     .guide ol li:hover{transform:translateY(-5px);border-color:var(--primary-color)}
 }
 @media(prefers-reduced-motion:no-preference){
-    .guide ol li .glyph{transition:transform .24s}
-    .guide ol li:hover .glyph{transform:translateY(-4px) rotate(-6deg)}
 }
 @media(prefers-reduced-motion:no-preference){
     @keyframes cursor{50%{opacity:0}}
@@ -32,7 +30,5 @@
     .hero-title span{display:inline-block;animation:type-in .56s steps(11) .22s backwards}
     @keyframes beacon{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 5px #ff573126}}
     .hero:not(.still) .hero-badge span{animation:beacon 2.6s ease-in-out infinite}
-    .guide.revealed ol li{animation:arrive .48s ease-out backwards;animation-delay:var(--delay,0s)}
-    .guide ol li:nth-child(3){--delay:.2s}
 }
 @media(prefers-reduced-motion:no-preference){.hero-badge b{transition:opacity .25s}}

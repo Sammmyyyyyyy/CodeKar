@@ -1,3 +1,4 @@
+import {Guide} from "./Guide";
 import {Scene,Motivation} from "./Scene";
 import {PageHeader} from "./PageHeader";
 import {Navbar} from "./Navbar";
@@ -18,27 +19,6 @@ function Hero({page,motion}){
                 {preview?<a href="#history" className="btn-secondary">View submissions</a>:<a href="#battles" className="btn-secondary">1v1 battles</a>}
             </div>
 
-        </div>
-    </section>);
-}
-
-function Guide({page}){
-  return (<section className="guide" hidden={page!=="home"}>
-        <div className="page">
-            <ul className="languages" aria-label="Supported languages">
-                <li>JavaScript</li><li>Python</li><li>Java</li><li>C++</li><li>C</li>
-            </ul>
-            <h2>The CodeKar <span>loop.</span></h2>
-            <ol>
-                <li><img className="glyph" width="40" height="40" alt="" src="assets/mountain.svg"/><h3>Practice</h3><p>Pick a topic and difficulty. Check your solution against test cases and track your progress.</p></li>
-                <li><img className="glyph" width="40" height="40" alt="" src="assets/terminal.svg"/><h3>Compete</h3><p>Race the same problem on a shared clock. Take on a friend or start a knockout bracket.</p></li>
-                <li><img className="glyph" width="40" height="40" alt="" src="assets/disk.svg"/><h3>Collaborate</h3><p>Ask for a hint mid-match. Stick around after the timer to compare approaches.</p></li>
-            </ol>
-            <a className="action primary" href="#problems">Browse problems →</a>
-            <footer><a className="brand" href="#home"><img width="32" height="32" alt="" src="assets/byte.svg"/> CodeKar</a>
-                <a href="#problems">Practice</a><a href="#history">Submissions</a>
-                <a href="#home" id="top" onClick={()=>{document.querySelector(".shell .brand").focus();window.scrollTo(0,0)}}>Back to top ↑</a>
-            </footer>
         </div>
     </section>);
 }
@@ -90,7 +70,7 @@ export function App({page,session}){
     <p id="expiry" role="status" hidden>Session ending soon. Download drafts before sign-out clears them.</p>
 
     <Hero motion={motion} page={page}/>
-    <Guide page={page}/>
+    {page==="home"&&<Guide paused={paused}/>}
     <Account motion={motion} page={page}/>
     <div id="connection" role="status"></div><section id="extra" className="page" hidden={!["dashboard","battles","tournaments","profile"].includes(page)}><Outlet name="extra"/></section>
     <Practice page={page}/>
