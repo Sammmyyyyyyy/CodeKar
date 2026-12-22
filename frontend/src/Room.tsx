@@ -31,6 +31,49 @@ function Player({
   );
 }
 
+function Tickets({ count }: { count: number }) {
+  return (
+    <div
+      className="hint-tickets"
+      aria-label={`${count} of 3 hint tickets left`}
+    >
+      {[0, 1, 2].map((i) => (
+        <span
+          key={i}
+          className={i < count ? "ticket active" : "ticket punched"}
+          aria-hidden="true"
+        >
+          {i < count ? "●" : "×"}
+        </span>
+      ))}
+      <small>{count}/3 tickets</small>
+    </div>
+  );
+}
+
+function FlipBoard({
+  seconds,
+  overtime,
+}: {
+  seconds: number;
+  overtime?: boolean;
+}) {
+  const mm = String(Math.floor(seconds / 60)).padStart(2, "0");
+  const ss = String(seconds % 60).padStart(2, "0");
+  return (
+    <div className="flip-board" aria-label={`Time left ${mm}:${ss}`}>
+      {overtime && <span className="flip-ot">OT</span>}
+      <div className="flip-digits" aria-hidden="true">
+        <span className="flip-card">{mm[0]}</span>
+        <span className="flip-card">{mm[1]}</span>
+        <span className="flip-sep">:</span>
+        <span className="flip-card">{ss[0]}</span>
+        <span className="flip-card">{ss[1]}</span>
+      </div>
+    </div>
+  );
+}
+
 function TrainIcon({ accent }: { accent?: boolean }) {
   return (
     <svg viewBox="0 0 24 12" fill="none" aria-hidden="true">
@@ -80,6 +123,9 @@ export function Room({
   const match = room.rounds[index]?.find((m) => m.seat >= 0);
   const left = Math.max(0, Math.ceil(((match?.end || 0) - room.now) / 1000));
   const active = match && !match.finished && round === index;
+  const tickets = match?.tickets ?? [3, 3];
+  const mySeat = match && match.seat >= 0 ? match.seat : 0;
+  const myTickets = tickets[mySeat] ?? 3;
 
   async function chat(help: boolean) {
     if (sending) return;
@@ -129,14 +175,12 @@ export function Room({
       <p className="chat-subtitle">
         {room.sample ? "Simulated chat · " : ""}
         {active
-          ? "Ask for a nudge without leaving your code."
+          ? "Ask for a nudge without leaving your code. Tickets punch only when your rival replies."
           : "Compare approaches, complexity and edge cases here."}
       </p>
       <div className="messages max-h-52 overflow-auto" role="log">
         {match.messages.length === 0 && (
-          <p className="empty-chat">
-            No messages yet. Ask for a hint to start.
-          </p>
+          <p className="empty-chat">No messages yet. Ask for a hint to start.</p>
         )}
         {match.messages.map((m, i) => (
           <p key={i}>
@@ -166,12 +210,12 @@ export function Room({
             <button
               type="button"
               className="action"
-              disabled={sending}
+              disabled={sending || myTickets <= 0}
               onClick={(e) => {
                 if (e.detail < 2) chat(true);
               }}
             >
-              Ask for help
+              {myTickets <= 0 ? "No tickets left" : "Ask for help"}
             </button>
           )}
         </div>
@@ -188,7 +232,8 @@ export function Room({
             <div key={p} className="train-lane">
               <span className="train-label">
                 {p}
-                {match.seat === i ? " (you)" : ""} · {match.scores[i]}
+                {match.seat === i ? " (you)" : ""} · {match.scores[i]} ·{" "}
+                {tickets[i] ?? 3}/3
               </span>
               <div className="train-track">
                 <span
@@ -202,13 +247,7 @@ export function Room({
           ))}
         </div>
         <div className="match-strip-actions">
-          {active && (
-            <b className="match-clock">
-              {match.overtime ? "OT · " : ""}
-              {String(Math.floor(left / 60)).padStart(2, "0")}:
-              {String(left % 60).padStart(2, "0")}
-            </b>
-          )}
+          {active && <FlipBoard seconds={left} overtime={match.overtime} />}
           <button
             type="button"
             className="action secondary"
@@ -247,13 +286,6 @@ export function Room({
           {room.sample ? "Sample · " : "Room "}
           <code>{room.code}</code>
         </strong>
-        {active && (
-          <b>
-            {match.overtime ? "Overtime · " : ""}
-            {String(Math.floor(left / 60)).padStart(2, "0")}:
-            {String(left % 60).padStart(2, "0")}
-          </b>
-        )}
         <div className="tools">
           {match && (
             <button
@@ -288,9 +320,48 @@ export function Room({
           {room.finished && (
             <div className="match-end-banner">
               <h2>{room.champion ? room.champion + " wins!" : "Draw"}</h2>
-              <p>Final scores and post-match discussion below.</p>
+              <p>Final scores, unused tickets, and discussion below.</p>
             </div>
           )}
+
+          <div className="battle-platforms" aria-label="Match platforms">
+            <div className="platform-card">
+              <div className="kicker">Platform 1</div>
+              <Player
+                name={match.players[0]}
+                sample={!!room.sample}
+                self={match.seat === 0}
+                winner={match.winner === match.players[0]}
+              />
+              <Tickets count={tickets[0] ?? 3} />
+              <div className="platform-score">
+                {match.scores[0]}{" "}
+                {room.sample ? "sample points" : "tests passed"} ·{" "}
+                {match.tries[0]} {match.tries[0] === 1 ? "try" : "tries"}
+              </div>
+            </div>
+
+            <div className="platform-center">
+              <FlipBoard seconds={active ? left : 0} overtime={match.overtime} />
+              <small>{active ? "Match clock" : "Finished"}</small>
+            </div>
+
+            <div className="platform-card">
+              <div className="kicker">Platform 2</div>
+              <Player
+                name={match.players[1]}
+                sample={!!room.sample}
+                self={match.seat === 1}
+                winner={match.winner === match.players[1]}
+              />
+              <Tickets count={tickets[1] ?? 3} />
+              <div className="platform-score">
+                {match.scores[1]}{" "}
+                {room.sample ? "sample points" : "tests passed"} ·{" "}
+                {match.tries[1]} {match.tries[1] === 1 ? "try" : "tries"}
+              </div>
+            </div>
+          </div>
 
           <div className="match-trains" aria-label="Race progress">
             {match.players.map((p, i) => (
@@ -344,22 +415,7 @@ export function Room({
                 ))}
               </article>
             ))}
-          <div className="scores my-6 grid grid-cols-2 gap-2">
-            {match.players.map((p, i) => (
-              <div key={i}>
-                <Player
-                  name={p}
-                  sample={!!room.sample}
-                  self={match.seat === i}
-                  winner={match.winner === p}
-                />
-                <br />
-                {match.scores[i]}{" "}
-                {room.sample ? "sample points" : "tests passed"} ·{" "}
-                {match.tries[i]} {match.tries[i] === 1 ? "try" : "tries"}
-              </div>
-            ))}
-          </div>
+
           {active && !compact && (
             <a className="action primary" href={"#problem/" + match.slug}>
               Solve problem →
