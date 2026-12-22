@@ -86,6 +86,8 @@ export function Studio({
     output: string;
     expected: string;
     runtimeMs?: number;
+    passedCount?: number;
+    totalCount?: number;
   } | null>(null);
   const title = useRef<HTMLHeadingElement>(null);
   const spent = useRef(0);
@@ -217,12 +219,15 @@ export function Studio({
       const runtimeMs = Math.max(1, Math.round(performance.now() - started));
       spent.current = 0;
       const passed = result.toUpperCase().includes("ACCEPTED");
+      const counts = result.match(/(\d+)\s*\/\s*(\d+)/);
       setRunOutcome({
         status: passed ? "pass" : "fail",
         input: activeInput || "—",
         output: result,
         expected: sampleExpected || "All tests pass",
         runtimeMs,
+        passedCount: counts ? Number(counts[1]) : undefined,
+        totalCount: counts ? Number(counts[2]) : undefined,
       });
       notify(result);
     } catch (e) {
@@ -263,12 +268,15 @@ export function Studio({
         });
       } else {
         const passed = result.toUpperCase().includes("ACCEPTED");
+        const counts = result.match(/(\d+)\s*\/\s*(\d+)/);
         setRunOutcome({
           status: passed ? "pass" : "fail",
           input: sampleInput || "—",
           output: result,
           expected: sampleExpected || "All tests pass",
           runtimeMs,
+          passedCount: counts ? Number(counts[1]) : undefined,
+          totalCount: counts ? Number(counts[2]) : undefined,
         });
       }
       notify(
@@ -590,6 +598,55 @@ export function Studio({
                 <p id="result" role="status">
                   {message}
                 </p>
+                {!guest &&
+                  runOutcome?.totalCount !== undefined &&
+                  runOutcome.totalCount > 0 && (
+                    <div
+                      className="signal-track"
+                      aria-label={`Test signals: ${runOutcome.passedCount ?? 0} of ${runOutcome.totalCount} passed`}
+                    >
+                      <span className="signal-train" aria-hidden="true">
+                        <svg viewBox="0 0 24 12" fill="none">
+                          <rect
+                            x="2"
+                            y="2"
+                            width="18"
+                            height="7"
+                            rx="1"
+                            fill="currentColor"
+                          />
+                          <rect
+                            x="19"
+                            y="5"
+                            width="3"
+                            height="3"
+                            fill="var(--signal)"
+                          />
+                        </svg>
+                      </span>
+                      <div className="signal-lamps">
+                        {Array.from(
+                          { length: runOutcome.totalCount },
+                          (_, i) => {
+                            const ok = i < (runOutcome.passedCount ?? 0);
+                            return (
+                              <span
+                                key={i}
+                                className={
+                                  ok ? "signal-lamp pass" : "signal-lamp fail"
+                                }
+                                title={
+                                  ok
+                                    ? `Test ${i + 1}: passed`
+                                    : `Test ${i + 1}: failed`
+                                }
+                              />
+                            );
+                          },
+                        )}
+                      </div>
+                    </div>
+                  )}
                 {runOutcome && (
                   <div className="case-grid">
                     <div>

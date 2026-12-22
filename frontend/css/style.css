@@ -432,3 +432,15 @@ details[open] summary{color:var(--primary-color)}
 
 .empty-state{padding:16px;border:1px dashed var(--border);border-radius:10px;color:var(--mute);background:var(--surface)}
 .action.secondary{background:var(--surface);border-color:var(--border);color:var(--ink)}
+
+.signal-track{position:relative;display:flex;align-items:center;gap:12px;margin:8px 0 10px;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);overflow:hidden}
+.signal-train{width:24px;height:12px;color:var(--ink);flex-shrink:0}
+.signal-train svg{width:24px;height:12px;display:block}
+.signal-lamps{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.signal-lamp{width:12px;height:12px;border-radius:999px;border:1px solid var(--border);background:var(--card)}
+.signal-lamp.pass{background:#52d18c;border-color:#52d18c;box-shadow:0 0 8px #52d18c66}
+.signal-lamp.fail{background:var(--signal);border-color:var(--signal);box-shadow:0 0 8px #ff452d66}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes train-pass{from{transform:translateX(-12px);opacity:.4}to{transform:translateX(0);opacity:1}}
+  .signal-train{animation:train-pass .45s ease-out}
+}
