@@ -31,6 +31,12 @@ type Props = {
   api: Archive;
   children: ReactNode;
   submit: (code: string, lang: string, seconds: number) => Promise<string>;
+  runBench?: (code: string) => Promise<{
+    points?: { size: number; ms: number | null; status: string }[];
+    estimate?: string;
+    stopped?: boolean;
+    error?: string;
+  }>;
 };
 
 let styles: Promise<void> | undefined;
@@ -63,6 +69,7 @@ export function Studio({
   api,
   children,
   submit,
+  runBench,
 }: Props) {
   const { slug } = item;
   const [history, tab] = useState(false);
@@ -80,9 +87,16 @@ export function Studio({
   const [editorPct, setEditorPct] = useState(62);
   const [full, expand] = useState(false);
   const [lang, language] = useState<Language>("JS");
-  const [caseTab, setCaseTab] = useState<"cases" | "custom" | "results">(
-    "cases",
-  );
+  const [caseTab, setCaseTab] = useState<
+    "cases" | "custom" | "results" | "speed"
+  >("cases");
+  const [benchBusy, setBenchBusy] = useState(false);
+  const [benchData, setBenchData] = useState<{
+    points?: { size: number; ms: number | null; status: string }[];
+    estimate?: string;
+    stopped?: boolean;
+    error?: string;
+  } | null>(null);
   const [caseIndex, setCaseIndex] = useState(0);
   const [selectedSignal, setSelectedSignal] = useState<number | null>(null);
   const [customInput, setCustomInput] = useState("");
@@ -560,6 +574,14 @@ export function Studio({
               >
                 Results
               </button>
+              <button
+                type="button"
+                className="action"
+                aria-pressed={caseTab === "speed"}
+                onClick={() => setCaseTab("speed")}
+              >
+                Speed check
+              </button>
               {guest && (
                 <span className="preview-note">
                   Preview: code isn&apos;t graded here
@@ -605,6 +627,78 @@ export function Studio({
                   value={customInput}
                   onChange={(e) => setCustomInput(e.target.value)}
                 />
+              </div>
+            ) : caseTab === "speed" ? (
+              <div className="case-box speed-box">
+                {guest ||
+                document.documentElement.dataset.preview === "true" ? (
+                  <p className="preview-note">
+                    Speed check needs the local judge. No timings are shown in
+                    Guest Mode or the hosted preview.
+                  </p>
+                ) : (
+                  <>
+                    <div className="speed-head">
+                      <button
+                        type="button"
+                        className="action secondary"
+                        disabled={
+                          benchBusy ||
+                          runOutcome?.status !== "pass" ||
+                          !runBench
+                        }
+                        onClick={async () => {
+                          if (!runBench) return;
+                          setBenchBusy(true);
+                          setBenchData(null);
+                          try {
+                            setBenchData(await runBench(code));
+                          } catch (e) {
+                            setBenchData({ error: String(e) });
+                          } finally {
+                            setBenchBusy(false);
+                          }
+                        }}
+                      >
+                        {benchBusy ? "Measuring…" : "Run speed check"}
+                      </button>
+                      {runOutcome?.status !== "pass" && (
+                        <small className="quick-muted">
+                          Pass all tests first to enable Speed check.
+                        </small>
+                      )}
+                      {benchData?.estimate && (
+                        <span className="runtime-pill">
+                          {benchData.estimate}
+                        </span>
+                      )}
+                    </div>
+                    {benchData?.error && <p role="alert">{benchData.error}</p>}
+                    {benchData?.points && benchData.points.length > 0 && (
+                      <div className="speed-grid">
+                        <SpeedChart points={benchData.points} />
+                        <table className="speed-table">
+                          <thead>
+                            <tr>
+                              <th>Size</th>
+                              <th>Median (ms)</th>
+                              <th>Status</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {benchData.points.map((pt) => (
+                              <tr key={pt.size}>
+                                <td>{pt.size.toLocaleString()}</td>
+                                <td>{pt.ms === null ? "—" : pt.ms}</td>
+                                <td>{pt.status}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    )}
+                  </>
+                )}
               </div>
             ) : (
               <div className="case-box">
@@ -917,5 +1011,51 @@ function Code({
         onChange={(e) => edit(e.target.value)}
       />
     </>
+  );
+}
+
+function SpeedChart({
+  points,
+}: {
+  points: { size: number; ms: number | null; status: string }[];
+}) {
+  const valid = points.filter((p) => p.ms !== null) as {
+    size: number;
+    ms: number;
+    status: string;
+  }[];
+  if (!valid.length) return null;
+  const maxMs = Math.max(1, ...valid.map((p) => p.ms));
+  const maxSize = Math.max(1, ...points.map((p) => p.size));
+  const W = 280,
+    H = 120,
+    P = 18;
+  const xy = (size: number, ms: number) => [
+    P + (size / maxSize) * (W - P * 2),
+    H - P - (ms / maxMs) * (H - P * 2),
+  ];
+  const poly = valid.map((p) => xy(p.size, p.ms).join(",")).join(" ");
+  return (
+    <svg
+      className="speed-chart"
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label="Input size vs median runtime in milliseconds"
+    >
+      <line x1={P} y1={H - P} x2={W - P} y2={H - P} stroke="var(--border)" />
+      <line x1={P} y1={P} x2={P} y2={H - P} stroke="var(--border)" />
+      <polyline
+        fill="none"
+        stroke="var(--signal)"
+        strokeWidth="2.5"
+        points={poly}
+      />
+      {valid.map((p) => {
+        const [x, y] = xy(p.size, p.ms);
+        return (
+          <circle key={p.size} cx={x} cy={y} r="3.5" fill="var(--peach)" />
+        );
+      })}
+    </svg>
   );
 }

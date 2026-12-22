@@ -396,6 +396,9 @@ function Workspace({
           guest={sample}
           user={api.username}
           submit={submit}
+          runBench={(code) =>
+            api.arena({ action: "bench", slug: item.slug, code }, "")
+          }
         >
           {room && match?.slug === item.slug && (
             <Room room={room} compact {...roomProps} />
