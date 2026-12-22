@@ -1,5 +1,5 @@
-import {PageHeader} from "./PageHeader.jsx";
-import {Navbar} from "./Navbar.jsx";
+import {PageHeader} from "./PageHeader";
+import {Navbar} from "./Navbar";
 import React from "react";
 import {Outlet} from "./views.jsx";
 

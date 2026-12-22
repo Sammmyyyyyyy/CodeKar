@@ -4,7 +4,7 @@ if (location.port === "5500" && ["localhost", "127.0.0.1"].includes(location.hos
 }
 import * as server from "./api.js";
 import * as guest from "./guest.js";
-import {show,display} from "./arena.js";
+import {show,display,parseHash} from "./arena.js";
 import "./motion.js";
 import {starter} from "./starter.js";
 import {contracts} from "./contracts.js";
@@ -404,7 +404,7 @@ async function openProblem(slug,version){
 }
 async function route(){
     const version=++revision;
-    const path=location.hash.slice(1)||"home";
+    const path=parseHash(location.hash);
 
     if(!api.username&&(path.startsWith("problem/")||protectedPages.includes(path))){
         guest.startGuest();
