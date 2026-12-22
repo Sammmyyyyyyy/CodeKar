@@ -29,6 +29,9 @@ try {
     await page.addInitScript((t) => {
       localStorage.setItem("codekar:theme", t);
       Math.random = () => 0.42;
+      Object.defineProperty(crypto, "randomUUID", {
+        value: () => "cafe2026-0000-4000-8000-000000000001",
+      });
     }, theme);
     const response = await page.goto(base + "#home");
     assert.match(

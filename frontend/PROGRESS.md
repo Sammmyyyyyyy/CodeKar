@@ -29,3 +29,9 @@ After 9d46a80 - 6 Clarify tournament rounds and test both bracket sizes. Fixed f
 After 9661e9e - 7 Type profile and add public card preview. Removed Profile from views.jsx. Card is local and guest badges are labelled. Checks passed. Next: 8 auth and routing.
 After ea32da3 - 8 Move auth and session routing to React and remove legacy controller. Removed js/script.js, App.jsx, arena.jsx and views.jsx after switching index and Vite and verifying no remaining source imports. Stale login responses cannot replace an active session. Checks passed. Next: 9 final verification.
 After 6939bba - 9 Finish mobile, keyboard, session and draft regression checks. Removed stale problem counter and history summary styles after the table migration. Fixed wrapping, radio keyboard groups, duplicate chat sends and guest exit. Checks passed. Next: final capture audit.
+
+## Final audit
+- 3c00896 completed Phase 9. The final screenshot pass exposed the desktop drawer trigger overriding responsive styles. Added desktop and phone assertions and fixed the trigger. Capture fixtures now use reproducible room codes without changing app randomness.
+- Local only. Open issues: Google OAuth and published profiles require backend support. Guest matches, standings and messages are simulated. Guest solutions are ungraded. Recent rooms are session-only. The Spring history list omits problem identifiers, so details load in batches. No live account or two-user verification in this pass.
+- Local setup in ARENA.md. Run node baseline.mjs checks to compare the final Spring build with the ignored baseline folder.
+After 3c00896 - 9 Verify responsive controls and refresh walkthrough captures. Playwright under Spring CSP, 44 captures, native judge (5), Node (13), Vitest (5), type, lint, format and production build passed. Checks passed. Next: no pending frontend phase.

@@ -23,7 +23,8 @@ try {
     await page.locator("#library tbody a").first().waitFor();
     await shot("practice");
     await page.goto(base + "#battles");
-    await page.getByText("Play a sample match").click();
+    await page.getByLabel("Room code").fill("CAFE2026");
+    await page.getByText("Join room →").click();
     await page.locator(".scores").waitFor();
     await shot("compete");
     await page.getByText("Ask for help").click();

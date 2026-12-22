@@ -93,7 +93,7 @@ export function Practice({
               ))}
             </select>
             <button
-              className="action lg:hidden"
+              className="action lg:hidden!"
               onClick={() => dialog.current?.showModal()}
             >
               Filters

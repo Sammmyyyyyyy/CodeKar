@@ -12903,7 +12903,7 @@ function Ey({
           /* @__PURE__ */ c.jsx(
             "button",
             {
-              className: "action lg:hidden",
+              className: "action lg:hidden!",
               onClick: () => Z.current?.showModal(),
               children: "Filters"
             }

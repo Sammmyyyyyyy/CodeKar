@@ -115,6 +115,20 @@ try {
   ).toBeLessThanOrEqual(320);
   await page.getByText("Is code really judged?").click();
   await page.getByText(/Local accounts can run/).waitFor();
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.goto(base + "#problems");
+  await page.locator("#library tbody a").first().waitFor();
+  await expect(page.locator("#library aside")).toBeVisible();
+  await expect(
+    page.locator("#library button").filter({ hasText: "Filters" }),
+  ).toBeHidden();
+  await page.goto(base + "#history");
+  await expect(page.locator("#records thead")).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator("#records tbody tr").first()).toHaveCSS(
+    "display",
+    "grid",
+  );
   expect(errors).toEqual([]);
 } finally {
   await browser.close();
