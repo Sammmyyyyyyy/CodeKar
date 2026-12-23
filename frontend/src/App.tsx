@@ -9,6 +9,7 @@ import {
 import { createRoot } from "react-dom/client";
 import { Guide } from "./Guide";
 import { Hero, Account } from "./Entry";
+import { Metro } from "./Metro";
 import { Navbar } from "./Navbar";
 import { Fireworks } from "./Fireworks";
 import { TrainDoors } from "./TrainDoors";
@@ -51,6 +52,7 @@ const titles: Record<string, string> = {
   profile: "Profile",
   battles: "Battles",
   tournaments: "Tournaments",
+  metro: "CodeKar Metro",
   problems: "Practice",
   history: "My submissions",
   studio: "Editor",
@@ -292,16 +294,21 @@ function Workspace({
         ]);
         if (active) load({ route, item, catalog });
       } else if (
-        ["dashboard", "battles", "tournaments", "profile", "problems"].includes(
-          page,
-        )
+        [
+          "dashboard",
+          "battles",
+          "tournaments",
+          "profile",
+          "metro",
+          "problems",
+        ].includes(page)
       ) {
         const [catalog, stats] = await Promise.all([
           api.listProblems(),
           Promise.resolve()
             .then(() => api.arena({ action: "stats" }, ""))
             .catch((e) => {
-              if (page !== "problems") throw e;
+              if (page !== "problems" && page !== "metro") throw e;
             }),
         ]);
         if (active) {
@@ -430,11 +437,23 @@ function Workspace({
         </Studio>
       </section>
     );
-  if (page === "problems")
+  if (page === "metro" || page === "problems") {
+    const Library = page === "metro" ? Metro : Practice;
     return (
-      <section className="page" id="library">
-        <PageHeader label="Problem library" title="Practice" />
-        <Practice
+      <section className="page" id={page === "metro" ? "metro" : "library"}>
+        <div className="flex flex-wrap justify-between items-center gap-2">
+          {page === "metro" ? (
+            <PageHeader label="Study routes" title="CodeKar Metro" />
+          ) : (
+            <>
+              <PageHeader label="Problem library" title="Practice" />
+              <a href="#metro" className="action secondary">
+                CodeKar Metro →
+              </a>
+            </>
+          )}
+        </div>
+        <Library
           guest={sample}
           ready={!!stats}
           user={api.username}
@@ -457,6 +476,7 @@ function Workspace({
         />
       </section>
     );
+  }
   if (!stats) return null;
   const tournament = page === "tournaments";
   return (

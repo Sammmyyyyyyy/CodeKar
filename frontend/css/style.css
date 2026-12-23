@@ -212,7 +212,9 @@ body:has(#editor.full){overflow:hidden}
 .guide ol li::before{content:"[ 0" counter(step) " ]";color:var(--peach);display:inline-block;margin-bottom:24px}
 .guide h2{font-size:clamp(32px,4vw,52px);letter-spacing:-.05em;margin:0}
 .kicker{margin-bottom:12px}
-.kicker::before{content:"// ";color:var(--peach)}
+.kicker{font:600 12px/1.5 var(--mono);letter-spacing:.075em;text-transform:uppercase;color:var(--mute)}
+.page-heading .kicker{display:flex;align-items:center;gap:11px}
+.page-heading .kicker::before{content:"";width:10px;height:10px;border:3px solid var(--primary-color);border-radius:50%;box-shadow:0 0 0 4px color-mix(in srgb,var(--primary-color) 12%,transparent)}
 
 #studio .panel{padding:clamp(15px,2vw,28px)}
 

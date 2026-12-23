@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Palette } from "./Palette";
 import { useTheme } from "./theme";
 
 const links = [
@@ -36,7 +37,7 @@ export function Navbar({
   });
   const { username, guest, onLogout } = session;
   const expanded = open === "profile" || open === "settings";
-  const active = page === "studio" ? "problems" : page;
+  const active = page === "studio" || page === "metro" ? "problems" : page;
   const close = () => setOpen(null);
 
   useEffect(close, [page, username]);
@@ -152,6 +153,7 @@ export function Navbar({
           </span>
         </div>
         <div className="account">
+          <Palette account={!!username && !guest} />
           <button
             type="button"
             className="nav-icon"

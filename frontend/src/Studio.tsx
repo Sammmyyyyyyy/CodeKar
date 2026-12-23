@@ -7,6 +7,7 @@ import {
 } from "react";
 import { History, type Archive } from "./History";
 
+import { Duck } from "./Duck";
 import { CodeEditor } from "./CodeEditor";
 import { Results } from "./Results";
 import { SpeedCheck } from "./SpeedCheck";
@@ -55,6 +56,20 @@ export function Studio({
   const [width, resize] = useState(44);
   const [editorPct, setEditorPct] = useState(62);
   const [full, expand] = useState(false);
+  const [zen, focusMode] = useState(false);
+  useEffect(() => {
+    if (!zen || full) return;
+    const escape = (e: KeyboardEvent) => {
+      if (
+        e.key === "Escape" &&
+        !e.defaultPrevented &&
+        !document.querySelector("dialog[open]")
+      )
+        focusMode(false);
+    };
+    document.addEventListener("keydown", escape);
+    return () => document.removeEventListener("keydown", escape);
+  }, [zen, full]);
   const [elapsed, setElapsed] = useState(0);
   const title = useRef<HTMLHeadingElement>(null);
   const spent = useRef(0);
@@ -122,7 +137,7 @@ export function Studio({
 
   return (
     <>
-      <div className="studio-bar">
+      <div className="studio-bar" data-zen={zen}>
         <div className="studio-nav">
           <a className="action secondary" href="#problems">
             Problem list
@@ -192,8 +207,21 @@ export function Studio({
             {guest ? "Save attempt" : "Submit"}
           </button>
         </div>
-        <div className="studio-timer" aria-label="Session timer">
-          <span>{formatClock(elapsed)}</span>
+        <div className="focus-tools">
+          <Duck topic={contract?.topic ?? ""} title={item.title} />
+          <button
+            className="action"
+            aria-pressed={zen}
+            onClick={() => {
+              focusMode(!zen);
+              if (!zen) setMobileTab("code");
+            }}
+          >
+            {zen ? "Exit Zen" : "Zen"}
+          </button>
+          <div className="studio-timer" aria-label="Session timer">
+            <span>{formatClock(elapsed)}</span>
+          </div>
         </div>
       </div>
 
@@ -211,7 +239,10 @@ export function Studio({
             role="tab"
             className="action"
             aria-selected={mobileTab === id}
-            onClick={() => setMobileTab(id)}
+            onClick={() => {
+              if (id === "problem") focusMode(false);
+              setMobileTab(id);
+            }}
           >
             {label}
           </button>
@@ -414,16 +445,6 @@ export function Studio({
             </div>
             {caseTab === "cases" ? (
               <div className="case-box">
-                <div className="case-tabs">
-                  <button
-                    type="button"
-                    className="action"
-                    aria-pressed={true}
-                    onClick={() => setCaseTab("cases")}
-                  >
-                    Case 1
-                  </button>
-                </div>
                 <div className="case-grid">
                   <div>
                     <span className="kicker">Input</span>
