@@ -18,6 +18,7 @@ import { Studio } from "./Studio";
 import { Room } from "./Room";
 import { Lobby } from "./Lobby";
 import { History } from "./History";
+import { recordRoom } from "./dojo";
 import { Dashboard } from "./Dashboard";
 import { Profile } from "./Profile";
 import {
@@ -252,6 +253,7 @@ function Workspace({
     ) {
       onCelebrate();
     }
+    if (!sample && next) recordRoom(api.username, prevRoom.current, next);
     prevRoom.current = next;
     setRoom(next);
     status("");
@@ -338,6 +340,7 @@ function Workspace({
       if (playing) {
         try {
           const next = await request({ action: "state", room: room.code });
+          if (!sample) recordRoom(api.username, room, next);
           setRoom((prev) =>
             prev?.code === next.code && prev.now <= next.now ? next : prev,
           );

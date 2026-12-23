@@ -149,7 +149,7 @@ const rooms=new Map();
 function seed(){
     rooms.clear();
     const attempts=[0,1,2,0,3,1,2,0,1,2,1,0,3,1].map((p,i)=>({
-        slug:problems[p].slug,seconds:180+i*34,at:Date.now()-(13-i)*86400000,
+        slug:problems[p].slug,language:["CPP","JS","CPP","PYTHON"][i%4],seconds:180+i*34,at:Date.now()-(13-i)*86400000,
         verdict:p===3||i%4===0?"WRONG_ANSWER":"ACCEPTED"
     }));
     stats={custom:{},sample:true,name:"Guest",wins:5,cups:1,attempts,
