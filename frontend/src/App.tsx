@@ -1,3 +1,4 @@
+import { clearPersonal } from "./drafts";
 import {
   useEffect,
   useRef,
@@ -100,8 +101,25 @@ function App() {
     };
   }, []);
   const sample = mode === "guest";
-  function logout() {
+  function logout(clear = false) {
+    if (clear) {
+      if (
+        !confirm(
+          "Delete your saved drafts, bookmarks and revision queue in this browser and sign out?",
+        )
+      )
+        return;
+      try {
+        clearPersonal(sample ? "guest" : "account:" + server.username);
+      } catch {
+        alert(
+          "Browser storage could not be cleared. Check the site data on this device.",
+        );
+      }
+    }
+
     if (
+      !clear &&
       sample &&
       !confirm("Exit and clear sample history? Drafts stay in this browser.")
     )
@@ -329,9 +347,11 @@ function Workspace({
         }
       }
       if (sample) {
-        return playing
-          ? "Sample round complete · View the room for results."
-          : "Saved in guest history · Code was not graded.";
+        return {
+          message: playing
+            ? "Sample round complete · View the room for results."
+            : "Saved in guest history · Code was not graded.",
+        };
       }
       if (result.verdict === "ACCEPTED") onCelebrate();
       const userKey = "account:" + api.username;
@@ -341,18 +361,22 @@ function Workspace({
         result.verdict === "ACCEPTED",
       );
       writeRevisionQueue(userKey, updatedQueue);
-      return (
-        result.verdict.replaceAll("_", " ") +
-        " · " +
-        result.passed +
-        "/" +
-        result.total +
-        " tests passed."
-      );
+      return {
+        verdict: String(result.verdict),
+        passed: Number(result.passed),
+        total: Number(result.total),
+        message:
+          result.verdict.replaceAll("_", " ") +
+          " · " +
+          result.passed +
+          "/" +
+          result.total +
+          " tests passed.",
+      };
     }
     await api.submit(slug, language, code);
     saved.current.add(slug);
-    return "Saved without grading.";
+    return { message: "Saved without grading." };
   }
   if (page === "history")
     return (
@@ -396,9 +420,6 @@ function Workspace({
           guest={sample}
           user={api.username}
           submit={submit}
-          runBench={(code) =>
-            api.arena({ action: "bench", slug: item.slug, code }, "")
-          }
         >
           {room && match?.slug === item.slug && (
             <Room room={room} compact {...roomProps} />

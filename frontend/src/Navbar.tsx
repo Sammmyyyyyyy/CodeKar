@@ -14,8 +14,14 @@ export function Navbar({
   session,
 }: {
   page: string;
-  session: { username?: string; guest: boolean; onLogout: () => void };
+  session: {
+    username?: string;
+    guest: boolean;
+    onLogout: (clear?: boolean) => void;
+  };
 }) {
+  const [clear, onClear] = useState(false);
+  useEffect(() => onClear(false), [session.username, session.guest]);
   const [open, setOpen] = useState<"mobile" | "profile" | "settings" | null>(
     null,
   );
@@ -222,6 +228,17 @@ export function Navbar({
                 />{" "}
                 Pixel dissolve
               </label>
+              {username && (
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={clear}
+                    onChange={(e) => onClear(e.target.checked)}
+                  />{" "}
+                  Clear my drafts, bookmarks and revision queue on explicit
+                  logout
+                </label>
+              )}
               <small>Reduced motion on your device takes priority.</small>
             </div>
             {(!username || guest) && <a href="#login">Log in</a>}
@@ -231,7 +248,7 @@ export function Navbar({
                 id="logout"
                 onClick={() => {
                   close();
-                  onLogout();
+                  onLogout(clear);
                 }}
               >
                 {guest ? "Exit guest mode" : "Log out"}

@@ -18,9 +18,10 @@ export function mount(host,value,lang,change,save){
     });
     const observer=new MutationObserver(()=>monaco.editor.setTheme(theme()));
     observer.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
-    code.onDidChangeModelContent(()=>change(code.getValue()));
+    let syncing=false;
+    code.onDidChangeModelContent(()=>{if(!syncing)change(code.getValue())});
     code.addCommand(monaco.KeyMod.CtrlCmd|monaco.KeyCode.KeyS,save);
-    return {set:value=>code.setValue(value),dispose(){
+    return {set:value=>{syncing=true;try{code.setValue(value)}finally{syncing=false}},dispose(){
         observer.disconnect();
         const model=code.getModel();
         code.dispose();
